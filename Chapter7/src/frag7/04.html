@@ -1,0 +1,114 @@
+<section id="rev" style="--sec:var(--ink-4);--wash:var(--ink-4-wash)">
+  <div class="sec-head">
+    <span class="sec-num">REV</span>
+    <h2>Chapter 7 revision pack
+      <span class="ar">المراجعة النهائية: كل الصيغ، القيم الحرجة، الأسئلة العكسية، الأخطاء الشائعة، و R</span>
+    </h2>
+  </div>
+
+  <h3>1 · Every formula in the chapter</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:20%">Task</th><th>Formula</th><th style="width:26%">Conditions</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CI for μ, σ known</strong> (7-1)</td><td class="fx">x̄ − z<sub>α/2</sub>⟪σ‖√n⟫ &lt; μ &lt; x̄ + z<sub>α/2</sub>⟪σ‖√n⟫</td><td>random; n ≥ 30 or normal population</td></tr>
+      <tr><td><strong>CI for μ, σ unknown</strong> (7-2)</td><td class="fx">x̄ − t<sub>α/2</sub>⟪s‖√n⟫ &lt; μ &lt; x̄ + t<sub>α/2</sub>⟪s‖√n⟫, &nbsp; d.f. = n − 1</td><td>random; n ≥ 30 or normal population</td></tr>
+      <tr><td><strong>CI for p</strong> (7-3)</td><td class="fx">p̂ − z<sub>α/2</sub>√⟪p̂q̂‖n⟫ &lt; p &lt; p̂ + z<sub>α/2</sub>√⟪p̂q̂‖n⟫, &nbsp; p̂ = ⟪X‖n⟫, q̂ = 1 − p̂</td><td>random; binomial; np̂ ≥ 5 and nq̂ ≥ 5</td></tr>
+      <tr><td><strong>n for μ</strong> (7-1)</td><td class="fx">n = (⟪z<sub>α/2</sub>·σ‖E⟫)²</td><td>round <strong>up</strong></td></tr>
+      <tr><td><strong>n for p</strong> (7-3)</td><td class="fx">n = p̂q̂(⟪z<sub>α/2</sub>‖E⟫)²</td><td>p̂ = 0.5 if unknown; round <strong>up</strong></td></tr>
+      <tr><td><strong>Reverse</strong></td><td class="fx">x̄ = ⟪LCL + UCL‖2⟫ &nbsp; E = ⟪UCL − LCL‖2⟫ &nbsp; σ = ⟪E√n‖z⟫ &nbsp; z = ⟪E√n‖σ⟫</td><td>any symmetric interval</td></tr>
+      <tr><td><strong>Chapter 6 bridge</strong></td><td class="fx">x̄ ~ N(μ, σ/√n) &nbsp; z = ⟪x̄ − μ‖σ/√n⟫</td><td>CLT</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>2 · Critical values</h3>
+  <div>
+    <div class="tbl-wrap"><table>
+      <caption>z<sub>α/2</sub> (slide values)</caption>
+      <thead><tr><th>Confidence</th><th class="num">α</th><th class="num">α/2</th><th class="num">area left of +z</th><th class="num">z<sub>α/2</sub></th></tr></thead>
+      <tbody>
+        <tr><td>80%</td><td class="num">0.20</td><td class="num">0.10</td><td class="num">0.90</td><td class="num">1.28</td></tr>
+        <tr><td>90%</td><td class="num">0.10</td><td class="num">0.05</td><td class="num">0.95</td><td class="num"><strong>1.65</strong></td></tr>
+        <tr><td>95%</td><td class="num">0.05</td><td class="num">0.025</td><td class="num">0.975</td><td class="num"><strong>1.96</strong></td></tr>
+        <tr><td>98%</td><td class="num">0.02</td><td class="num">0.01</td><td class="num">0.99</td><td class="num">2.33</td></tr>
+        <tr><td>99%</td><td class="num">0.01</td><td class="num">0.005</td><td class="num">0.995</td><td class="num"><strong>2.58</strong></td></tr>
+      </tbody></table></div>
+    <div class="tbl-wrap"><table>
+      <caption>Table F excerpt: t<sub>α/2</sub> (computed; matches the textbook table)</caption>
+      <thead><tr><th>d.f.</th><th class="num">80%</th><th class="num">90%</th><th class="num">95%</th><th class="num">98%</th><th class="num">99%</th></tr></thead>
+      <tbody>TFROWS_FULL</tbody></table></div>
+  </div>
+
+  <h3>3 · The reverse questions (where most students lose marks)</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:36%">Given</th><th>Do</th></tr></thead>
+    <tbody>
+      <tr><td>An interval, asked for x̄ or p̂</td><td>Midpoint: (LCL + UCL)/2.</td></tr>
+      <tr><td>An interval, asked for E or the width</td><td>E = (UCL − LCL)/2; width = 2E.</td></tr>
+      <tr><td>An interval, n and confidence; asked for σ</td><td>σ = E√n / z.</td></tr>
+      <tr><td>An interval, n and σ; asked for the confidence level</td><td>z = E√n / σ, then middle area = 2·(area left of z) − 1 (B3 in the questions file).</td></tr>
+      <tr><td>The 95% interval; asked for the 90% one from the same data</td><td>Same centre; E<sub>90</sub> = E<sub>95</sub> × 1.65/1.96.</td></tr>
+      <tr><td>"Is the value 160 plausible?"</td><td>Plausible if it lies inside the interval, not plausible if outside. State the limits.</td></tr>
+      <tr><td>"What happens to E / the width if…"</td><td>Use E = z·σ/√n: confidence ↑ → wider; n × 4 → E ÷ 2; σ ↑ → wider; x̄ changes → no effect on width.</td></tr>
+      <tr><td>An interval for p and n; asked for X</td><td>X = n·p̂.</td></tr>
+    </tbody>
+  </table></div>
+  <ar t="الأسئلة العكسية بالعربي">الفترة متماثلة حول المركز، لذلك: <b>المركز</b> = متوسط الحدين ويعطي {{x̄}} أو {{p̂}}، و<b>نصف الطول</b> = {{E}}. ومن {{E = z·σ/√n}} نستخرج أي مجهول: {{σ = E√n/z}} أو {{z = E√n/σ}} ثم نحوّل z إلى مستوى ثقة. وسؤال «هل القيمة كذا مقبولة؟» جوابه: نعم إذا كانت داخل الفترة، ولا إذا كانت خارجها، مع ذكر الحدّين.</ar>
+
+  <h3>4 · All lecture examples at a glance</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Item</th><th>Given</th><th>Method</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Ex 24 (Ch 6)</td><td>μ 36.2, σ 3.7; X and x̄ (n 15) in 36–37.5</td><td>z, σ/√n</td><td>0.1567; 0.4963</td></tr>
+      <tr><td>Ex 16 (Ch 6)</td><td>n 150, p 0.289, X &gt; 50</td><td>normal approx., 50.5</td><td>0.0985</td></tr>
+      <tr><td>Ex 7-1</td><td>n 50, x̄ 54, σ 6.0, 95%</td><td>z 1.96</td><td>52.3 &lt; μ &lt; 55.7</td></tr>
+      <tr><td>Ex 7-2</td><td>n 42, x̄ 18, σ 3.2, 99%</td><td>z 2.58</td><td>16.7 &lt; μ &lt; 19.3 (17 to 19)</td></tr>
+      <tr><td>Exercise 10</td><td>n 50, x̄ 18.21, σ 5.92, 98%</td><td>z 2.33</td><td>16.26 &lt; μ &lt; 20.16</td></tr>
+      <tr><td>Ex 7-4</td><td>E 2, σ 4.2, 99%</td><td>n for μ</td><td>29.35 → 30</td></tr>
+      <tr><td>Exercise 21</td><td>E 2, σ 7.50, 95%</td><td>n for μ</td><td>54.02 → 55</td></tr>
+      <tr><td>Ex 7-5</td><td>n 22, 95%</td><td>Table F, d.f. 21</td><td>2.080</td></tr>
+      <tr><td>Ex 7-6</td><td>n 12, x̄ 42, s 8, 95%</td><td>t 2.201</td><td>36.92 &lt; μ &lt; 47.08</td></tr>
+      <tr><td>Ex 7-7</td><td>7 raw values, 99%</td><td>t 3.707</td><td>4785.2 &lt; μ &lt; 9297.6</td></tr>
+      <tr><td>Exercise 5</td><td>n 15, x̄ 44.2, s 2.6, 90%</td><td>t 1.761</td><td>43.0 &lt; μ &lt; 45.4</td></tr>
+      <tr><td>Ex 7-8</td><td>X 45, n 150</td><td>p̂, q̂</td><td>0.30, 0.70</td></tr>
+      <tr><td>Ex 7-9</td><td>X 323, n 1404, 90%</td><td>z 1.65</td><td>0.211 &lt; p &lt; 0.249</td></tr>
+      <tr><td>Exercise 3</td><td>p̂ 0.33, n 1000, 95%</td><td>z 1.96</td><td>0.301 &lt; p &lt; 0.359</td></tr>
+      <tr><td>Ex 7-11</td><td>p̂ 0.40, E 0.02, 95%</td><td>n for p</td><td>2304.96 → 2305</td></tr>
+      <tr><td>Ex 7-12</td><td>no p̂, E 0.02, 95%</td><td>n for p, 0.5</td><td>2401</td></tr>
+      <tr><td>Exercise 15</td><td>p̂ 40/200, E 0.04, 95%</td><td>n for p</td><td>385; 601 without p̂</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>5 · The ten mistakes that cost marks</h3>
+  <ol>
+    <li>Using z when only s is given (the choice depends on σ, not on n).</li>
+    <li>d.f. = n instead of n − 1.</li>
+    <li>Dividing by n instead of √n.</li>
+    <li>Using 2.05 (one tail) instead of 2.33 for 98%, or 1.645/1.65 for 95%.</li>
+    <li>Rounding the sample size to the nearest whole number instead of <strong>up</strong>.</li>
+    <li>"Within 3%" entered as E = 3 instead of 0.03.</li>
+    <li>p̂ written as a count (72) instead of a proportion (0.30).</li>
+    <li>Forgetting the condition check np̂ ≥ 5, nq̂ ≥ 5, or the normality assumption when n &lt; 30.</li>
+    <li>Interpretation about individuals ("95% of cars…") or probability ("95% chance μ is…").</li>
+    <li>Rounding in the middle of the calculation: keep σ/√n to 4 decimals, round only the limits.</li>
+  </ol>
+
+  <h3>6 · R for the lab quiz <span class="src">Outline CLO7-E · CLO8-C</span></h3>
+  <div class="cols2">
+    <div><p><strong>Critical values</strong></p>
+      <pre class="rout">qnorm(0.975)        # z for 95%: 1.959964
+qnorm(0.95)         # z for 90%: 1.644854
+qt(0.975, df = 21)  # t for 95%, d.f. 21: 2.079614</pre>
+      <p><strong>z interval from summary values</strong></p>
+      <pre class="rout">xbar + c(-1, 1) * qnorm(0.975) * sigma / sqrt(n)</pre>
+      <p><strong>Proportion interval and sample sizes</strong></p>
+      <pre class="rout">phat + c(-1, 1) * qnorm(0.95) * sqrt(phat*(1-phat)/n)
+ceiling((qnorm(0.995) * 4.2 / 2)^2)       # n for μ
+ceiling(0.25 * (qnorm(0.975) / 0.02)^2)  # n for p</pre></div>
+    <div><p><strong>t interval from raw data</strong> (Example 7-7)</p>
+      <pre class="rout">ROUT_77</pre>
+      <p class="note">Read only the <strong>confidence interval</strong> line and <strong>mean of x</strong> (the point estimate). <span class="v">df</span> = n − 1 gives n. The t and p-value lines test μ = 0 (Chapter 8). R uses exact critical values, so its limits differ slightly from the hand answer 4785.2 to 9297.6.</p></div>
+  </div>
+  <ar t="R بالعربي">في كويز المختبر قد يُطلب منك كتابة الأمر أو تفسير المخرجات. {{qnorm(0.975)}} تعطي z لثقة 95%، و {{qt(0.975, df)}} تعطي t. و {{t.test(x, conf.level = 0.99)}} تعطي فترة الثقة من البيانات الخام مباشرة: اقرأ سطر <b>confidence interval</b> وسطر <b>mean of x</b> (التقدير النقطي)، ومن {{df}} تعرف n لأن {{df = n − 1}}. أما سطر t و p-value فهو لاختبار الفرضيات في الفصل الثامن. و {{ceiling()}} تعني التقريب للأعلى في حجم العينة.</ar>
+
+  <ar t="ملخص الفصل كله في فقرة">الفصل السابع يبني <b>فترة ثقة</b> حول تقدير نقطي: {{تقدير ± هامش خطأ}}. للمتوسط مع σ معلومة نستخدم z، ومع σ مجهولة نستخدم t بدرجات حرية {{n − 1}}، وللنسبة نستخدم z مع {{√(p̂q̂/n)}}. هامش الخطأ يكبر مع زيادة الثقة ومع زيادة الانحراف، ويصغر مع زيادة n (أربعة أضعاف n تُنصّف الخطأ). حجم العينة: {{(zσ/E)²}} للمتوسط و {{p̂q̂(z/E)²}} للنسبة مع {{p̂ = 0.5}} عند عدم وجود تقدير، ونقرّب للأعلى دائمًا. والتفسير الصحيح: «نحن واثقون بنسبة ... أن <b>متوسط المجتمع</b> (أو نسبة المجتمع) يقع بين ... و ...».</ar>
+</section>

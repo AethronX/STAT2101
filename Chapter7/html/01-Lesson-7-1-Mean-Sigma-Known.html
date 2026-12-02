@@ -1,0 +1,1152 @@
+<title>Lesson 7-1 Mean, Sigma Known</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+span.g{text-transform:none}
+pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink-4);border-radius:3px;padding:7px 10px;margin:6px 0 8px;white-space:pre-wrap;break-inside:avoid;color:var(--fg)}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 7: Confidence Intervals and Sample Size</p>
+  <div class="meta-strip"><span class="chip"><strong>Week</strong> 10</span><span class="chip"><strong>CLO</strong> 7 · 8</span><span class="chip"><strong>File</strong> 2 / 7</span></div>
+</header>
+<section id="s71" style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head">
+    <span class="sec-num">7-1</span>
+    <h2>Confidence Intervals for the Mean When <span class="g">σ</span> Is Known, and Sample Size
+      <span class="ar">فترة الثقة للمتوسط عندما يكون الانحراف المعياري للمجتمع <span class="g">σ</span> معلومًا، وحجم العينة</span>
+    </h2>
+  </div>
+
+  <h3>0 · The bridge from Chapter 6: four distributions on one slide <span class="src">Slides · CLO6</span></h3>
+  <p>The deck opens with a review table. Each row is a variable, its mean, its standard deviation, and the z-score that standardises it. Row 7 (the sample mean) is the one Chapter 7 is built on.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Variable</th><th>Mean <span class="g">μ</span></th><th>Standard deviation <span class="g">σ</span></th><th>Standardise with</th><th>Used in</th></tr></thead>
+    <tbody>
+      <tr><td class="fx">Z ~ N(0, 1)</td><td class="num">0</td><td class="num">1</td><td>—</td><td>Table E</td></tr>
+      <tr><td class="fx">X ~ N(<span class="g">μ</span>, <span class="g">σ</span>)</td><td class="fx"><span class="g">μ</span></td><td class="fx"><span class="g">σ</span></td><td class="fx">z = <span class="frac"><span class="num">X − <span class="g">μ</span></span><span class="den"><span class="g">σ</span></span></span></td><td>one individual</td></tr>
+      <tr><td class="fx"><strong><span class="g">x̄</span> ~ N(<span class="g">μ</span>, <span class="g">σ</span>/√n)</strong></td><td class="fx"><span class="g">μ</span><sub><span class="g">x̄</span></sub> = <span class="g">μ</span></td><td class="fx"><span class="g">σ</span><sub><span class="g">x̄</span></sub> = <span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span> (standard error)</td><td class="fx">z = <span class="frac"><span class="num"><span class="g">x̄</span> − <span class="g">μ</span></span><span class="den"><span class="g">σ</span>/√n</span></span></td><td><strong>Chapter 7</strong></td></tr>
+      <tr><td class="fx">X ~ B(n, p)</td><td class="fx">n·p</td><td class="fx">√(n·p·q)</td><td class="fx">z = <span class="frac"><span class="num">X − np</span><span class="den">√(npq)</span></span></td><td>normal approximation</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Exercise 24 · Ages of proofreaders <span class="src">Slides</span></span><p>Mean age 36.2 years, <span class="g">σ</span> = 3.7, normal. (a) One proofreader: P(36 &lt; X &lt; 37.5). (b) A sample of 15: P(36 &lt; <span class="g">x̄</span> &lt; 37.5).</p></div>
+      <div class="a"><p>(a) z = <span class="frac"><span class="num">36 − 36.2</span><span class="den">3.7</span></span> = −0.05 and z = <span class="frac"><span class="num">37.5 − 36.2</span><span class="den">3.7</span></span> = 0.35.</p><p class="fx">P = 0.6368 − 0.4801 = <span class="ans">0.1567</span></p>
+        <p>(b) <span class="g">σ</span><sub><span class="g">x̄</span></sub> = 3.7/√15 = 0.955. z = <span class="frac"><span class="num">36 − 36.2</span><span class="den">0.955</span></span> = −0.21 and z = <span class="frac"><span class="num">37.5 − 36.2</span><span class="den">0.955</span></span> = 1.36.</p><p class="fx">P = 0.9131 − 0.4168 = <span class="ans">0.4963</span></p>
+        <p>Same band, three times the probability: means vary far less than individuals.</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 16 · College cities <span class="src">Slides</span></span><p>71.1% of State College's population are college students. In a random sample of 150 people, find P(more than 50 are <strong>not</strong> college students).</p></div>
+      <div class="a"><p>"Not a student" is the success: p = 1 − 0.711 = 0.289, q = 0.711. np = 43.35 and nq = 106.65 are both ≥ 5, so the normal approximation applies.</p>
+        <p class="fx"><span class="g">μ</span> = 150(0.289) = 43.35 &nbsp; <span class="g">σ</span> = √(150 × 0.289 × 0.711) = 5.55</p>
+        <p>"More than 50" = 51 or more, so with the continuity correction use 50.5: z = <span class="frac"><span class="num">50.5 − 43.35</span><span class="den">5.55</span></span> = 1.29.</p>
+        <p class="fx">P(X &gt; 50.5) = 1 − 0.9015 = <span class="ans">0.0985</span></p>
+        <p class="note">The slide's z formula has no correction; without it z = (50 − 43.35)/5.55 = 1.20 and P = 0.1151. The textbook answer is 0.0985. Follow the method your doctor used in Chapter 6.</p></div></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 680 244" style="max-width:680px" role="img" aria-label="Two normal curves with the same centre 36.2: a wide one for single ages and a tall narrow one for means of 15 ages; the band 36 to 37.5 holds far more area under the narrow curve" xmlns="http://www.w3.org/2000/svg">
+<line x1="40.0" y1="200.0" x2="640.0" y2="200.0" class="ln"/>
+<line x1="40.0" y1="200.0" x2="40.0" y2="205.0" class="ln"/>
+<text x="40.0" y="218.0" text-anchor="middle" class="m soft">26</text>
+<line x1="98.8" y1="200.0" x2="98.8" y2="205.0" class="ln"/>
+<text x="98.8" y="218.0" text-anchor="middle" class="m soft">28</text>
+<line x1="157.6" y1="200.0" x2="157.6" y2="205.0" class="ln"/>
+<text x="157.6" y="218.0" text-anchor="middle" class="m soft">30</text>
+<line x1="216.5" y1="200.0" x2="216.5" y2="205.0" class="ln"/>
+<text x="216.5" y="218.0" text-anchor="middle" class="m soft">32</text>
+<line x1="275.3" y1="200.0" x2="275.3" y2="205.0" class="ln"/>
+<text x="275.3" y="218.0" text-anchor="middle" class="m soft">34</text>
+<line x1="334.1" y1="200.0" x2="334.1" y2="205.0" class="ln"/>
+<text x="334.1" y="218.0" text-anchor="middle" class="m soft">36</text>
+<line x1="392.9" y1="200.0" x2="392.9" y2="205.0" class="ln"/>
+<text x="392.9" y="218.0" text-anchor="middle" class="m soft">38</text>
+<line x1="451.8" y1="200.0" x2="451.8" y2="205.0" class="ln"/>
+<text x="451.8" y="218.0" text-anchor="middle" class="m soft">40</text>
+<line x1="510.6" y1="200.0" x2="510.6" y2="205.0" class="ln"/>
+<text x="510.6" y="218.0" text-anchor="middle" class="m soft">42</text>
+<line x1="569.4" y1="200.0" x2="569.4" y2="205.0" class="ln"/>
+<text x="569.4" y="218.0" text-anchor="middle" class="m soft">44</text>
+<line x1="628.2" y1="200.0" x2="628.2" y2="205.0" class="ln"/>
+<text x="628.2" y="218.0" text-anchor="middle" class="m soft">46</text>
+<polygon points="334.1,200.0 334.1,43.5 334.7,42.9 335.2,42.3 335.8,41.8 336.3,41.4 336.9,41.0 337.4,40.7 338.0,40.4 338.5,40.2 339.1,40.1 339.6,40.0 340.2,40.0 340.7,40.1 341.3,40.2 341.8,40.3 342.4,40.6 342.9,40.9 343.5,41.2 344.0,41.6 344.6,42.1 345.1,42.7 345.7,43.3 346.3,43.9 346.8,44.6 347.4,45.4 347.9,46.2 348.5,47.1 349.0,48.0 349.6,49.0 350.1,50.0 350.7,51.1 351.2,52.2 351.8,53.4 352.3,54.7 352.9,55.9 353.4,57.2 354.0,58.6 354.5,60.0 355.1,61.4 355.6,62.9 356.2,64.4 356.7,66.0 357.3,67.6 357.8,69.2 358.4,70.8 358.9,72.5 359.5,74.2 360.0,75.9 360.6,77.7 361.1,79.4 361.7,81.2 362.2,83.0 362.8,84.9 363.3,86.7 363.9,88.6 364.4,90.4 365.0,92.3 365.6,94.2 366.1,96.1 366.7,98.0 367.2,99.9 367.8,101.8 368.3,103.7 368.9,105.6 369.4,107.5 370.0,109.4 370.5,111.3 371.1,113.2 371.6,115.0 372.2,116.9 372.7,118.8 373.3,120.6 373.8,122.5 374.4,124.3 374.9,126.1 375.5,127.9 376.0,129.7 376.6,131.4 377.1,133.2 377.7,134.9 378.2,136.6 378.2,200.0" class="wash2"/>
+<polygon points="334.1,200.0 334.1,158.7 334.7,158.7 335.2,158.7 335.8,158.7 336.3,158.7 336.9,158.7 337.4,158.7 338.0,158.7 338.5,158.7 339.1,158.7 339.6,158.7 340.2,158.7 340.7,158.7 341.3,158.7 341.8,158.7 342.4,158.7 342.9,158.7 343.5,158.7 344.0,158.7 344.6,158.7 345.1,158.7 345.7,158.7 346.3,158.8 346.8,158.8 347.4,158.8 347.9,158.8 348.5,158.8 349.0,158.8 349.6,158.8 350.1,158.9 350.7,158.9 351.2,158.9 351.8,158.9 352.3,159.0 352.9,159.0 353.4,159.0 354.0,159.0 354.5,159.1 355.1,159.1 355.6,159.1 356.2,159.1 356.7,159.2 357.3,159.2 357.8,159.2 358.4,159.3 358.9,159.3 359.5,159.3 360.0,159.4 360.6,159.4 361.1,159.5 361.7,159.5 362.2,159.5 362.8,159.6 363.3,159.6 363.9,159.7 364.4,159.7 365.0,159.8 365.6,159.8 366.1,159.9 366.7,159.9 367.2,160.0 367.8,160.0 368.3,160.1 368.9,160.1 369.4,160.2 370.0,160.2 370.5,160.3 371.1,160.3 371.6,160.4 372.2,160.5 372.7,160.5 373.3,160.6 373.8,160.6 374.4,160.7 374.9,160.8 375.5,160.8 376.0,160.9 376.6,161.0 377.1,161.0 377.7,161.1 378.2,161.2 378.2,200.0" class="wash1"/>
+<polyline points="40.0,199.1 43.8,199.0 47.5,198.9 51.3,198.8 55.0,198.7 58.7,198.5 62.5,198.4 66.2,198.3 70.0,198.1 73.8,197.9 77.5,197.7 81.2,197.6 85.0,197.3 88.7,197.1 92.5,196.9 96.3,196.6 100.0,196.4 103.8,196.1 107.5,195.8 111.2,195.5 115.0,195.1 118.7,194.8 122.5,194.4 126.3,194.0 130.0,193.6 133.8,193.1 137.5,192.7 141.2,192.2 145.0,191.7 148.7,191.2 152.5,190.6 156.3,190.1 160.0,189.5 163.8,188.9 167.5,188.2 171.2,187.6 175.0,186.9 178.8,186.2 182.5,185.5 186.2,184.8 190.0,184.0 193.8,183.3 197.5,182.5 201.3,181.7 205.0,180.9 208.7,180.0 212.5,179.2 216.2,178.4 220.0,177.5 223.8,176.7 227.5,175.8 231.2,174.9 235.0,174.1 238.8,173.2 242.5,172.3 246.3,171.5 250.0,170.7 253.7,169.8 257.5,169.0 261.3,168.2 265.0,167.4 268.7,166.7 272.5,165.9 276.2,165.2 280.0,164.5 283.8,163.9 287.5,163.2 291.3,162.6 295.0,162.1 298.8,161.6 302.5,161.1 306.2,160.6 310.0,160.2 313.7,159.9 317.5,159.6 321.2,159.3 325.0,159.1 328.7,158.9 332.5,158.8 336.2,158.7 340.0,158.7 343.8,158.7 347.5,158.8 351.2,158.9 355.0,159.1 358.8,159.3 362.5,159.6 366.3,159.9 370.0,160.2 373.7,160.6 377.5,161.1 381.2,161.6 385.0,162.1 388.8,162.6 392.5,163.2 396.2,163.9 400.0,164.5 403.8,165.2 407.5,165.9 411.3,166.7 415.0,167.4 418.7,168.2 422.5,169.0 426.2,169.8 430.0,170.7 433.8,171.5 437.5,172.3 441.2,173.2 445.0,174.1 448.8,174.9 452.5,175.8 456.2,176.7 460.0,177.5 463.8,178.4 467.5,179.2 471.3,180.0 475.0,180.9 478.7,181.7 482.5,182.5 486.3,183.3 490.0,184.0 493.7,184.8 497.5,185.5 501.2,186.2 505.0,186.9 508.8,187.6 512.5,188.2 516.2,188.9 520.0,189.5 523.8,190.1 527.5,190.6 531.2,191.2 535.0,191.7 538.8,192.2 542.5,192.7 546.2,193.1 550.0,193.6 553.8,194.0 557.5,194.4 561.2,194.8 565.0,195.1 568.8,195.5 572.5,195.8 576.3,196.1 580.0,196.4 583.8,196.6 587.5,196.9 591.2,197.1 595.0,197.3 598.8,197.6 602.5,197.7 606.2,197.9 610.0,198.1 613.8,198.3 617.5,198.4 621.3,198.5 625.0,198.7 628.8,198.8 632.5,198.9 636.2,199.0 640.0,199.1" class="ln s1 thick"/>
+<polyline points="187.1,200.0 189.0,200.0 190.9,200.0 192.8,200.0 194.7,200.0 196.6,200.0 198.5,200.0 200.4,200.0 202.4,200.0 204.3,200.0 206.2,200.0 208.1,200.0 210.0,200.0 211.9,200.0 213.8,200.0 215.7,200.0 217.6,200.0 219.6,200.0 221.5,200.0 223.4,200.0 225.3,200.0 227.2,199.9 229.1,199.9 231.0,199.9 232.9,199.9 234.9,199.9 236.8,199.8 238.7,199.8 240.6,199.7 242.5,199.6 244.4,199.5 246.3,199.4 248.2,199.2 250.1,199.0 252.1,198.8 254.0,198.5 255.9,198.2 257.8,197.8 259.7,197.3 261.6,196.7 263.5,196.1 265.4,195.3 267.4,194.3 269.3,193.3 271.2,192.0 273.1,190.6 275.0,189.0 276.9,187.1 278.8,185.0 280.7,182.7 282.6,180.1 284.6,177.2 286.5,173.9 288.4,170.4 290.3,166.5 292.2,162.3 294.1,157.8 296.0,153.0 297.9,147.8 299.9,142.3 301.8,136.6 303.7,130.6 305.6,124.4 307.5,118.0 309.4,111.5 311.3,105.0 313.2,98.4 315.1,91.8 317.1,85.4 319.0,79.1 320.9,73.1 322.8,67.4 324.7,62.0 326.6,57.2 328.5,52.8 330.4,49.0 332.4,45.8 334.3,43.3 336.2,41.5 338.1,40.4 340.0,40.0 341.9,40.4 343.8,41.5 345.7,43.3 347.6,45.8 349.6,49.0 351.5,52.8 353.4,57.2 355.3,62.0 357.2,67.4 359.1,73.1 361.0,79.1 362.9,85.4 364.9,91.8 366.8,98.4 368.7,105.0 370.6,111.5 372.5,118.0 374.4,124.4 376.3,130.6 378.2,136.6 380.1,142.3 382.1,147.8 384.0,153.0 385.9,157.8 387.8,162.3 389.7,166.5 391.6,170.4 393.5,173.9 395.4,177.2 397.4,180.1 399.3,182.7 401.2,185.0 403.1,187.1 405.0,189.0 406.9,190.6 408.8,192.0 410.7,193.3 412.6,194.3 414.6,195.3 416.5,196.1 418.4,196.7 420.3,197.3 422.2,197.8 424.1,198.2 426.0,198.5 427.9,198.8 429.9,199.0 431.8,199.2 433.7,199.4 435.6,199.5 437.5,199.6 439.4,199.7 441.3,199.8 443.2,199.8 445.1,199.9 447.1,199.9 449.0,199.9 450.9,199.9 452.8,199.9 454.7,200.0 456.6,200.0 458.5,200.0 460.4,200.0 462.4,200.0 464.3,200.0 466.2,200.0 468.1,200.0 470.0,200.0 471.9,200.0 473.8,200.0 475.7,200.0 477.6,200.0 479.6,200.0 481.5,200.0 483.4,200.0 485.3,200.0 487.2,200.0 489.1,200.0 491.0,200.0 492.9,200.0" class="ln s2 thick"/>
+<line x1="334.1" y1="30.0" x2="334.1" y2="200.0" class="ln-soft dash"/>
+<line x1="378.2" y1="30.0" x2="378.2" y2="200.0" class="ln-soft dash"/>
+<text x="330.1" y="26.0" text-anchor="end" class="m">36</text>
+<text x="382.2" y="26.0" text-anchor="start" class="m">37.5</text>
+<text x="469.4" y="64.0" text-anchor="start" class="sm b t2">x̄ for n = 15: σx̄ = 3.7/√15 = 0.955</text>
+<text x="469.4" y="82.0" text-anchor="start" class="sm b t2">P(36 &lt; x̄ &lt; 37.5) = 0.4963</text>
+<text x="498.8" y="166.0" text-anchor="start" class="sm b t1">one proofreader: σ = 3.7</text>
+<text x="498.8" y="184.0" text-anchor="start" class="sm b t1">P(36 &lt; X &lt; 37.5) = 0.1567</text>
+<text x="340.0" y="236.0" text-anchor="middle" class="m b">μ = 36.2</text>
+</svg><figcaption>Chapter 6 review, Exercise 24 to scale. Both curves are centred at <span class="g">μ</span> = 36.2, but the sample mean of 15 ages has standard error 0.955 instead of 3.7, so the same band 36–37.5 captures 0.4963 of the means and only 0.1567 of single ages. This narrowing is the reason a confidence interval works.<span class="ar">مراجعة الفصل السادس (تمرين <span dir="ltr" style="white-space:nowrap">24)</span> مرسومة بمقياس حقيقي: المنحنيان مركزهما <span dir="ltr" style="white-space:nowrap"><span class="g">μ</span> = 36.2</span>، لكن متوسط <span dir="ltr" style="white-space:nowrap">15</span> عمرًا انحرافه المعياري <span dir="ltr" style="white-space:nowrap">0.955</span> بدل <span dir="ltr" style="white-space:nowrap">3.7</span>، لذلك الفترة نفسها <span dir="ltr" style="white-space:nowrap">36</span>–<span dir="ltr" style="white-space:nowrap">37.5</span> تحتوي <span dir="ltr" style="white-space:nowrap">0.4963</span> من المتوسطات و <span dir="ltr" style="white-space:nowrap">0.1567</span> فقط من الأعمار المفردة. هذا التضيّق هو أساس فترة الثقة.</span></figcaption></figure>
+  <figure class="dg"><svg viewBox="0 0 680 234" style="max-width:680px" role="img" aria-label="Binomial bars for the number of non-students in 150 people with a normal curve over them; bars from 51 up are shaded and the curve area is shaded from 50.5" xmlns="http://www.w3.org/2000/svg">
+<line x1="40.0" y1="190.0" x2="640.0" y2="190.0" class="ln"/>
+<line x1="65.7" y1="190.0" x2="65.7" y2="195.0" class="ln"/>
+<text x="65.7" y="208.0" text-anchor="middle" class="m soft">28</text>
+<line x1="134.3" y1="190.0" x2="134.3" y2="195.0" class="ln"/>
+<text x="134.3" y="208.0" text-anchor="middle" class="m soft">32</text>
+<line x1="202.9" y1="190.0" x2="202.9" y2="195.0" class="ln"/>
+<text x="202.9" y="208.0" text-anchor="middle" class="m soft">36</text>
+<line x1="271.4" y1="190.0" x2="271.4" y2="195.0" class="ln"/>
+<text x="271.4" y="208.0" text-anchor="middle" class="m soft">40</text>
+<line x1="340.0" y1="190.0" x2="340.0" y2="195.0" class="ln"/>
+<text x="340.0" y="208.0" text-anchor="middle" class="m soft">44</text>
+<line x1="408.6" y1="190.0" x2="408.6" y2="195.0" class="ln"/>
+<text x="408.6" y="208.0" text-anchor="middle" class="m soft">48</text>
+<line x1="477.1" y1="190.0" x2="477.1" y2="195.0" class="ln"/>
+<text x="477.1" y="208.0" text-anchor="middle" class="m soft">52</text>
+<line x1="545.7" y1="190.0" x2="545.7" y2="195.0" class="ln"/>
+<text x="545.7" y="208.0" text-anchor="middle" class="m soft">56</text>
+<line x1="614.3" y1="190.0" x2="614.3" y2="195.0" class="ln"/>
+<text x="614.3" y="208.0" text-anchor="middle" class="m soft">60</text>
+<rect x="40.0" y="188.5" width="17.1" height="1.5" rx="0" class="bg ln-soft"/>
+<rect x="57.1" y="187.3" width="17.1" height="2.7" rx="0" class="bg ln-soft"/>
+<rect x="74.3" y="185.4" width="17.1" height="4.6" rx="0" class="bg ln-soft"/>
+<rect x="91.4" y="182.4" width="17.1" height="7.6" rx="0" class="bg ln-soft"/>
+<rect x="108.6" y="178.1" width="17.1" height="11.9" rx="0" class="bg ln-soft"/>
+<rect x="125.7" y="172.0" width="17.1" height="18.0" rx="0" class="bg ln-soft"/>
+<rect x="142.9" y="163.9" width="17.1" height="26.1" rx="0" class="bg ln-soft"/>
+<rect x="160.0" y="153.4" width="17.1" height="36.6" rx="0" class="bg ln-soft"/>
+<rect x="177.1" y="140.7" width="17.1" height="49.3" rx="0" class="bg ln-soft"/>
+<rect x="194.3" y="126.0" width="17.1" height="64.0" rx="0" class="bg ln-soft"/>
+<rect x="211.4" y="109.9" width="17.1" height="80.1" rx="0" class="bg ln-soft"/>
+<rect x="228.6" y="93.2" width="17.1" height="96.8" rx="0" class="bg ln-soft"/>
+<rect x="245.7" y="77.0" width="17.1" height="113.0" rx="0" class="bg ln-soft"/>
+<rect x="262.9" y="62.5" width="17.1" height="127.5" rx="0" class="bg ln-soft"/>
+<rect x="280.0" y="51.0" width="17.1" height="139.0" rx="0" class="bg ln-soft"/>
+<rect x="297.1" y="43.3" width="17.1" height="146.7" rx="0" class="bg ln-soft"/>
+<rect x="314.3" y="40.3" width="17.1" height="149.7" rx="0" class="bg ln-soft"/>
+<rect x="331.4" y="42.0" width="17.1" height="148.0" rx="0" class="bg ln-soft"/>
+<rect x="348.6" y="48.3" width="17.1" height="141.7" rx="0" class="bg ln-soft"/>
+<rect x="365.7" y="58.5" width="17.1" height="131.5" rx="0" class="bg ln-soft"/>
+<rect x="382.9" y="71.7" width="17.1" height="118.3" rx="0" class="bg ln-soft"/>
+<rect x="400.0" y="86.9" width="17.1" height="103.1" rx="0" class="bg ln-soft"/>
+<rect x="417.1" y="102.7" width="17.1" height="87.3" rx="0" class="bg ln-soft"/>
+<rect x="434.3" y="118.3" width="17.1" height="71.7" rx="0" class="bg ln-soft"/>
+<rect x="451.4" y="132.9" width="17.1" height="57.1" rx="0" class="wash2 ln s2"/>
+<rect x="468.6" y="145.8" width="17.1" height="44.2" rx="0" class="wash2 ln s2"/>
+<rect x="485.7" y="156.8" width="17.1" height="33.2" rx="0" class="wash2 ln s2"/>
+<rect x="502.9" y="165.7" width="17.1" height="24.3" rx="0" class="wash2 ln s2"/>
+<rect x="520.0" y="172.8" width="17.1" height="17.2" rx="0" class="wash2 ln s2"/>
+<rect x="537.1" y="178.1" width="17.1" height="11.9" rx="0" class="wash2 ln s2"/>
+<rect x="554.3" y="182.0" width="17.1" height="8.0" rx="0" class="wash2 ln s2"/>
+<rect x="571.4" y="184.8" width="17.1" height="5.2" rx="0" class="wash2 ln s2"/>
+<rect x="588.6" y="186.7" width="17.1" height="3.3" rx="0" class="wash2 ln s2"/>
+<rect x="605.7" y="188.0" width="17.1" height="2.0" rx="0" class="wash2 ln s2"/>
+<rect x="622.9" y="188.8" width="17.1" height="1.2" rx="0" class="wash2 ln s2"/>
+<polygon points="451.4,190.0 451.4,124.5 453.8,126.6 456.1,128.7 458.5,130.7 460.9,132.7 463.2,134.6 465.6,136.5 467.9,138.4 470.3,140.3 472.6,142.1 475.0,143.9 477.4,145.6 479.7,147.3 482.1,148.9 484.4,150.6 486.8,152.1 489.1,153.7 491.5,155.2 493.9,156.6 496.2,158.0 498.6,159.4 500.9,160.7 503.3,162.0 505.6,163.3 508.0,164.5 510.4,165.7 512.7,166.8 515.1,167.9 517.4,168.9 519.8,169.9 522.1,170.9 524.5,171.9 526.9,172.8 529.2,173.6 531.6,174.5 533.9,175.3 536.3,176.0 538.6,176.8 541.0,177.5 543.4,178.2 545.7,178.8 548.1,179.4 550.4,180.0 552.8,180.6 555.1,181.1 557.5,181.6 559.9,182.1 562.2,182.6 564.6,183.0 566.9,183.4 569.3,183.8 571.6,184.2 574.0,184.6 576.4,184.9 578.7,185.2 581.1,185.5 583.4,185.8 585.8,186.1 588.1,186.3 590.5,186.6 592.9,186.8 595.2,187.0 597.6,187.2 599.9,187.4 602.3,187.6 604.6,187.7 607.0,187.9 609.4,188.1 611.7,188.2 614.1,188.3 616.4,188.4 618.8,188.6 621.1,188.7 623.5,188.8 625.9,188.8 628.2,188.9 630.6,189.0 632.9,189.1 635.3,189.2 637.6,189.2 640.0,189.3 640.0,190.0" class="washA"/>
+<polyline points="40.0,188.5 43.8,188.3 47.5,188.1 51.2,187.9 55.0,187.6 58.8,187.3 62.5,187.0 66.2,186.7 70.0,186.3 73.8,185.9 77.5,185.4 81.2,184.9 85.0,184.4 88.8,183.8 92.5,183.1 96.2,182.4 100.0,181.7 103.8,180.9 107.5,180.0 111.2,179.0 115.0,178.0 118.8,176.9 122.5,175.7 126.2,174.4 130.0,173.1 133.8,171.7 137.5,170.1 141.2,168.5 145.0,166.8 148.8,165.0 152.5,163.1 156.2,161.0 160.0,158.9 163.8,156.7 167.5,154.4 171.2,151.9 175.0,149.4 178.8,146.8 182.5,144.0 186.2,141.2 190.0,138.3 193.8,135.2 197.5,132.1 201.2,128.9 205.0,125.7 208.8,122.4 212.5,119.0 216.2,115.5 220.0,112.0 223.8,108.5 227.5,104.9 231.2,101.3 235.0,97.8 238.8,94.2 242.5,90.6 246.2,87.1 250.0,83.6 253.8,80.1 257.5,76.8 261.2,73.4 265.0,70.2 268.8,67.1 272.5,64.1 276.2,61.3 280.0,58.5 283.8,55.9 287.5,53.5 291.2,51.3 295.0,49.2 298.8,47.3 302.5,45.6 306.2,44.2 310.0,42.9 313.8,41.9 317.5,41.1 321.2,40.5 325.0,40.1 328.8,40.0 332.5,40.1 336.2,40.5 340.0,41.0 343.8,41.8 347.5,42.9 351.2,44.1 355.0,45.6 358.8,47.2 362.5,49.1 366.2,51.1 370.0,53.4 373.8,55.8 377.5,58.4 381.2,61.1 385.0,64.0 388.8,66.9 392.5,70.1 396.2,73.3 400.0,76.6 403.8,79.9 407.5,83.4 411.2,86.9 415.0,90.4 418.8,94.0 422.5,97.6 426.2,101.1 430.0,104.7 433.8,108.3 437.5,111.8 441.2,115.3 445.0,118.8 448.8,122.2 452.5,125.5 456.2,128.8 460.0,132.0 463.8,135.1 467.5,138.1 471.2,141.0 475.0,143.9 478.8,146.6 482.5,149.2 486.2,151.8 490.0,154.2 493.8,156.6 497.5,158.8 501.2,160.9 505.0,162.9 508.8,164.9 512.5,166.7 516.2,168.4 520.0,170.0 523.8,171.6 527.5,173.0 531.2,174.4 535.0,175.6 538.8,176.8 542.5,177.9 546.2,179.0 550.0,179.9 553.8,180.8 557.5,181.6 561.2,182.4 565.0,183.1 568.8,183.7 572.5,184.3 576.2,184.9 580.0,185.4 583.8,185.8 587.5,186.3 591.2,186.6 595.0,187.0 598.8,187.3 602.5,187.6 606.2,187.9 610.0,188.1 613.8,188.3 617.5,188.5 621.2,188.7 625.0,188.8 628.8,189.0 632.5,189.1 636.2,189.2 640.0,189.3" class="ln sA thick"/>
+<line x1="451.4" y1="34.0" x2="451.4" y2="190.0" class="ln sA dash"/>
+<text x="455.4" y="32.0" text-anchor="start" class="sm b tA">50.5 (continuity correction)</text>
+<text x="328.9" y="226.0" text-anchor="middle" class="m b">μ = np = 43.35</text>
+<text x="100.0" y="60.0" text-anchor="start" class="m">σ = √(npq) = 5.55</text>
+<text x="545.7" y="96.0" text-anchor="middle" class="sm b t2">X &gt; 50 means 51, 52, …</text>
+<text x="545.7" y="112.0" text-anchor="middle" class="sm b tA">P ≈ P(Z &gt; 1.29) = 0.0985</text>
+</svg><figcaption>Chapter 6 review, Exercise 16 to scale. X = non-students in 150, with p = 1 − 0.711 = 0.289. "More than 50" starts at the bar for 51, whose left edge is 50.5, so the textbook uses 50.5 (continuity correction).<span class="ar">مراجعة الفصل السادس (تمرين <span dir="ltr" style="white-space:nowrap">16)</span>: X عدد غير الطلاب في <span dir="ltr" style="white-space:nowrap">150</span> شخصًا و <span dir="ltr" style="white-space:nowrap">p = 1 − 0.711 = 0.289</span>. «أكثر من <span dir="ltr" style="white-space:nowrap">50</span>» تبدأ من العمود <span dir="ltr" style="white-space:nowrap">51</span> وحافته اليسرى <span dir="ltr" style="white-space:nowrap">50.5</span>، لذلك يستخدم الكتاب <span dir="ltr" style="white-space:nowrap">50.5 (</span>تصحيح الاستمرارية).</span></figcaption></figure>
+  <div class="ar-note"><span class="lbl">الربط مع الفصل السادس</span>في الفصل السادس عرفنا أن متوسط العينة <span class="v" dir="ltr"><span class="g">x̄</span></span> يتبع توزيعًا طبيعيًا مركزه <span class="v" dir="ltr"><span class="g">μ</span></span> وانحرافه المعياري <span class="v" dir="ltr"><span class="g">σ</span>/√n</span> (ويسمى <b>الخطأ المعياري</b>). لاحظ في تمرين 24: الفترة نفسها 36 إلى 37.5 تحتوي 16% فقط من الأعمار المفردة، لكنها تحتوي 50% تقريبًا من متوسطات العينات. لأن المتوسطات قريبة من <span class="g">μ</span>، نستطيع أن نبني حول <span class="v" dir="ltr"><span class="g">x̄</span></span> فترة نثق أنها تحتوي <span class="g">μ</span>. هذا هو الفصل السابع كله.</div>
+
+  <h3>1 · Estimation: point estimate and interval estimate <span class="src">Slides · CLO7</span></h3>
+  <p>A researcher wants the average age of the residents of a town. A random sample of 100 residents has mean age 57. From the sample mean, the researcher infers that the average age of <em>all</em> residents is 57 years: a <strong>point estimate</strong>. The same researcher may instead say "I am 95% confident that <span class="g">μ</span> is between 40 and 80": an <strong>interval estimate</strong> with a <strong>confidence level</strong>.</p>
+  <figure class="dg"><svg viewBox="0 0 680 204" style="max-width:680px" role="img" aria-label="Tree: estimation splits into a point estimate, a single number, and an interval estimate, a range with a confidence level" xmlns="http://www.w3.org/2000/svg">
+<rect x="250.0" y="14.0" width="180.0" height="40.0" rx="5" class="washA ln sA"/>
+<text x="340.0" y="39.0" text-anchor="middle" class="b tA">Estimation</text>
+<line x1="340.0" y1="54.0" x2="340.0" y2="70.0" class="ln"/>
+<line x1="160.0" y1="70.0" x2="520.0" y2="70.0" class="ln"/>
+<line x1="160.0" y1="70.0" x2="160.0" y2="84.0" class="ln"/>
+<line x1="520.0" y1="70.0" x2="520.0" y2="84.0" class="ln"/>
+<rect x="50.0" y="84.0" width="220.0" height="40.0" rx="5" class="wash1 ln s1"/>
+<text x="160.0" y="109.0" text-anchor="middle" class="b t1">Point estimate</text>
+<rect x="410.0" y="84.0" width="220.0" height="40.0" rx="5" class="wash2 ln s2"/>
+<text x="520.0" y="109.0" text-anchor="middle" class="b t2">Interval estimate</text>
+<text x="160.0" y="148.0" text-anchor="middle" class="b">μ̂ = x̄   ·   p̂ = X/n</text>
+<text x="160.0" y="170.0" text-anchor="middle" class="sm soft">one number, e.g. 57 years</text>
+<text x="160.0" y="190.0" text-anchor="middle" class="sm soft">no measure of how close it is</text>
+<text x="520.0" y="148.0" text-anchor="middle" class="m b">x̄ − E &lt; μ &lt; x̄ + E</text>
+<text x="520.0" y="170.0" text-anchor="middle" class="sm soft">a range, e.g. 40 to 80 years</text>
+<text x="520.0" y="190.0" text-anchor="middle" class="sm soft">+ a confidence level (95%)</text>
+</svg><figcaption>A point estimate is one number (the sample mean 57 years for the town's residents). An interval estimate gives a range and says how confident we are that it contains the parameter. It may or may not contain the parameter.<span class="ar">التقدير نوعان: تقدير نقطي (رقم واحد مثل <span dir="ltr" style="white-space:nowrap">57</span> سنة) وتقدير بفترة (مدى مثل <span dir="ltr" style="white-space:nowrap">40</span> إلى <span dir="ltr" style="white-space:nowrap">80</span> سنة مع مستوى ثقة <span dir="ltr" style="white-space:nowrap">95%)</span>. فترة الثقة قد تحتوي المعلمة وقد لا تحتويها.</span></figcaption></figure>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:20%">Term</th><th>Definition (exam wording)</th><th style="width:26%">Example</th></tr></thead>
+    <tbody>
+      <tr><td><span class="term">Point estimate</span><span class="arn">التقدير النقطي</span></td><td>A specific numerical value estimate of a parameter. The best point estimate of the population mean <span class="g">μ</span> is the sample mean <span class="g">x̄</span>: <span class="g">μ̂</span> = <span class="g">x̄</span>.</td><td>57 years; 54 days (Ex 7-1).</td></tr>
+      <tr><td><span class="term">Interval estimate</span><span class="arn">التقدير بفترة</span></td><td>An interval or a range of values used to estimate the parameter. This estimate <strong>may or may not contain</strong> the value of the parameter being estimated: <span class="v"><span class="g">μ</span> ∈ <span class="g">x̄</span> ± error</span>.</td><td>40 to 80 years.</td></tr>
+      <tr><td><span class="term">Confidence level</span><span class="arn">مستوى الثقة</span></td><td>The probability that the interval estimate will contain the parameter (the long-run success rate of the method): <span class="v">1 − <span class="g">α</span> = P(<span class="g">x̄</span> − E &lt; <span class="g">μ</span> &lt; <span class="g">x̄</span> + E)</span>.</td><td>95%, so <span class="g">α</span> = 0.05.</td></tr>
+      <tr><td><span class="term">Confidence interval</span><span class="arn">فترة الثقة</span></td><td>A specific interval estimate of a parameter determined by using data obtained from a sample and by using the specific confidence level of the estimate.</td><td>52.3 &lt; <span class="g">μ</span> &lt; 55.7.</td></tr>
+      <tr><td><span class="term">Margin of error E</span><span class="arn">هامش الخطأ</span></td><td>The maximum likely difference between the point estimate and the parameter: <span class="v">E = z<sub><span class="g">α</span>/2</sub>(<span class="g">σ</span>/√n)</span>. Also called the maximal error of the estimate.</td><td>1.7 days.</td></tr>
+      <tr><td><span class="term">LCL, UCL</span></td><td>Lower and upper confidence limits: <span class="v"><span class="g">x̄</span> − E</span> and <span class="v"><span class="g">x̄</span> + E</span>.</td><td>52.3 and 55.7.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The two questions the slides attach to an interval estimate: <strong>how do you calculate the error?</strong> (section 2) and <strong>how confident are we that the parameter is in the interval?</strong> (section 4).</p>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: التقدير</span>التقدير النقطي رقم واحد (مثل 57 سنة)، وهو بسيط لكنه لا يخبرنا كم هو قريب من الحقيقة. أما فترة الثقة فهي مدى من القيم مع <b>مستوى ثقة</b> (مثل 95%) يبيّن مدى ثقتنا بأن الفترة تحتوي المعلمة. أفضل تقدير نقطي لمتوسط المجتمع <span class="v" dir="ltr"><span class="g">μ</span></span> هو متوسط العينة <span class="v" dir="ltr"><span class="g">x̄</span></span>. والفترة قد تحتوي المعلمة وقد لا تحتويها، لذلك نتكلم عن <b>ثقة</b> وليس يقين.</div>
+
+  <h3>2 · Where the formula comes from <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>By the CLT, about 95% of the means of same-size samples fall within <strong>±1.96 standard errors</strong> of <span class="g">μ</span>, that is in <span class="v"><span class="g">μ</span> ± 1.96(<span class="g">σ</span>/√n)</span>. So if a specific sample mean <span class="g">x̄</span> is selected, there is a 95% probability that the interval <span class="v"><span class="g">μ</span> ± 1.96(<span class="g">σ</span>/√n)</span> contains <span class="g">x̄</span>. Turned around, the interval <span class="v"><span class="g">x̄</span> ± 1.96(<span class="g">σ</span>/√n)</span> will contain <span class="g">μ</span> for 95% of samples:</p>
+      <p class="fx"><span class="g">x̄</span> − 1.96<span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span> &lt; <span class="g">μ</span> &lt; <span class="g">x̄</span> + 1.96<span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span></p>
+      <p>In general, start from the z-score of <span class="g">x̄</span> and solve for the distance between <span class="g">x̄</span> and <span class="g">μ</span>:</p>
+      <p class="fx">z<sub><span class="g">α</span>/2</sub> = <span class="frac"><span class="num"><span class="g">x̄</span> − <span class="g">μ</span></span><span class="den"><span class="g">σ</span>/√n</span></span> &nbsp;⟹&nbsp; <span class="g">x̄</span> − <span class="g">μ</span> = z<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span> = E</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · CI for <span class="g">μ</span>, <span class="g">σ</span> known</div>
+      <p class="fx"><span class="g">x̄</span> − z<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span> &lt; <span class="g">μ</span> &lt; <span class="g">x̄</span> + z<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span></p>
+      <p class="fx">E = z<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span> &nbsp; (margin of error)</p>
+      <p class="note"><strong>Assumptions</strong> (write them when asked "state the assumptions"): (1) the sample is a <strong>random sample</strong>; (2) either <strong>n ≥ 30</strong>, or the population is <strong>normally distributed</strong> when n &lt; 30.</p>
+      <p class="note">z<sub><span class="g">α</span>/2</sub>: 90% → <strong>1.65</strong> · 95% → <strong>1.96</strong> · 99% → <strong>2.58</strong> (slide) · 98% → 2.33 · 80% → 1.28.</p></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 680 264" style="max-width:680px" role="img" aria-label="Standard normal curve with the middle 95 percent shaded between minus 1.96 and 1.96 and 0.025 in each tail" xmlns="http://www.w3.org/2000/svg">
+<polygon points="167.1,200.0 167.1,175.8 171.4,173.4 175.7,170.9 180.0,168.1 184.4,165.2 188.7,162.1 193.0,158.8 197.3,155.4 201.6,151.7 206.0,147.9 210.3,144.0 214.6,139.9 218.9,135.6 223.3,131.2 227.6,126.7 231.9,122.1 236.2,117.4 240.6,112.6 244.9,107.7 249.2,102.8 253.5,97.9 257.9,93.0 262.2,88.2 266.5,83.4 270.8,78.7 275.1,74.1 279.5,69.6 283.8,65.3 288.1,61.2 292.4,57.3 296.8,53.7 301.1,50.3 305.4,47.2 309.7,44.4 314.1,42.0 318.4,39.9 322.7,38.1 327.0,36.8 331.4,35.8 335.7,35.2 340.0,35.0 344.3,35.2 348.6,35.8 353.0,36.8 357.3,38.1 361.6,39.9 365.9,42.0 370.3,44.4 374.6,47.2 378.9,50.3 383.2,53.7 387.6,57.3 391.9,61.2 396.2,65.3 400.5,69.6 404.9,74.1 409.2,78.7 413.5,83.4 417.8,88.2 422.1,93.0 426.5,97.9 430.8,102.8 435.1,107.7 439.4,112.6 443.8,117.4 448.1,122.1 452.4,126.7 456.7,131.2 461.1,135.6 465.4,139.9 469.7,144.0 474.0,147.9 478.4,151.7 482.7,155.4 487.0,158.8 491.3,162.1 495.6,165.2 500.0,168.1 504.3,170.9 508.6,173.4 512.9,175.8 512.9,200.0" class="wash2"/>
+<polygon points="40.0,200.0 40.0,199.5 41.6,199.5 43.2,199.4 44.8,199.4 46.4,199.4 47.9,199.3 49.5,199.3 51.1,199.2 52.7,199.2 54.3,199.1 55.9,199.1 57.5,199.0 59.1,199.0 60.6,198.9 62.2,198.8 63.8,198.8 65.4,198.7 67.0,198.6 68.6,198.5 70.2,198.5 71.8,198.4 73.4,198.3 74.9,198.2 76.5,198.1 78.1,198.0 79.7,197.9 81.3,197.8 82.9,197.6 84.5,197.5 86.1,197.4 87.6,197.2 89.2,197.1 90.8,196.9 92.4,196.8 94.0,196.6 95.6,196.4 97.2,196.3 98.8,196.1 100.4,195.9 101.9,195.7 103.5,195.5 105.1,195.2 106.7,195.0 108.3,194.8 109.9,194.5 111.5,194.2 113.1,194.0 114.6,193.7 116.2,193.4 117.8,193.1 119.4,192.8 121.0,192.4 122.6,192.1 124.2,191.7 125.8,191.3 127.4,191.0 128.9,190.6 130.5,190.1 132.1,189.7 133.7,189.3 135.3,188.8 136.9,188.3 138.5,187.8 140.1,187.3 141.6,186.8 143.2,186.3 144.8,185.7 146.4,185.1 148.0,184.5 149.6,183.9 151.2,183.3 152.8,182.6 154.4,182.0 155.9,181.3 157.5,180.6 159.1,179.8 160.7,179.1 162.3,178.3 163.9,177.5 165.5,176.7 167.1,175.8 167.1,200.0" class="washA"/>
+<polygon points="512.9,200.0 512.9,175.8 514.5,176.7 516.1,177.5 517.7,178.3 519.3,179.1 520.9,179.8 522.5,180.6 524.1,181.3 525.6,182.0 527.2,182.6 528.8,183.3 530.4,183.9 532.0,184.5 533.6,185.1 535.2,185.7 536.8,186.3 538.4,186.8 539.9,187.3 541.5,187.8 543.1,188.3 544.7,188.8 546.3,189.3 547.9,189.7 549.5,190.1 551.1,190.6 552.6,191.0 554.2,191.3 555.8,191.7 557.4,192.1 559.0,192.4 560.6,192.8 562.2,193.1 563.8,193.4 565.4,193.7 566.9,194.0 568.5,194.2 570.1,194.5 571.7,194.8 573.3,195.0 574.9,195.2 576.5,195.5 578.1,195.7 579.6,195.9 581.2,196.1 582.8,196.3 584.4,196.4 586.0,196.6 587.6,196.8 589.2,196.9 590.8,197.1 592.4,197.2 593.9,197.4 595.5,197.5 597.1,197.6 598.7,197.8 600.3,197.9 601.9,198.0 603.5,198.1 605.1,198.2 606.6,198.3 608.2,198.4 609.8,198.5 611.4,198.5 613.0,198.6 614.6,198.7 616.2,198.8 617.8,198.8 619.4,198.9 620.9,199.0 622.5,199.0 624.1,199.1 625.7,199.1 627.3,199.2 628.9,199.2 630.5,199.3 632.1,199.3 633.6,199.4 635.2,199.4 636.8,199.4 638.4,199.5 640.0,199.5 640.0,200.0" class="washA"/>
+<polyline points="40.0,199.5 43.8,199.4 47.5,199.3 51.2,199.2 55.0,199.1 58.7,199.0 62.5,198.8 66.2,198.7 70.0,198.5 73.7,198.3 77.5,198.0 81.2,197.8 85.0,197.5 88.7,197.1 92.5,196.8 96.2,196.4 100.0,195.9 103.7,195.4 107.5,194.9 111.2,194.3 115.0,193.6 118.7,192.9 122.5,192.1 126.2,191.2 130.0,190.3 133.8,189.3 137.5,188.1 141.2,186.9 145.0,185.6 148.8,184.2 152.5,182.7 156.2,181.1 160.0,179.4 163.8,177.6 167.5,175.6 171.2,173.5 175.0,171.3 178.8,168.9 182.5,166.5 186.2,163.8 190.0,161.1 193.8,158.2 197.5,155.2 201.2,152.1 205.0,148.8 208.8,145.4 212.5,141.9 216.2,138.3 220.0,134.6 223.8,130.7 227.5,126.8 231.2,122.8 235.0,118.7 238.8,114.6 242.5,110.4 246.2,106.2 250.0,101.9 253.8,97.7 257.5,93.4 261.2,89.2 265.0,85.0 268.8,80.9 272.5,76.9 276.2,72.9 280.0,69.1 283.8,65.3 287.5,61.8 291.2,58.4 295.0,55.1 298.8,52.1 302.5,49.2 306.2,46.6 310.0,44.3 313.8,42.1 317.5,40.3 321.2,38.7 325.0,37.4 328.8,36.3 332.5,35.6 336.2,35.1 340.0,35.0 343.8,35.1 347.5,35.6 351.2,36.3 355.0,37.4 358.8,38.7 362.5,40.3 366.2,42.1 370.0,44.3 373.8,46.6 377.5,49.2 381.2,52.1 385.0,55.1 388.8,58.4 392.5,61.8 396.2,65.3 400.0,69.1 403.8,72.9 407.5,76.9 411.2,80.9 415.0,85.0 418.7,89.2 422.5,93.4 426.2,97.7 430.0,101.9 433.8,106.2 437.5,110.4 441.2,114.6 445.0,118.7 448.7,122.8 452.5,126.8 456.2,130.7 460.0,134.6 463.8,138.3 467.5,141.9 471.2,145.4 475.0,148.8 478.8,152.1 482.5,155.2 486.2,158.2 490.0,161.1 493.8,163.8 497.5,166.5 501.2,168.9 505.0,171.3 508.8,173.5 512.5,175.6 516.2,177.6 520.0,179.4 523.8,181.1 527.5,182.7 531.2,184.2 535.0,185.6 538.8,186.9 542.5,188.1 546.2,189.3 550.0,190.3 553.8,191.2 557.5,192.1 561.2,192.9 565.0,193.6 568.8,194.3 572.5,194.9 576.2,195.4 580.0,195.9 583.8,196.4 587.5,196.8 591.3,197.1 595.0,197.5 598.8,197.8 602.5,198.0 606.2,198.3 610.0,198.5 613.8,198.7 617.5,198.8 621.2,199.0 625.0,199.1 628.8,199.2 632.5,199.3 636.2,199.4 640.0,199.5" class="ln thick"/>
+<line x1="40.0" y1="200.0" x2="640.0" y2="200.0" class="ln"/>
+<line x1="75.3" y1="200.0" x2="75.3" y2="205.0" class="ln"/>
+<text x="75.3" y="218.0" text-anchor="middle" class="m soft">−3</text>
+<line x1="167.1" y1="200.0" x2="167.1" y2="205.0" class="ln"/>
+<text x="167.1" y="218.0" text-anchor="middle" class="m soft">−1.96</text>
+<line x1="340.0" y1="200.0" x2="340.0" y2="205.0" class="ln"/>
+<text x="340.0" y="218.0" text-anchor="middle" class="m soft">0</text>
+<line x1="512.9" y1="200.0" x2="512.9" y2="205.0" class="ln"/>
+<text x="512.9" y="218.0" text-anchor="middle" class="m soft">1.96</text>
+<line x1="604.7" y1="200.0" x2="604.7" y2="205.0" class="ln"/>
+<text x="604.7" y="218.0" text-anchor="middle" class="m soft">3</text>
+<line x1="167.1" y1="171.8" x2="167.1" y2="200.0" class="ln sA"/>
+<line x1="512.9" y1="171.8" x2="512.9" y2="200.0" class="ln sA"/>
+<text x="340.0" y="130.0" text-anchor="middle" class="big t2">1 − α = 0.95</text>
+<text x="340.0" y="152.0" text-anchor="middle" class="sm soft">confidence level</text>
+<text x="115.0" y="150.0" text-anchor="middle" class="m b tA">α/2 = 0.025</text>
+<text x="565.0" y="150.0" text-anchor="middle" class="m b tA">α/2 = 0.025</text>
+<text x="167.1" y="240.0" text-anchor="middle" class="sm b tA">−z<tspan dy="4" font-size="9">α/2</tspan><tspan dy="-4"></tspan></text>
+<text x="512.9" y="240.0" text-anchor="middle" class="sm b tA">+z<tspan dy="4" font-size="9">α/2</tspan><tspan dy="-4"></tspan></text>
+<text x="167.1" y="256.0" text-anchor="middle" class="sm soft">area to the left 0.025</text>
+<text x="512.9" y="256.0" text-anchor="middle" class="sm soft">area to the left 0.975</text>
+</svg><figcaption>The middle 1 − <span class="g">α</span> of the standard normal curve lies between −z<sub><span class="g">α</span>/2</sub> and +z<sub><span class="g">α</span>/2</sub>; each tail holds <span class="g">α</span>/2. For 95%: <span class="g">α</span> = 0.05, <span class="g">α</span>/2 = 0.025, and the cumulative area up to +z is 0.975, which Table E gives at z = 1.96.<span class="ar">الوسط 1 − <span class="g">α</span> من المنحنى الطبيعي المعياري يقع بين −z و +z، وفي كل ذيل <span dir="ltr" style="white-space:nowrap"><span class="g">α</span>/2</span>. عند <span dir="ltr" style="white-space:nowrap">95%</span>: <span dir="ltr" style="white-space:nowrap"><span class="g">α</span> = 0.05</span> و <span dir="ltr" style="white-space:nowrap"><span class="g">α</span>/2 = 0.025</span>، والمساحة التراكمية حتى z الموجبة <span dir="ltr" style="white-space:nowrap">0.975</span> وهي عند <span dir="ltr" style="white-space:nowrap">z = 1.96</span> في الجدول E.</span></figcaption></figure>
+  <figure class="dg"><svg viewBox="0 0 680 182" style="max-width:680px" role="img" aria-label="Three normal curves: 90 percent between plus and minus 1.65, 95 percent between plus and minus 1.96, 99 percent between plus and minus 2.58" xmlns="http://www.w3.org/2000/svg">
+<polygon points="70.0,130.0 70.0,104.4 71.2,102.6 72.5,100.7 73.8,98.8 75.0,96.8 76.2,94.7 77.5,92.6 78.8,90.4 80.0,88.2 81.2,85.9 82.5,83.5 83.8,81.1 85.0,78.7 86.2,76.2 87.5,73.7 88.8,71.2 90.0,68.7 91.2,66.2 92.5,63.8 93.8,61.3 95.0,58.8 96.2,56.4 97.5,54.1 98.8,51.8 100.0,49.6 101.2,47.4 102.5,45.4 103.8,43.4 105.0,41.5 106.2,39.8 107.5,38.2 108.8,36.7 110.0,35.3 111.2,34.1 112.5,33.0 113.8,32.1 115.0,31.4 116.2,30.8 117.5,30.3 118.8,30.1 120.0,30.0 121.2,30.1 122.5,30.3 123.8,30.8 125.0,31.4 126.2,32.1 127.5,33.0 128.8,34.1 130.0,35.3 131.2,36.7 132.5,38.2 133.8,39.8 135.0,41.5 136.2,43.4 137.5,45.4 138.8,47.4 140.0,49.6 141.2,51.8 142.5,54.1 143.8,56.4 145.0,58.8 146.2,61.3 147.5,63.8 148.8,66.2 150.0,68.7 151.2,71.2 152.5,73.7 153.8,76.2 155.0,78.7 156.2,81.1 157.5,83.5 158.8,85.9 160.0,88.2 161.2,90.4 162.5,92.6 163.8,94.7 165.0,96.8 166.2,98.8 167.5,100.7 168.8,102.6 170.0,104.4 170.0,130.0" class="wash1"/>
+<polyline points="20.0,129.6 21.2,129.5 22.5,129.4 23.7,129.4 25.0,129.3 26.2,129.2 27.5,129.1 28.7,128.9 30.0,128.8 31.2,128.6 32.5,128.5 33.8,128.3 35.0,128.0 36.2,127.8 37.5,127.5 38.8,127.3 40.0,126.9 41.2,126.6 42.5,126.2 43.8,125.8 45.0,125.3 46.2,124.8 47.5,124.3 48.8,123.7 50.0,123.1 51.2,122.4 52.5,121.6 53.8,120.8 55.0,120.0 56.2,119.1 57.5,118.1 58.8,117.0 60.0,115.9 61.2,114.7 62.5,113.5 63.8,112.1 65.0,110.7 66.2,109.3 67.5,107.7 68.8,106.1 70.0,104.4 71.2,102.6 72.5,100.7 73.8,98.8 75.0,96.8 76.2,94.7 77.5,92.6 78.8,90.4 80.0,88.2 81.2,85.9 82.5,83.5 83.8,81.1 85.0,78.7 86.2,76.2 87.5,73.7 88.8,71.2 90.0,68.7 91.2,66.2 92.5,63.8 93.8,61.3 95.0,58.8 96.2,56.4 97.5,54.1 98.8,51.8 100.0,49.6 101.2,47.4 102.5,45.4 103.8,43.4 105.0,41.5 106.2,39.8 107.5,38.2 108.8,36.7 110.0,35.3 111.2,34.1 112.5,33.0 113.8,32.1 115.0,31.4 116.2,30.8 117.5,30.3 118.8,30.1 120.0,30.0 121.2,30.1 122.5,30.3 123.7,30.8 125.0,31.4 126.2,32.1 127.5,33.0 128.8,34.1 130.0,35.3 131.2,36.7 132.5,38.2 133.8,39.8 135.0,41.5 136.2,43.4 137.5,45.4 138.8,47.4 140.0,49.6 141.2,51.8 142.5,54.1 143.8,56.4 145.0,58.8 146.2,61.3 147.5,63.8 148.8,66.2 150.0,68.7 151.2,71.2 152.5,73.7 153.8,76.2 155.0,78.7 156.2,81.1 157.5,83.5 158.8,85.9 160.0,88.2 161.2,90.4 162.5,92.6 163.8,94.7 165.0,96.8 166.2,98.8 167.5,100.7 168.8,102.6 170.0,104.4 171.2,106.1 172.5,107.7 173.8,109.3 175.0,110.7 176.2,112.1 177.5,113.5 178.8,114.7 180.0,115.9 181.2,117.0 182.5,118.1 183.8,119.1 185.0,120.0 186.2,120.8 187.5,121.6 188.8,122.4 190.0,123.1 191.2,123.7 192.5,124.3 193.8,124.8 195.0,125.3 196.2,125.8 197.5,126.2 198.8,126.6 200.0,126.9 201.2,127.3 202.5,127.5 203.8,127.8 205.0,128.0 206.2,128.3 207.5,128.5 208.8,128.6 210.0,128.8 211.2,128.9 212.5,129.1 213.8,129.2 215.0,129.3 216.2,129.4 217.5,129.4 218.7,129.5 220.0,129.6" class="ln"/>
+<line x1="20.0" y1="130.0" x2="220.0" y2="130.0" class="ln"/>
+<line x1="70.0" y1="130.0" x2="70.0" y2="135.0" class="ln"/>
+<line x1="170.0" y1="130.0" x2="170.0" y2="135.0" class="ln"/>
+<text x="70.0" y="150.0" text-anchor="middle" class="m">−1.65</text>
+<text x="170.0" y="150.0" text-anchor="middle" class="m">1.65</text>
+<text x="120.0" y="22.0" text-anchor="middle" class="b t1">90%</text>
+<text x="120.0" y="112.0" text-anchor="middle" class="m b">0.90</text>
+<text x="24.0" y="112.0" text-anchor="start" class="sm soft">0.05</text>
+<text x="216.0" y="112.0" text-anchor="end" class="sm soft">0.05</text>
+<text x="120.0" y="172.0" text-anchor="middle" class="m b t1">z<tspan dy="4" font-size="9">α/2</tspan><tspan dy="-4"></tspan> = 1.65</text>
+<polygon points="280.6,130.0 280.6,115.4 282.1,113.9 283.6,112.3 285.1,110.7 286.5,108.9 288.0,107.0 289.5,105.0 291.0,102.9 292.5,100.8 294.0,98.5 295.5,96.1 296.9,93.6 298.4,91.0 299.9,88.3 301.4,85.6 302.9,82.8 304.4,79.9 305.8,77.0 307.3,74.1 308.8,71.1 310.3,68.1 311.8,65.2 313.3,62.2 314.8,59.3 316.2,56.5 317.7,53.7 319.2,51.0 320.7,48.4 322.2,45.9 323.7,43.5 325.2,41.3 326.6,39.3 328.1,37.4 329.6,35.7 331.1,34.2 332.6,33.0 334.1,31.9 335.5,31.1 337.0,30.5 338.5,30.1 340.0,30.0 341.5,30.1 343.0,30.5 344.5,31.1 345.9,31.9 347.4,33.0 348.9,34.2 350.4,35.7 351.9,37.4 353.4,39.3 354.8,41.3 356.3,43.5 357.8,45.9 359.3,48.4 360.8,51.0 362.3,53.7 363.8,56.5 365.2,59.3 366.7,62.2 368.2,65.2 369.7,68.1 371.2,71.1 372.7,74.1 374.2,77.0 375.6,79.9 377.1,82.8 378.6,85.6 380.1,88.3 381.6,91.0 383.1,93.6 384.5,96.1 386.0,98.5 387.5,100.8 389.0,102.9 390.5,105.0 392.0,107.0 393.5,108.9 394.9,110.7 396.4,112.3 397.9,113.9 399.4,115.4 399.4,130.0" class="wash2"/>
+<polyline points="240.0,129.6 241.2,129.5 242.5,129.4 243.8,129.4 245.0,129.3 246.2,129.2 247.5,129.1 248.8,128.9 250.0,128.8 251.2,128.6 252.5,128.5 253.8,128.3 255.0,128.0 256.2,127.8 257.5,127.5 258.8,127.3 260.0,126.9 261.2,126.6 262.5,126.2 263.8,125.8 265.0,125.3 266.2,124.8 267.5,124.3 268.8,123.7 270.0,123.1 271.2,122.4 272.5,121.6 273.8,120.8 275.0,120.0 276.2,119.1 277.5,118.1 278.8,117.0 280.0,115.9 281.2,114.7 282.5,113.5 283.8,112.1 285.0,110.7 286.2,109.3 287.5,107.7 288.8,106.1 290.0,104.4 291.2,102.6 292.5,100.7 293.8,98.8 295.0,96.8 296.2,94.7 297.5,92.6 298.8,90.4 300.0,88.2 301.2,85.9 302.5,83.5 303.8,81.1 305.0,78.7 306.2,76.2 307.5,73.7 308.8,71.2 310.0,68.7 311.2,66.2 312.5,63.8 313.8,61.3 315.0,58.8 316.2,56.4 317.5,54.1 318.8,51.8 320.0,49.6 321.2,47.4 322.5,45.4 323.8,43.4 325.0,41.5 326.2,39.8 327.5,38.2 328.8,36.7 330.0,35.3 331.2,34.1 332.5,33.0 333.8,32.1 335.0,31.4 336.2,30.8 337.5,30.3 338.8,30.1 340.0,30.0 341.2,30.1 342.5,30.3 343.8,30.8 345.0,31.4 346.2,32.1 347.5,33.0 348.8,34.1 350.0,35.3 351.2,36.7 352.5,38.2 353.8,39.8 355.0,41.5 356.2,43.4 357.5,45.4 358.8,47.4 360.0,49.6 361.2,51.8 362.5,54.1 363.8,56.4 365.0,58.8 366.2,61.3 367.5,63.8 368.8,66.2 370.0,68.7 371.2,71.2 372.5,73.7 373.8,76.2 375.0,78.7 376.2,81.1 377.5,83.5 378.8,85.9 380.0,88.2 381.2,90.4 382.5,92.6 383.8,94.7 385.0,96.8 386.2,98.8 387.5,100.7 388.8,102.6 390.0,104.4 391.2,106.1 392.5,107.7 393.8,109.3 395.0,110.7 396.2,112.1 397.5,113.5 398.8,114.7 400.0,115.9 401.2,117.0 402.5,118.1 403.8,119.1 405.0,120.0 406.2,120.8 407.5,121.6 408.8,122.4 410.0,123.1 411.2,123.7 412.5,124.3 413.8,124.8 415.0,125.3 416.2,125.8 417.5,126.2 418.8,126.6 420.0,126.9 421.2,127.3 422.5,127.5 423.8,127.8 425.0,128.0 426.2,128.3 427.5,128.5 428.8,128.6 430.0,128.8 431.2,128.9 432.5,129.1 433.8,129.2 435.0,129.3 436.2,129.4 437.5,129.4 438.8,129.5 440.0,129.6" class="ln"/>
+<line x1="240.0" y1="130.0" x2="440.0" y2="130.0" class="ln"/>
+<line x1="280.6" y1="130.0" x2="280.6" y2="135.0" class="ln"/>
+<line x1="399.4" y1="130.0" x2="399.4" y2="135.0" class="ln"/>
+<text x="280.6" y="150.0" text-anchor="middle" class="m">−1.96</text>
+<text x="399.4" y="150.0" text-anchor="middle" class="m">1.96</text>
+<text x="340.0" y="22.0" text-anchor="middle" class="b t2">95%</text>
+<text x="340.0" y="112.0" text-anchor="middle" class="m b">0.95</text>
+<text x="244.0" y="112.0" text-anchor="start" class="sm soft">0.025</text>
+<text x="436.0" y="112.0" text-anchor="end" class="sm soft">0.025</text>
+<text x="340.0" y="172.0" text-anchor="middle" class="m b t2">z<tspan dy="4" font-size="9">α/2</tspan><tspan dy="-4"></tspan> = 1.96</text>
+<polygon points="481.8,130.0 481.8,126.4 483.8,125.8 485.7,125.0 487.7,124.2 489.6,123.3 491.6,122.2 493.5,121.0 495.5,119.6 497.5,118.1 499.4,116.5 501.4,114.6 503.3,112.6 505.3,110.4 507.2,108.1 509.2,105.5 511.1,102.7 513.1,99.8 515.0,96.7 517.0,93.5 519.0,90.0 520.9,86.5 522.9,82.8 524.8,79.0 526.8,75.2 528.7,71.3 530.7,67.4 532.6,63.5 534.6,59.6 536.5,55.9 538.5,52.3 540.5,48.8 542.4,45.5 544.4,42.5 546.3,39.7 548.3,37.2 550.2,35.1 552.2,33.3 554.1,31.9 556.1,30.8 558.0,30.2 560.0,30.0 562.0,30.2 563.9,30.8 565.9,31.9 567.8,33.3 569.8,35.1 571.7,37.2 573.7,39.7 575.6,42.5 577.6,45.5 579.5,48.8 581.5,52.3 583.5,55.9 585.4,59.6 587.4,63.5 589.3,67.4 591.3,71.3 593.2,75.2 595.2,79.0 597.1,82.8 599.1,86.5 601.0,90.0 603.0,93.5 605.0,96.7 606.9,99.8 608.9,102.7 610.8,105.5 612.8,108.1 614.7,110.4 616.7,112.6 618.6,114.6 620.6,116.5 622.5,118.1 624.5,119.6 626.5,121.0 628.4,122.2 630.4,123.3 632.3,124.2 634.3,125.0 636.2,125.8 638.2,126.4 638.2,130.0" class="wash3"/>
+<polyline points="460.0,129.6 461.2,129.5 462.5,129.4 463.8,129.4 465.0,129.3 466.2,129.2 467.5,129.1 468.8,128.9 470.0,128.8 471.2,128.6 472.5,128.5 473.8,128.3 475.0,128.0 476.2,127.8 477.5,127.5 478.8,127.3 480.0,126.9 481.2,126.6 482.5,126.2 483.8,125.8 485.0,125.3 486.2,124.8 487.5,124.3 488.8,123.7 490.0,123.1 491.2,122.4 492.5,121.6 493.8,120.8 495.0,120.0 496.2,119.1 497.5,118.1 498.8,117.0 500.0,115.9 501.2,114.7 502.5,113.5 503.8,112.1 505.0,110.7 506.2,109.3 507.5,107.7 508.8,106.1 510.0,104.4 511.2,102.6 512.5,100.7 513.8,98.8 515.0,96.8 516.2,94.7 517.5,92.6 518.8,90.4 520.0,88.2 521.2,85.9 522.5,83.5 523.8,81.1 525.0,78.7 526.2,76.2 527.5,73.7 528.8,71.2 530.0,68.7 531.2,66.2 532.5,63.8 533.8,61.3 535.0,58.8 536.2,56.4 537.5,54.1 538.8,51.8 540.0,49.6 541.2,47.4 542.5,45.4 543.8,43.4 545.0,41.5 546.2,39.8 547.5,38.2 548.8,36.7 550.0,35.3 551.2,34.1 552.5,33.0 553.8,32.1 555.0,31.4 556.2,30.8 557.5,30.3 558.8,30.1 560.0,30.0 561.2,30.1 562.5,30.3 563.8,30.8 565.0,31.4 566.2,32.1 567.5,33.0 568.8,34.1 570.0,35.3 571.2,36.7 572.5,38.2 573.8,39.8 575.0,41.5 576.2,43.4 577.5,45.4 578.8,47.4 580.0,49.6 581.2,51.8 582.5,54.1 583.8,56.4 585.0,58.8 586.2,61.3 587.5,63.8 588.8,66.2 590.0,68.7 591.2,71.2 592.5,73.7 593.8,76.2 595.0,78.7 596.2,81.1 597.5,83.5 598.8,85.9 600.0,88.2 601.2,90.4 602.5,92.6 603.8,94.7 605.0,96.8 606.2,98.8 607.5,100.7 608.8,102.6 610.0,104.4 611.2,106.1 612.5,107.7 613.8,109.3 615.0,110.7 616.2,112.1 617.5,113.5 618.8,114.7 620.0,115.9 621.2,117.0 622.5,118.1 623.8,119.1 625.0,120.0 626.2,120.8 627.5,121.6 628.8,122.4 630.0,123.1 631.2,123.7 632.5,124.3 633.8,124.8 635.0,125.3 636.2,125.8 637.5,126.2 638.8,126.6 640.0,126.9 641.2,127.3 642.5,127.5 643.8,127.8 645.0,128.0 646.2,128.3 647.5,128.5 648.8,128.6 650.0,128.8 651.2,128.9 652.5,129.1 653.8,129.2 655.0,129.3 656.2,129.4 657.5,129.4 658.8,129.5 660.0,129.6" class="ln"/>
+<line x1="460.0" y1="130.0" x2="660.0" y2="130.0" class="ln"/>
+<line x1="481.8" y1="130.0" x2="481.8" y2="135.0" class="ln"/>
+<line x1="638.2" y1="130.0" x2="638.2" y2="135.0" class="ln"/>
+<text x="481.8" y="150.0" text-anchor="middle" class="m">−2.58</text>
+<text x="638.2" y="150.0" text-anchor="middle" class="m">2.58</text>
+<text x="560.0" y="22.0" text-anchor="middle" class="b t3">99%</text>
+<text x="560.0" y="112.0" text-anchor="middle" class="m b">0.99</text>
+<text x="464.0" y="112.0" text-anchor="start" class="sm soft">0.005</text>
+<text x="656.0" y="112.0" text-anchor="end" class="sm soft">0.005</text>
+<text x="560.0" y="172.0" text-anchor="middle" class="m b t3">z<tspan dy="4" font-size="9">α/2</tspan><tspan dy="-4"></tspan> = 2.58</text>
+</svg><figcaption>The three values to know by heart. More confidence needs a wider slice of the curve, so a larger z and a wider interval.<span class="ar">القيم الثلاث التي يجب حفظها: <span dir="ltr" style="white-space:nowrap">90%</span> ← <span dir="ltr" style="white-space:nowrap">1.65</span>، <span dir="ltr" style="white-space:nowrap">95%</span> ← <span dir="ltr" style="white-space:nowrap">1.96</span>، <span dir="ltr" style="white-space:nowrap">99%</span> ← <span dir="ltr" style="white-space:nowrap">2.58</span>. كلما زادت الثقة زادت z واتسعت الفترة.</span></figcaption></figure>
+  <div class="callout tip"><span class="ct">Finding z for any confidence level (e.g. 98%)</span><p><span class="g">α</span> = 1 − 0.98 = 0.02 → <span class="g">α</span>/2 = 0.01 → the area to the <strong>left</strong> of +z is 1 − 0.01 = 0.99 → in Table E the closest area is 0.9901 at <strong>z = 2.33</strong>. Same steps for 80%: <span class="g">α</span>/2 = 0.10, area 0.90, z = 1.28. Table F's last row (z, ∞) gives the same values: 1.282, 1.645, 1.960, 2.326, 2.576.</p></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: من أين جاءت الصيغة؟</span>من الفصل السادس: 95% من متوسطات العينات تقع على بعد <span class="v" dir="ltr">1.96</span> خطأ معياري من <span class="g">μ</span>. إذن لو أخذنا <span class="g">x̄</span> وذهبنا يمينًا ويسارًا مسافة <span class="v" dir="ltr">1.96·<span class="g">σ</span>/√n</span> فإن الفترة الناتجة تحتوي <span class="g">μ</span> في 95% من العينات. هذه المسافة هي <b>هامش الخطأ</b> <span class="v" dir="ltr">E = z·<span class="g">σ</span>/√n</span>. مستوى الثقة <span class="v" dir="ltr">1 − <span class="g">α</span></span> هو المساحة في الوسط، و <span class="v" dir="ltr"><span class="g">α</span>/2</span> في كل ذيل. احفظ القيم: 90% ← <b dir="ltr">1.65</b>، 95% ← <b dir="ltr">1.96</b>، 99% ← <b dir="ltr">2.58</b>. والشرطان: <b>عينة عشوائية</b>، و <b>n ≥ 30</b> أو المجتمع طبيعي إذا كانت n أقل من 30.</div>
+
+  <h3>3 · Worked examples <span class="src">Slides · CLO7</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 7-1 · Days to sell an Aveo <span class="src">Slides</span></span><p>A random sample of 50 cars had a mean time on the dealer's lot of 54 days. Assume the population standard deviation is 6.0 days. Find the best point estimate of the population mean and the 95% confidence interval of the population mean.</p></div>
+    <div class="a"><p><span class="g">σ</span> is given as the <strong>population</strong> SD, so z. Point estimate: <span class="g">x̄</span> = <span class="ans">54 days</span>. 95% → z = 1.96.</p>
+      <p class="fx">54 − 1.96<span class="frac"><span class="num">6.0</span><span class="den">√50</span></span> &lt; <span class="g">μ</span> &lt; 54 + 1.96<span class="frac"><span class="num">6.0</span><span class="den">√50</span></span> &nbsp;⟹&nbsp; 54 − 1.7 &lt; <span class="g">μ</span> &lt; 54 + 1.7 &nbsp;⟹&nbsp; <span class="ans">52.3 &lt; <span class="g">μ</span> &lt; 55.7</span> &nbsp; or &nbsp; 54 ± 1.7</p>
+      <p><strong>Interpretation:</strong> we are 95% confident that the population mean number of days it takes to sell a Chevrolet Aveo is between 52.3 and 55.7 days.</p></div></div>
+  <figure class="dg"><svg viewBox="0 0 680 194" style="max-width:680px" role="img" aria-label="Number line from 51.5 to 56.5 with the interval from 52.3 to 55.7 drawn around the point estimate 54, each half labelled E equals 1.7" xmlns="http://www.w3.org/2000/svg">
+<line x1="60.0" y1="120.0" x2="620.0" y2="120.0" class="ln"/>
+<line x1="116.0" y1="120.0" x2="116.0" y2="125.0" class="ln"/>
+<text x="116.0" y="138.0" text-anchor="middle" class="m soft">52</text>
+<line x1="228.0" y1="120.0" x2="228.0" y2="125.0" class="ln"/>
+<text x="228.0" y="138.0" text-anchor="middle" class="m soft">53</text>
+<line x1="340.0" y1="120.0" x2="340.0" y2="125.0" class="ln"/>
+<text x="340.0" y="138.0" text-anchor="middle" class="m soft">54</text>
+<line x1="452.0" y1="120.0" x2="452.0" y2="125.0" class="ln"/>
+<text x="452.0" y="138.0" text-anchor="middle" class="m soft">55</text>
+<line x1="564.0" y1="120.0" x2="564.0" y2="125.0" class="ln"/>
+<text x="564.0" y="138.0" text-anchor="middle" class="m soft">56</text>
+<line x1="153.7" y1="74.0" x2="526.3" y2="74.0" class="ln s2 thick"/>
+<line x1="153.7" y1="64.0" x2="153.7" y2="84.0" class="ln s2 thick"/>
+<line x1="526.3" y1="64.0" x2="526.3" y2="84.0" class="ln s2 thick"/>
+<circle cx="340.0" cy="74.0" r="6" class="f1"/>
+<text x="340.0" y="52.0" text-anchor="middle" class="sm b t1">x̄ = 54 (point estimate)</text>
+<text x="153.7" y="100.0" text-anchor="middle" class="m b t2">LCL 52.3</text>
+<text x="526.3" y="100.0" text-anchor="middle" class="m b t2">UCL 55.7</text>
+<line x1="153.7" y1="30.0" x2="340.0" y2="30.0" class="ln"/>
+<line x1="153.7" y1="30.0" x2="153.7" y2="36.0" class="ln"/>
+<line x1="340.0" y1="30.0" x2="340.0" y2="36.0" class="ln"/>
+<text x="246.9" y="24.0" text-anchor="middle" class="sm b tA">E = 1.7</text>
+<line x1="340.0" y1="30.0" x2="526.3" y2="30.0" class="ln"/>
+<line x1="340.0" y1="30.0" x2="340.0" y2="36.0" class="ln"/>
+<line x1="526.3" y1="30.0" x2="526.3" y2="36.0" class="ln"/>
+<text x="433.1" y="24.0" text-anchor="middle" class="sm b tA">E = 1.7</text>
+<text x="340.0" y="164.0" text-anchor="middle" class="m">E = z<tspan dy="4" font-size="9">α/2</tspan><tspan dy="-4"></tspan> · σ/√n = 1.96 × 6/√50 = 1.96 × 0.849 = 1.66</text>
+<text x="120.0" y="186.0" text-anchor="middle" class="sm soft">width = UCL − LCL = 2E</text>
+<text x="340.0" y="186.0" text-anchor="middle" class="sm soft">x̄ = (LCL + UCL)/2</text>
+<text x="560.0" y="186.0" text-anchor="middle" class="sm soft">E = (UCL − LCL)/2</text>
+</svg><figcaption>Example 7-1 to scale. The interval is the point estimate plus and minus the margin of error E. Because it is symmetric, the midpoint of any z or t interval gives <span class="g">x̄</span> back, and half its width gives E: a favourite reverse question.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">7-1</span> بمقياس حقيقي: الفترة = التقدير النقطي ± هامش الخطأ E. ولأنها متماثلة فإن منتصفها يعطي <span dir="ltr" style="white-space:nowrap"><span class="g">x̄</span></span> ونصف طولها يعطي E، وهذا سؤال عكسي شائع.</span></figcaption></figure>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Example 7-2 · Number of patients <span class="src">Slides</span></span><p>An urgent care centre sees an average of 18 patients per hour. Assume <span class="g">σ</span> = 3.2. A random sample of 42 hours was selected. Find the 99% confidence interval of the mean.</p></div>
+      <div class="a"><p>Point estimate 18; 99% → z = 2.58; <span class="g">σ</span>/√n = 3.2/√42 = 0.494.</p>
+        <p class="fx">E = 2.58 × 0.494 = 1.3</p>
+        <p class="fx">18 − 1.3 &lt; <span class="g">μ</span> &lt; 18 + 1.3 ⟹ <span class="ans">16.7 &lt; <span class="g">μ</span> &lt; 19.3</span></p>
+        <p>Rounded: <strong>17 &lt; <span class="g">μ</span> &lt; 19</strong>. One can be 99% confident that the mean number of patients the centre can care for in one hour is between 17 and 19.</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 10 · Fast-food bills <span class="src">Slides</span></span><p>A random sample of 50 drive-thru cars had an average bill of $18.21. The population SD is $5.92. Estimate the mean bill for all cars with 98% confidence.</p></div>
+      <div class="a"><p>98% → <span class="g">α</span>/2 = 0.01 → z = 2.33. <span class="g">σ</span>/√n = 5.92/√50 = 0.837.</p>
+        <p class="fx">E = 2.33 × 0.837 = 1.95</p>
+        <p class="fx">18.21 − 1.95 &lt; <span class="g">μ</span> &lt; 18.21 + 1.95 ⟹ <span class="ans">$16.26 &lt; <span class="g">μ</span> &lt; $20.16</span></p>
+        <p>We are 98% confident that the mean drive-thru bill is between $16.26 and $20.16. (With Table F's 2.326: $16.26 to $20.16, the same to the cent.)</p></div></div>
+  </div>
+  <div class="ar-note"><span class="lbl">خطوات الحل في الامتحان</span>(1) اكتب المعطيات: <span class="v" dir="ltr"><span class="g">x̄</span></span>، <span class="v" dir="ltr"><span class="g">σ</span></span>، <span class="v" dir="ltr">n</span>، ومستوى الثقة. (2) قرّر: <span class="g">σ</span> للمجتمع معلومة ← نستخدم z. (3) أوجد <span class="v" dir="ltr">z</span> من مستوى الثقة. (4) احسب الخطأ المعياري <span class="v" dir="ltr"><span class="g">σ</span>/√n</span> ثم <span class="v" dir="ltr">E = z·<span class="g">σ</span>/√n</span>. (5) اكتب الفترة <span class="v" dir="ltr"><span class="g">x̄</span> − E < <span class="g">μ</span> < <span class="g">x̄</span> + E</span>. (6) اكتب جملة التفسير: «نحن واثقون بنسبة 95% أن متوسط المجتمع ... يقع بين ... و ...». لا تنسَ الوحدة (أيام، دولار، مريض).</div>
+
+  <h3>4 · What "95% confident" means <span class="src">Slides · CLO8</span></h3>
+  <figure class="dg"><svg viewBox="0 0 680 292" style="max-width:680px" role="img" aria-label="Twenty horizontal 95 percent confidence intervals from twenty samples; nineteen cross the vertical line at mu and one misses it" xmlns="http://www.w3.org/2000/svg">
+<line x1="340.0" y1="14.0" x2="340.0" y2="266.0" class="ln s3 thick"/>
+<text x="340.0" y="284.0" text-anchor="middle" class="sm b t3">μ (fixed, unknown)</text>
+<line x1="208.1" y1="22.0" x2="441.4" y2="22.0" class="ln s2"/>
+<line x1="208.1" y1="19.0" x2="208.1" y2="25.0" class="ln s2"/>
+<line x1="441.4" y1="19.0" x2="441.4" y2="25.0" class="ln s2"/>
+<circle cx="324.8" cy="22.0" r="2.6" class="f1"/>
+<line x1="253.8" y1="34.0" x2="487.1" y2="34.0" class="ln s2"/>
+<line x1="253.8" y1="31.0" x2="253.8" y2="37.0" class="ln s2"/>
+<line x1="487.1" y1="31.0" x2="487.1" y2="37.0" class="ln s2"/>
+<circle cx="370.4" cy="34.0" r="2.6" class="f1"/>
+<line x1="209.9" y1="46.0" x2="443.2" y2="46.0" class="ln s2"/>
+<line x1="209.9" y1="43.0" x2="209.9" y2="49.0" class="ln s2"/>
+<line x1="443.2" y1="43.0" x2="443.2" y2="49.0" class="ln s2"/>
+<circle cx="326.5" cy="46.0" r="2.6" class="f1"/>
+<line x1="204.6" y1="58.0" x2="437.9" y2="58.0" class="ln s2"/>
+<line x1="204.6" y1="55.0" x2="204.6" y2="61.0" class="ln s2"/>
+<line x1="437.9" y1="55.0" x2="437.9" y2="61.0" class="ln s2"/>
+<circle cx="321.2" cy="58.0" r="2.6" class="f1"/>
+<line x1="168.0" y1="70.0" x2="401.3" y2="70.0" class="ln s2"/>
+<line x1="168.0" y1="67.0" x2="168.0" y2="73.0" class="ln s2"/>
+<line x1="401.3" y1="67.0" x2="401.3" y2="73.0" class="ln s2"/>
+<circle cx="284.6" cy="70.0" r="2.6" class="f1"/>
+<line x1="210.6" y1="82.0" x2="444.0" y2="82.0" class="ln s2"/>
+<line x1="210.6" y1="79.0" x2="210.6" y2="85.0" class="ln s2"/>
+<line x1="444.0" y1="79.0" x2="444.0" y2="85.0" class="ln s2"/>
+<circle cx="327.3" cy="82.0" r="2.6" class="f1"/>
+<line x1="289.5" y1="94.0" x2="522.9" y2="94.0" class="ln s2"/>
+<line x1="289.5" y1="91.0" x2="289.5" y2="97.0" class="ln s2"/>
+<line x1="522.9" y1="91.0" x2="522.9" y2="97.0" class="ln s2"/>
+<circle cx="406.2" cy="94.0" r="2.6" class="f1"/>
+<line x1="248.6" y1="106.0" x2="481.9" y2="106.0" class="ln s2"/>
+<line x1="248.6" y1="103.0" x2="248.6" y2="109.0" class="ln s2"/>
+<line x1="481.9" y1="103.0" x2="481.9" y2="109.0" class="ln s2"/>
+<circle cx="365.2" cy="106.0" r="2.6" class="f1"/>
+<line x1="285.1" y1="118.0" x2="518.4" y2="118.0" class="ln s2"/>
+<line x1="285.1" y1="115.0" x2="285.1" y2="121.0" class="ln s2"/>
+<line x1="518.4" y1="115.0" x2="518.4" y2="121.0" class="ln s2"/>
+<circle cx="401.7" cy="118.0" r="2.6" class="f1"/>
+<line x1="238.1" y1="130.0" x2="471.5" y2="130.0" class="ln s2"/>
+<line x1="238.1" y1="127.0" x2="238.1" y2="133.0" class="ln s2"/>
+<line x1="471.5" y1="127.0" x2="471.5" y2="133.0" class="ln s2"/>
+<circle cx="354.8" cy="130.0" r="2.6" class="f1"/>
+<line x1="246.8" y1="142.0" x2="480.2" y2="142.0" class="ln s2"/>
+<line x1="246.8" y1="139.0" x2="246.8" y2="145.0" class="ln s2"/>
+<line x1="480.2" y1="139.0" x2="480.2" y2="145.0" class="ln s2"/>
+<circle cx="363.5" cy="142.0" r="2.6" class="f1"/>
+<line x1="234.4" y1="154.0" x2="467.7" y2="154.0" class="ln s2"/>
+<line x1="234.4" y1="151.0" x2="234.4" y2="157.0" class="ln s2"/>
+<line x1="467.7" y1="151.0" x2="467.7" y2="157.0" class="ln s2"/>
+<circle cx="351.0" cy="154.0" r="2.6" class="f1"/>
+<line x1="361.0" y1="166.0" x2="594.3" y2="166.0" class="ln sA thick"/>
+<line x1="361.0" y1="163.0" x2="361.0" y2="169.0" class="ln sA thick"/>
+<line x1="594.3" y1="163.0" x2="594.3" y2="169.0" class="ln sA thick"/>
+<circle cx="477.7" cy="166.0" r="2.6" class="fA"/>
+<text x="602.3" y="170.0" text-anchor="start" class="sm b tA">misses μ</text>
+<line x1="274.2" y1="178.0" x2="507.6" y2="178.0" class="ln s2"/>
+<line x1="274.2" y1="175.0" x2="274.2" y2="181.0" class="ln s2"/>
+<line x1="507.6" y1="175.0" x2="507.6" y2="181.0" class="ln s2"/>
+<circle cx="390.9" cy="178.0" r="2.6" class="f1"/>
+<line x1="253.5" y1="190.0" x2="486.8" y2="190.0" class="ln s2"/>
+<line x1="253.5" y1="187.0" x2="253.5" y2="193.0" class="ln s2"/>
+<line x1="486.8" y1="187.0" x2="486.8" y2="193.0" class="ln s2"/>
+<circle cx="370.1" cy="190.0" r="2.6" class="f1"/>
+<line x1="253.0" y1="202.0" x2="486.4" y2="202.0" class="ln s2"/>
+<line x1="253.0" y1="199.0" x2="253.0" y2="205.0" class="ln s2"/>
+<line x1="486.4" y1="199.0" x2="486.4" y2="205.0" class="ln s2"/>
+<circle cx="369.7" cy="202.0" r="2.6" class="f1"/>
+<line x1="122.7" y1="214.0" x2="356.0" y2="214.0" class="ln s2"/>
+<line x1="122.7" y1="211.0" x2="122.7" y2="217.0" class="ln s2"/>
+<line x1="356.0" y1="211.0" x2="356.0" y2="217.0" class="ln s2"/>
+<circle cx="239.3" cy="214.0" r="2.6" class="f1"/>
+<line x1="119.5" y1="226.0" x2="352.9" y2="226.0" class="ln s2"/>
+<line x1="119.5" y1="223.0" x2="119.5" y2="229.0" class="ln s2"/>
+<line x1="352.9" y1="223.0" x2="352.9" y2="229.0" class="ln s2"/>
+<circle cx="236.2" cy="226.0" r="2.6" class="f1"/>
+<line x1="170.4" y1="238.0" x2="403.7" y2="238.0" class="ln s2"/>
+<line x1="170.4" y1="235.0" x2="170.4" y2="241.0" class="ln s2"/>
+<line x1="403.7" y1="235.0" x2="403.7" y2="241.0" class="ln s2"/>
+<circle cx="287.0" cy="238.0" r="2.6" class="f1"/>
+<line x1="195.5" y1="250.0" x2="428.8" y2="250.0" class="ln s2"/>
+<line x1="195.5" y1="247.0" x2="195.5" y2="253.0" class="ln s2"/>
+<line x1="428.8" y1="247.0" x2="428.8" y2="253.0" class="ln s2"/>
+<circle cx="312.1" cy="250.0" r="2.6" class="f1"/>
+<text x="640.0" y="250.0" text-anchor="end" class="sm b t2">19 of 20 intervals</text>
+<text x="640.0" y="266.0" text-anchor="end" class="sm b t2">contain μ</text>
+</svg><figcaption>What "95% confidence" means. <span class="g">μ</span> does not move; the samples do. Repeat the sampling many times and about 95% of the intervals built this way contain <span class="g">μ</span>; the one in red is a sample that landed far out. Any single interval either contains <span class="g">μ</span> or it does not.<span class="ar">معنى «ثقة <span dir="ltr" style="white-space:nowrap">95%</span>»: المعلمة <span class="g">μ</span> ثابتة والعينات هي التي تتغير. لو كررنا أخذ العينات مرات كثيرة فحوالي <span dir="ltr" style="white-space:nowrap">95%</span> من الفترات تحتوي <span class="g">μ</span>. والفترة الواحدة إما أن تحتويها أو لا، لذلك لا نقول «احتمال <span dir="ltr" style="white-space:nowrap">95%</span> أن <span class="g">μ</span> داخل هذه الفترة».</span></figcaption></figure>
+  <div>
+    <div><p>The slide shows many 95% intervals, each built around its own sample mean (the dots), against the fixed <span class="g">μ</span>. <strong><span class="g">μ</span> is a fixed number; the interval is what varies from sample to sample.</strong> If we took all possible samples of the same size and built an interval from each, about 95% of those intervals would contain <span class="g">μ</span> and about 5% would miss it.</p>
+      <div class="callout trap" style="margin:8px 0 0"><span class="ct">Interpretation: right and wrong <span class="src">Textbook</span></span>
+        <p>✔ "We are 95% confident that the population mean is between 52.3 and 55.7 days."</p>
+        <p>✔ "If the sampling were repeated many times, about 95% of the intervals built this way would contain <span class="g">μ</span>."</p>
+        <p>✘ "There is a 95% probability that <span class="g">μ</span> is between 52.3 and 55.7." (<span class="g">μ</span> is not random; this particular interval either contains it or not.)</p>
+        <p>✘ "95% of the cars sell in 52.3 to 55.7 days." (The interval is about the <strong>mean</strong>, not individual cars.)</p>
+        <p>✘ "95% of sample means fall between 52.3 and 55.7." (The interval is about <span class="g">μ</span>, not about <span class="g">x̄</span>.)</p></div></div>
+  </div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: معنى الثقة 95%</span>المعلمة <span class="v" dir="ltr"><span class="g">μ</span></span> رقم ثابت لا يتغير، أما الفترة فتتغير من عينة لأخرى. معنى 95% أن <b>الطريقة</b> تنجح في 95% من العينات: لو كررنا أخذ العينات وبنينا فترة من كل عينة فحوالي 95% من الفترات تحتوي <span class="g">μ</span>. لذلك الصياغة الصحيحة: «نحن <b>واثقون</b> بنسبة 95% أن <span class="g">μ</span> بين ... و ...». ومن الخطأ أن تقول «احتمال 95% أن <span class="g">μ</span> داخل هذه الفترة»، أو أن تتكلم عن الأفراد بدل المتوسط.</div>
+
+  <h3>5 · What makes the interval wider or narrower <span class="src">Textbook · CLO7</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Change (others fixed)</th><th>Effect on E = z·<span class="g">σ</span>/√n</th><th>Interval</th></tr></thead>
+    <tbody>
+      <tr><td>Confidence level ↑ (95% → 99%)</td><td>z ↑ (1.96 → 2.58)</td><td><strong>wider</strong>, less precise</td></tr>
+      <tr><td>Sample size n ↑</td><td>√n ↑, E ↓</td><td><strong>narrower</strong>; 4 × n gives ½ E</td></tr>
+      <tr><td>Population SD <span class="g">σ</span> ↑</td><td>E ↑</td><td><strong>wider</strong></td></tr>
+      <tr><td>Sample mean <span class="g">x̄</span> changes</td><td>no effect on E</td><td>same width, shifted</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="dg"><svg viewBox="0 0 680 160" style="max-width:680px" role="img" aria-label="Three intervals for the Aveo data at 90, 95 and 99 percent confidence, each wider than the last, all centred at 54" xmlns="http://www.w3.org/2000/svg">
+<line x1="140.0" y1="136.0" x2="540.0" y2="136.0" class="ln"/>
+<line x1="197.1" y1="136.0" x2="197.1" y2="141.0" class="ln"/>
+<text x="197.1" y="154.0" text-anchor="middle" class="m soft">52</text>
+<line x1="268.6" y1="136.0" x2="268.6" y2="141.0" class="ln"/>
+<text x="268.6" y="154.0" text-anchor="middle" class="m soft">53</text>
+<line x1="340.0" y1="136.0" x2="340.0" y2="141.0" class="ln"/>
+<text x="340.0" y="154.0" text-anchor="middle" class="m soft">54</text>
+<line x1="411.4" y1="136.0" x2="411.4" y2="141.0" class="ln"/>
+<text x="411.4" y="154.0" text-anchor="middle" class="m soft">55</text>
+<line x1="482.9" y1="136.0" x2="482.9" y2="141.0" class="ln"/>
+<text x="482.9" y="154.0" text-anchor="middle" class="m soft">56</text>
+<line x1="240.0" y1="30.0" x2="440.0" y2="30.0" class="ln s1 thick"/>
+<line x1="240.0" y1="24.0" x2="240.0" y2="36.0" class="ln s1 thick"/>
+<line x1="440.0" y1="24.0" x2="440.0" y2="36.0" class="ln s1 thick"/>
+<circle cx="340.0" cy="30.0" r="3.5" class="f1"/>
+<text x="130.0" y="34.0" text-anchor="end" class="m b t1">90%  z = 1.65</text>
+<text x="448.0" y="34.0" text-anchor="start" class="sm">52.60 to 55.40   width 2.80</text>
+<line x1="221.2" y1="64.0" x2="458.8" y2="64.0" class="ln s2 thick"/>
+<line x1="221.2" y1="58.0" x2="221.2" y2="70.0" class="ln s2 thick"/>
+<line x1="458.8" y1="58.0" x2="458.8" y2="70.0" class="ln s2 thick"/>
+<circle cx="340.0" cy="64.0" r="3.5" class="f2"/>
+<text x="130.0" y="68.0" text-anchor="end" class="m b t2">95%  z = 1.96</text>
+<text x="466.8" y="68.0" text-anchor="start" class="sm">52.34 to 55.66   width 3.33</text>
+<line x1="183.6" y1="98.0" x2="496.4" y2="98.0" class="ln s3 thick"/>
+<line x1="183.6" y1="92.0" x2="183.6" y2="104.0" class="ln s3 thick"/>
+<line x1="496.4" y1="92.0" x2="496.4" y2="104.0" class="ln s3 thick"/>
+<circle cx="340.0" cy="98.0" r="3.5" class="f3"/>
+<text x="130.0" y="102.0" text-anchor="end" class="m b t3">99%  z = 2.58</text>
+<text x="504.4" y="102.0" text-anchor="start" class="sm">51.81 to 56.19   width 4.38</text>
+</svg><figcaption>Same sample (<span class="g">x̄</span> = 54, <span class="g">σ</span> = 6, n = 50), three confidence levels, drawn to scale. Higher confidence buys a wider, less precise interval; the centre never moves.<span class="ar">العينة نفسها بثلاثة مستويات ثقة: كلما زادت الثقة اتسعت الفترة وقلّت الدقة، والمركز <span dir="ltr" style="white-space:nowrap"><span class="g">x̄</span> = 54</span> لا يتغير.</span></figcaption></figure>
+  <figure class="dg"><svg viewBox="0 0 680 244" style="max-width:680px" role="img" aria-label="Curve of the margin of error against sample size, falling quickly at first then flattening; n 50 gives 1.66 and n 200 gives 0.83" xmlns="http://www.w3.org/2000/svg">
+<line x1="70.0" y1="200.0" x2="640.0" y2="200.0" class="ln"/>
+<line x1="70.0" y1="200.0" x2="70.0" y2="205.0" class="ln"/>
+<text x="70.0" y="218.0" text-anchor="middle" class="m soft">0</text>
+<line x1="137.9" y1="200.0" x2="137.9" y2="205.0" class="ln"/>
+<text x="137.9" y="218.0" text-anchor="middle" class="m soft">25</text>
+<line x1="205.7" y1="200.0" x2="205.7" y2="205.0" class="ln"/>
+<text x="205.7" y="218.0" text-anchor="middle" class="m soft">50</text>
+<line x1="273.6" y1="200.0" x2="273.6" y2="205.0" class="ln"/>
+<text x="273.6" y="218.0" text-anchor="middle" class="m soft">75</text>
+<line x1="341.4" y1="200.0" x2="341.4" y2="205.0" class="ln"/>
+<text x="341.4" y="218.0" text-anchor="middle" class="m soft">100</text>
+<line x1="409.3" y1="200.0" x2="409.3" y2="205.0" class="ln"/>
+<text x="409.3" y="218.0" text-anchor="middle" class="m soft">125</text>
+<line x1="477.1" y1="200.0" x2="477.1" y2="205.0" class="ln"/>
+<text x="477.1" y="218.0" text-anchor="middle" class="m soft">150</text>
+<line x1="545.0" y1="200.0" x2="545.0" y2="205.0" class="ln"/>
+<text x="545.0" y="218.0" text-anchor="middle" class="m soft">175</text>
+<line x1="612.9" y1="200.0" x2="612.9" y2="205.0" class="ln"/>
+<text x="612.9" y="218.0" text-anchor="middle" class="m soft">200</text>
+<line x1="70.0" y1="200.0" x2="70.0" y2="20.0" class="ln"/>
+<line x1="65.0" y1="200.0" x2="70.0" y2="200.0" class="ln"/>
+<text x="60.0" y="204.0" text-anchor="end" class="m soft">0</text>
+<line x1="70.0" y1="200.0" x2="640.0" y2="200.0" class="ln-soft dash"/>
+<line x1="65.0" y1="157.1" x2="70.0" y2="157.1" class="ln"/>
+<text x="60.0" y="161.1" text-anchor="end" class="m soft">1</text>
+<line x1="70.0" y1="157.1" x2="640.0" y2="157.1" class="ln-soft dash"/>
+<line x1="65.0" y1="114.3" x2="70.0" y2="114.3" class="ln"/>
+<text x="60.0" y="118.3" text-anchor="end" class="m soft">2</text>
+<line x1="70.0" y1="114.3" x2="640.0" y2="114.3" class="ln-soft dash"/>
+<line x1="65.0" y1="71.4" x2="70.0" y2="71.4" class="ln"/>
+<text x="60.0" y="75.4" text-anchor="end" class="m soft">3</text>
+<line x1="70.0" y1="71.4" x2="640.0" y2="71.4" class="ln-soft dash"/>
+<line x1="65.0" y1="28.6" x2="70.0" y2="28.6" class="ln"/>
+<text x="60.0" y="32.6" text-anchor="end" class="m soft">4</text>
+<line x1="70.0" y1="28.6" x2="640.0" y2="28.6" class="ln-soft dash"/>
+<polyline points="94.4,32.0 97.1,40.6 99.9,48.0 102.6,54.5 105.3,60.2 108.0,65.3 110.7,69.9 113.4,74.0 116.1,77.8 118.9,81.2 121.6,84.4 124.3,87.3 127.0,90.0 129.7,92.5 132.4,94.9 135.1,97.1 137.9,99.2 140.6,101.2 143.3,103.0 146.0,104.8 148.7,106.4 151.4,108.0 154.1,109.5 156.9,110.9 159.6,112.3 162.3,113.6 165.0,114.8 167.7,116.0 170.4,117.1 173.1,118.2 175.9,119.3 178.6,120.3 181.3,121.3 184.0,122.2 186.7,123.1 189.4,124.0 192.1,124.9 194.9,125.7 197.6,126.5 200.3,127.3 203.0,128.0 205.7,128.7 208.4,129.4 211.1,130.1 213.9,130.8 216.6,131.4 219.3,132.0 222.0,132.7 224.7,133.2 227.4,133.8 230.1,134.4 232.9,134.9 235.6,135.5 238.3,136.0 241.0,136.5 243.7,137.0 246.4,137.5 249.1,138.0 251.9,138.4 254.6,138.9 257.3,139.3 260.0,139.8 262.7,140.2 265.4,140.6 268.1,141.0 270.9,141.4 273.6,141.8 276.3,142.2 279.0,142.6 281.7,142.9 284.4,143.3 287.1,143.7 289.9,144.0 292.6,144.3 295.3,144.7 298.0,145.0 300.7,145.3 303.4,145.7 306.1,146.0 308.9,146.3 311.6,146.6 314.3,146.9 317.0,147.2 319.7,147.5 322.4,147.7 325.1,148.0 327.9,148.3 330.6,148.6 333.3,148.8 336.0,149.1 338.7,149.3 341.4,149.6 344.1,149.9 346.9,150.1 349.6,150.3 352.3,150.6 355.0,150.8 357.7,151.0 360.4,151.3 363.1,151.5 365.9,151.7 368.6,151.9 371.3,152.2 374.0,152.4 376.7,152.6 379.4,152.8 382.1,153.0 384.9,153.2 387.6,153.4 390.3,153.6 393.0,153.8 395.7,154.0 398.4,154.2 401.1,154.4 403.9,154.6 406.6,154.7 409.3,154.9 412.0,155.1 414.7,155.3 417.4,155.5 420.1,155.6 422.9,155.8 425.6,156.0 428.3,156.1 431.0,156.3 433.7,156.5 436.4,156.6 439.1,156.8 441.9,156.9 444.6,157.1 447.3,157.3 450.0,157.4 452.7,157.6 455.4,157.7 458.1,157.9 460.9,158.0 463.6,158.1 466.3,158.3 469.0,158.4 471.7,158.6 474.4,158.7 477.1,158.8 479.9,159.0 482.6,159.1 485.3,159.3 488.0,159.4 490.7,159.5 493.4,159.6 496.1,159.8 498.9,159.9 501.6,160.0 504.3,160.2 507.0,160.3 509.7,160.4 512.4,160.5 515.1,160.6 517.9,160.8 520.6,160.9 523.3,161.0 526.0,161.1 528.7,161.2 531.4,161.3 534.1,161.5 536.9,161.6 539.6,161.7 542.3,161.8 545.0,161.9 547.7,162.0 550.4,162.1 553.1,162.2 555.9,162.3 558.6,162.4 561.3,162.5 564.0,162.6 566.7,162.7 569.4,162.8 572.1,162.9 574.9,163.0 577.6,163.1 580.3,163.2 583.0,163.3 585.7,163.4 588.4,163.5 591.1,163.6 593.9,163.7 596.6,163.8 599.3,163.9 602.0,164.0 604.7,164.1 607.4,164.2 610.1,164.3 612.9,164.4 615.6,164.5 618.3,164.5 621.0,164.6 623.7,164.7 626.4,164.8 629.1,164.9 631.9,165.0 634.6,165.1 637.3,165.1 640.0,165.2" class="ln s2 thick"/>
+<circle cx="205.7" cy="128.7" r="4.5" class="fA"/>
+<text x="213.7" y="144.7" text-anchor="start" class="sm b tA">n = 50 → E = 1.66</text>
+<circle cx="612.9" cy="164.4" r="4.5" class="fA"/>
+<text x="604.9" y="180.4" text-anchor="end" class="sm b tA">n = 200 → E = 0.83</text>
+<text x="355.0" y="236.0" text-anchor="middle" class="sm b">sample size n</text>
+<text x="24.0" y="110.0" text-anchor="middle" class="m b">E</text>
+<text x="360.0" y="46.0" text-anchor="start" class="sm b t2">4 times the sample → half the error</text>
+<text x="360.0" y="62.0" text-anchor="start" class="m t2">E = 1.96 × 6/√n</text>
+</svg><figcaption>E shrinks with √n, not with n. Quadrupling the sample (50 → 200) only halves E (1.66 → 0.83). This is why the sample-size formula squares the ratio.<span class="ar">هامش الخطأ يتناسب عكسيًا مع <span dir="ltr" style="white-space:nowrap">√n</span> وليس مع n. مضاعفة العينة أربع مرات <span dir="ltr" style="white-space:nowrap">(50</span> ← <span dir="ltr" style="white-space:nowrap">200)</span> تُنصّف E فقط <span dir="ltr" style="white-space:nowrap">(1.66</span> ← <span dir="ltr" style="white-space:nowrap">0.83)</span>، ولهذا يوجد تربيع في قانون حجم العينة.</span></figcaption></figure>
+
+  <h3>6 · Sample size for estimating <span class="g">μ</span> <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>Before collecting data, decide how close you want to be (E) and how confident (z), then solve the margin-of-error formula for n:</p>
+      <p class="fx">E = z<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span> &nbsp;⟹&nbsp; √n = <span class="frac"><span class="num">z<sub><span class="g">α</span>/2</sub>·<span class="g">σ</span></span><span class="den">E</span></span> &nbsp;⟹&nbsp; n = (<span class="frac"><span class="num">z<sub><span class="g">α</span>/2</sub>·<span class="g">σ</span></span><span class="den">E</span></span>)²</p>
+      <p>"Within 2" means <span class="v">|<span class="g">x̄</span> − <span class="g">μ</span>| &lt; 2</span>, so E = 2. <span class="g">σ</span> comes from the population or "a previous study".</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · minimum sample size, mean</div>
+      <p class="fx">n = (<span class="frac"><span class="num">z<sub><span class="g">α</span>/2</sub> · <span class="g">σ</span></span><span class="den">E</span></span>)²</p>
+      <p class="note"><strong>Always round UP</strong> to the next whole number, even 54.02 → 55. Rounding down would give an E slightly larger than required.</p></div>
+  </div>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Example 7-4 · Automobile thefts <span class="src">Slides</span></span><p>Estimate the average number of automobile thefts per day within 2 automobiles, 99% confident; from a previous study <span class="g">σ</span> = 4.2. How many days should be surveyed?</p></div>
+      <div class="a"><p>E = 2, <span class="g">σ</span> = 4.2, z<sub>0.01/2</sub> = z<sub>0.005</sub> = 2.58.</p><p class="fx">n = (<span class="frac"><span class="num">2.58 × 4.2</span><span class="den">2</span></span>)² = (5.418)² = 29.35 ⟹ <span class="ans">30 days</span> (round up)</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 21 · Christmas presents <span class="src">Slides</span></span><p>How large a sample is needed to estimate the mean amount spent on Christmas presents within $2, 95% confident, if <span class="g">σ</span> = $7.50?</p></div>
+      <div class="a"><p class="fx">n = (<span class="frac"><span class="num">1.96 × 7.50</span><span class="den">2</span></span>)² = (7.35)² = 54.02 ⟹ <span class="ans">55 people</span></p><p>54.02 is not "close enough to 54": the rule is always up.</p></div></div>
+  </div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: حجم العينة</span>قبل جمع البيانات نحدد: كم نريد أن نقترب من <span class="g">μ</span> (هامش الخطأ <span class="v" dir="ltr">E</span>، وهو الرقم بعد كلمة <b>within</b>)، وبأي ثقة (<span class="v" dir="ltr">z</span>)، ونأخذ <span class="v" dir="ltr"><span class="g">σ</span></span> من دراسة سابقة. ثم نطبّق <span class="v" dir="ltr">n = (z·<span class="g">σ</span>/E)²</span>. والقاعدة الذهبية: <b>نقرّب دائمًا للأعلى</b> حتى لو كان الكسر صغيرًا (<span class="v" dir="ltr">29.35 → 30</span> و <span class="v" dir="ltr">54.02 → 55</span>)، لأن التقريب للأسفل يجعل الخطأ أكبر من المطلوب.</div>
+
+  <div class="callout note"><span class="ct">Rounding rule for a confidence interval <span class="src">Textbook</span></span><p>From raw data: round to one more decimal place than the data. From summary statistics (n, <span class="g">x̄</span>, <span class="g">σ</span> or s): round to the same number of decimal places as <span class="g">x̄</span>. Keep full precision in the middle of the calculation and round only the final limits.</p></div>
+</section>
+
+<footer>
+  <p><strong>Chapter 7 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 7 lecture deck, aligned to the SQU STAT 2101 course outline (Fall 2026). Textbook: Bluman, <em>Elementary Statistics</em>, 10th ed. Every number was computed by code from the question data; t values are computed and match Table F.</p>
+  <p>00 · Exam brief · <strong style="color:var(--accent)">01 · Lesson 7-1: CI for <span class="g">μ</span>, <span class="g">σ</span> known + sample size</strong> · 02 · Lesson 7-2: CI for <span class="g">μ</span>, <span class="g">σ</span> unknown (t) · 03 · Lesson 7-3: CI and sample size for p · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
+</footer>
+</div>

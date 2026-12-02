@@ -1,0 +1,87 @@
+<section id="s73" style="--sec:var(--ink-3);--wash:var(--ink-3-wash)">
+  <div class="sec-head">
+    <span class="sec-num">7-3</span>
+    <h2>Confidence Intervals and Sample Size for Proportions
+      <span class="ar">فترة الثقة وحجم العينة للنسبة</span>
+    </h2>
+  </div>
+
+  <h3>1 · Notation <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td class="fx">p</td><td>population proportion (the parameter)<arn>نسبة المجتمع</arn></td></tr>
+        <tr><td class="fx">p̂ ("p hat")</td><td>sample proportion (the point estimate of p)<arn>نسبة العينة</arn></td></tr>
+        <tr><td class="fx">X</td><td>number of sample units that possess the characteristic of interest: the number of <strong>successes</strong></td></tr>
+        <tr><td class="fx">n</td><td>sample size</td></tr>
+      </tbody></table></div>
+    <div class="formula" style="margin:0"><div class="label">Sample proportions</div>
+      <p class="fx">p̂ = ⟪X‖n⟫ &nbsp;&nbsp; q̂ = ⟪n − X‖n⟫ &nbsp; or &nbsp; q̂ = 1 − p̂</p>
+      <p class="note">Percentages become decimals: 33% → p̂ = 0.33. p̂ + q̂ = 1 always.</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 7-8 · Assault victims <span class="src">Slides</span></span><p>A random sample of 150 assault victims found that 45 took no self-protection actions against the criminal. Find p̂ and q̂, where p̂ is the proportion who took no self-protection action.</p></div>
+    <div class="a"><p>X = 45, n = 150.</p><p class="fx">p̂ = ⟪45‖150⟫ = ⦃0.30 = 30%⦄ &nbsp;&nbsp; q̂ = ⟪150 − 45‖150⟫ = ⟪105‖150⟫ = ⦃0.70 = 70%⦄</p>
+      <p>Also q̂ = 1 − 0.30 = 0.70: 70% of the victims used some self-defence action.</p></div></div>
+  <fig id="phat"/>
+
+  <h3>2 · Confidence interval for p <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Formula · CI for a proportion</div>
+      <p class="fx">p̂ − z<sub>α/2</sub>√⟪p̂q̂‖n⟫ &lt; p &lt; p̂ + z<sub>α/2</sub>√⟪p̂q̂‖n⟫</p>
+      <p class="fx">E = z<sub>α/2</sub>√⟪p̂q̂‖n⟫</p>
+      <p class="note">Valid when <strong>np̂ ≥ 5 and nq̂ ≥ 5</strong>.</p>
+      <p class="note"><strong>Assumptions</strong>: (1) the sample is a random sample; (2) the conditions for a binomial experiment are satisfied.</p></div>
+    <div><p>Why z and not t: p̂ is a binomial count divided by n; when np̂ and nq̂ are at least 5, its sampling distribution is approximately normal with standard error <span class="v">√(pq/n)</span>, estimated by <span class="v">√(p̂q̂/n)</span>. There is no "s" to replace, so a proportion <strong>always uses z</strong>. <span class="src">Textbook</span></p>
+      <p>Binomial conditions (Chapter 5): a fixed number of trials; each trial has two outcomes, success or failure; the trials are independent; the probability of success is the same on every trial.</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 7-9 · Covering college costs <span class="src">Slides</span></span><p>A Sallie Mae and Gallup survey of 1404 respondents found that 323 students paid for their education by student loans. Find the 90% confidence interval of the true proportion of students who paid for their education by student loans.</p></div>
+    <div class="a"><p><strong>Step 1</strong>: p̂ = ⟪323‖1404⟫ = 0.23 and q̂ = 1 − 0.23 = 0.77. Check: np̂ = 323 ≥ 5, nq̂ = 1081 ≥ 5.</p>
+      <p><strong>Step 2</strong>: α = 1 − 0.90 = 0.10, α/2 = 0.05, z<sub>α/2</sub> = 1.65.</p>
+      <p><strong>Step 3</strong>:</p>
+      <p class="fx">0.23 − 1.65√⟪(0.23)(0.77)‖1404⟫ &lt; p &lt; 0.23 + 1.65√⟪(0.23)(0.77)‖1404⟫ ⟹ 0.23 − 0.019 &lt; p &lt; 0.23 + 0.019</p>
+      <p class="fx">⦃0.211 &lt; p &lt; 0.249⦄ &nbsp; or &nbsp; 21.1% &lt; p &lt; 24.9%</p>
+      <p>Hence you can be 90% confident that the percentage of students who pay for their college education by student loans is between 21.1% and 24.9%.</p></div></div>
+  <fig id="ci79"/>
+  <div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 3 · Cyber Monday shopping <span class="src">Slides</span></span><p>A survey of 1000 U.S. adults found that 33% would get no work done on Cyber Monday because they would spend all day shopping online. Find the 95% confidence interval of the true proportion.</p></div>
+      <div class="a"><p>p̂ = 0.33, q̂ = 0.67, n = 1000; np̂ = 330 and nq̂ = 670, both ≥ 5. z = 1.96.</p>
+        <p class="fx">E = 1.96√⟪(0.33)(0.67)‖1000⟫ = 1.96 × 0.01487 = 0.029</p>
+        <p class="fx">0.33 − 0.029 &lt; p &lt; 0.33 + 0.029 ⟹ ⦃0.301 &lt; p &lt; 0.359⦄</p>
+        <p>We are 95% confident that between 30.1% and 35.9% of U.S. adults would get no work done on Cyber Monday.</p></div></div>
+  </div>
+  <ar t="الشرح بالعربي: فترة الثقة للنسبة">أولًا نحسب نسبة العينة {{p̂ = X/n}} حيث X عدد «النجاحات» (من لديهم الصفة المطلوبة)، و {{q̂ = 1 − p̂}}. ثم نتحقق من الشرط {{np̂ ≥ 5}} و {{nq̂ ≥ 5}}. النسبة تستخدم <b>z دائمًا</b> وليس t. هامش الخطأ {{E = z·√(p̂q̂/n)}} والفترة {{p̂ ± E}}. ويمكن كتابة الناتج كنسبة مئوية (21.1% إلى 24.9%). والافتراضان: عينة عشوائية، وشروط التجربة الثنائية متحققة.</ar>
+
+  <h3>3 · Sample size for a proportion <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>Solve <span class="v">E = z<sub>α/2</sub>√(p̂q̂/n)</span> for n. p̂ comes from a <strong>previous study</strong>. If no estimate is available, use <strong>p̂ = q̂ = 0.5</strong>: that makes p̂q̂ as large as it can be (0.25), so the sample is large enough whatever the true p is.</p>
+      <p>"Within 2%" means E = 0.02 (a proportion, not 2).</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · minimum sample size, proportion</div>
+      <p class="fx">n = p̂q̂(⟪z<sub>α/2</sub>‖E⟫)²</p>
+      <p class="note">No prior estimate: <span class="v">n = 0.25(z/E)²</span>. Round <strong>up</strong>.</p></div>
+  </div>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Example 7-11 · Land line phones <span class="src">Slides</span></span><p>Estimate, with 95% confidence, the proportion of people who do not have a land line phone. A previous study shows 40% did not. The researcher wishes to be accurate within 2% of the true proportion. Find the minimum sample size.</p></div>
+      <div class="a"><p>z = 1.96, E = 0.02, p̂ = 0.40, q̂ = 0.60.</p><p class="fx">n = (0.40)(0.60)(⟪1.96‖0.02⟫)² = 0.24 × 9604 = 2304.96 ⟹ ⦃2305 people⦄</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Example 7-12 · Home computers <span class="src">Slides</span></span><p>In Example 7-11, assume no previous study was done. Find the minimum sample size necessary to be accurate within 2% of the true proportion.</p></div>
+      <div class="a"><p>p̂ and q̂ unknown → p̂ = q̂ = 0.5; E = 0.02, z = 1.96.</p><p class="fx">n = (0.5)(0.5)(⟪1.96‖0.02⟫)² = 0.25 × 9604 = ⦃2401⦄</p><p>2401 people must be interviewed when p̂ is unknown: 96 more than when p̂ is known.</p></div></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Exercise 15 · Overseas travel <span class="src">Slides</span></span><p>A researcher wishes to be 95% confident that her estimate of the true proportion of individuals who travel overseas is within 4%. Find the sample size necessary if, in a prior study, a sample of 200 people showed that 40 traveled overseas last year. If no estimate of the sample proportion is available, how large should the sample be?</p></div>
+    <div class="a"><p>Prior study: p̂ = 40/200 = 0.20, q̂ = 0.80; E = 0.04; z = 1.96.</p>
+      <p class="fx">n = (0.20)(0.80)(⟪1.96‖0.04⟫)² = 0.16 × 2401 = 384.16 ⟹ ⦃385⦄</p>
+      <p class="fx">No estimate: n = (0.5)(0.5)(49)² = 600.25 ⟹ ⦃601⦄</p>
+      <p>Without the prior study she needs 216 more people.</p></div></div>
+  <fig id="pq"/>
+  <ar t="الشرح بالعربي: حجم العينة للنسبة">الصيغة {{n = p̂q̂(z/E)²}}. نأخذ {{p̂}} من دراسة سابقة، وإذا لم توجد نستخدم {{p̂ = q̂ = 0.5}} لأن حاصل الضرب {{p̂q̂}} يكون أكبر ما يمكن (0.25) فنحصل على أكبر وأأمن حجم عينة. انتبه: «within 2%» تعني {{E = 0.02}} وليس 2. وكالعادة <b>نقرّب للأعلى</b>: {{2304.96 → 2305}} و {{384.16 → 385}} و {{600.25 → 601}}.</ar>
+
+  <div class="callout tip"><span class="ct">Mean vs proportion: side by side</span>
+    <div class="tbl-wrap" style="margin:4px 0 0"><table>
+      <thead><tr><th></th><th>Mean, σ known</th><th>Mean, σ unknown</th><th>Proportion</th></tr></thead>
+      <tbody>
+        <tr><td>Point estimate</td><td>x̄</td><td>x̄</td><td>p̂ = X/n</td></tr>
+        <tr><td>Standard error</td><td>σ/√n</td><td>s/√n</td><td>√(p̂q̂/n)</td></tr>
+        <tr><td>Critical value</td><td>z</td><td>t, d.f. = n − 1</td><td>z</td></tr>
+        <tr><td>Sample size</td><td>(zσ/E)²</td><td>—</td><td>p̂q̂(z/E)², p̂ = 0.5 if unknown</td></tr>
+        <tr><td>Condition</td><td colspan="2">random; n ≥ 30 or normal population</td><td>random; np̂ ≥ 5 and nq̂ ≥ 5</td></tr>
+      </tbody></table></div></div>
+</section>

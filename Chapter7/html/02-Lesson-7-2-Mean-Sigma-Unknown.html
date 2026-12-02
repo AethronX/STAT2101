@@ -1,0 +1,794 @@
+<title>Lesson 7-2 Mean, Sigma Unknown</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+span.g{text-transform:none}
+pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink-4);border-radius:3px;padding:7px 10px;margin:6px 0 8px;white-space:pre-wrap;break-inside:avoid;color:var(--fg)}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 7: Confidence Intervals and Sample Size</p>
+  <div class="meta-strip"><span class="chip"><strong>Week</strong> 10</span><span class="chip"><strong>CLO</strong> 7</span><span class="chip"><strong>File</strong> 3 / 7</span></div>
+</header>
+<section id="s72" style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head">
+    <span class="sec-num">7-2</span>
+    <h2>Confidence Intervals for the Mean When <span class="g">σ</span> Is Unknown
+      <span class="ar">فترة الثقة للمتوسط عندما تكون <span class="g">σ</span> مجهولة: توزيع t</span>
+    </h2>
+  </div>
+
+  <h3>1 · Why a new distribution <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>In practice <span class="g">σ</span> is rarely known. Replace it with the sample standard deviation s. The statistic is no longer z; it follows <strong>Student's t distribution</strong>:</p>
+      <p class="fx">z<sub><span class="g">α</span>/2</sub> = <span class="frac"><span class="num"><span class="g">x̄</span> − <span class="g">μ</span></span><span class="den"><b><span class="g">σ</span></b>/√n</span></span> &nbsp;⟶ (<span class="g">σ</span> unknown) ⟶&nbsp; t<sub><span class="g">α</span>/2</sub> = <span class="frac"><span class="num"><span class="g">x̄</span> − <span class="g">μ</span></span><span class="den"><b>s</b>/√n</span></span></p>
+      <p>Because s itself varies from sample to sample, t has more spread than z: the curve is <strong>lower in the middle and fatter in the tails</strong>, so its critical values are larger and the intervals are wider.</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · CI for <span class="g">μ</span>, <span class="g">σ</span> unknown</div>
+      <p class="fx"><span class="g">x̄</span> − t<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num">s</span><span class="den">√n</span></span> &lt; <span class="g">μ</span> &lt; <span class="g">x̄</span> + t<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num">s</span><span class="den">√n</span></span></p>
+      <p class="fx">E = t<sub><span class="g">α</span>/2</sub><sup>(n−1)</sup><span class="frac"><span class="num">s</span><span class="den">√n</span></span> &nbsp; d.f. = n − 1</p>
+      <p class="note">t<sub><span class="g">α</span>/2</sub> is the <strong>critical value</strong>; E is the maximal error of the estimate (margin of error).</p>
+      <p class="note"><strong>Assumptions</strong> (handwritten slide, <em>اعتبار</em>): (1) random sample; (2) n ≥ 30, or the population is normal when n &lt; 30.</p></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 680 230" style="max-width:680px" role="img" aria-label="Standard normal curve and three t curves with 2, 5 and 20 degrees of freedom; the t curves are lower in the middle and higher in the tails, approaching z as degrees of freedom grow" xmlns="http://www.w3.org/2000/svg">
+<line x1="40.0" y1="200.0" x2="640.0" y2="200.0" class="ln"/>
+<line x1="40.0" y1="200.0" x2="40.0" y2="205.0" class="ln"/>
+<text x="40.0" y="218.0" text-anchor="middle" class="m soft">−4</text>
+<line x1="115.0" y1="200.0" x2="115.0" y2="205.0" class="ln"/>
+<text x="115.0" y="218.0" text-anchor="middle" class="m soft">−3</text>
+<line x1="190.0" y1="200.0" x2="190.0" y2="205.0" class="ln"/>
+<text x="190.0" y="218.0" text-anchor="middle" class="m soft">−2</text>
+<line x1="265.0" y1="200.0" x2="265.0" y2="205.0" class="ln"/>
+<text x="265.0" y="218.0" text-anchor="middle" class="m soft">−1</text>
+<line x1="340.0" y1="200.0" x2="340.0" y2="205.0" class="ln"/>
+<text x="340.0" y="218.0" text-anchor="middle" class="m soft">0</text>
+<line x1="415.0" y1="200.0" x2="415.0" y2="205.0" class="ln"/>
+<text x="415.0" y="218.0" text-anchor="middle" class="m soft">1</text>
+<line x1="490.0" y1="200.0" x2="490.0" y2="205.0" class="ln"/>
+<text x="490.0" y="218.0" text-anchor="middle" class="m soft">2</text>
+<line x1="565.0" y1="200.0" x2="565.0" y2="205.0" class="ln"/>
+<text x="565.0" y="218.0" text-anchor="middle" class="m soft">3</text>
+<line x1="640.0" y1="200.0" x2="640.0" y2="205.0" class="ln"/>
+<text x="640.0" y="218.0" text-anchor="middle" class="m soft">4</text>
+<polyline points="40.0,194.6 43.7,194.4 47.5,194.2 51.2,194.0 55.0,193.8 58.8,193.6 62.5,193.3 66.2,193.1 70.0,192.9 73.8,192.6 77.5,192.3 81.2,192.0 85.0,191.7 88.8,191.4 92.5,191.1 96.2,190.7 100.0,190.3 103.8,190.0 107.5,189.5 111.3,189.1 115.0,188.7 118.7,188.2 122.5,187.7 126.2,187.2 130.0,186.6 133.8,186.0 137.5,185.4 141.2,184.7 145.0,184.0 148.8,183.3 152.5,182.5 156.2,181.7 160.0,180.9 163.8,180.0 167.5,179.0 171.2,178.0 175.0,176.9 178.8,175.7 182.5,174.5 186.2,173.2 190.0,171.9 193.8,170.4 197.5,168.9 201.2,167.2 205.0,165.5 208.8,163.7 212.5,161.8 216.2,159.7 220.0,157.5 223.8,155.2 227.5,152.8 231.2,150.2 235.0,147.5 238.8,144.7 242.5,141.7 246.2,138.5 250.0,135.2 253.8,131.7 257.5,128.1 261.2,124.3 265.0,120.4 268.8,116.4 272.5,112.2 276.2,107.9 280.0,103.6 283.8,99.2 287.5,94.7 291.2,90.3 295.0,85.9 298.8,81.6 302.5,77.5 306.2,73.5 310.0,69.7 313.8,66.2 317.5,63.1 321.2,60.4 325.0,58.1 328.8,56.2 332.5,54.9 336.2,54.0 340.0,53.8 343.8,54.0 347.5,54.9 351.2,56.2 355.0,58.1 358.8,60.4 362.5,63.1 366.2,66.2 370.0,69.7 373.8,73.5 377.5,77.5 381.2,81.6 385.0,85.9 388.8,90.3 392.5,94.7 396.2,99.2 400.0,103.6 403.8,107.9 407.5,112.2 411.2,116.4 415.0,120.4 418.8,124.3 422.5,128.1 426.2,131.7 430.0,135.2 433.8,138.5 437.5,141.7 441.2,144.7 445.0,147.5 448.8,150.2 452.5,152.8 456.2,155.2 460.0,157.5 463.8,159.7 467.5,161.8 471.2,163.7 475.0,165.5 478.8,167.2 482.5,168.9 486.2,170.4 490.0,171.9 493.8,173.2 497.5,174.5 501.2,175.7 505.0,176.9 508.8,178.0 512.5,179.0 516.2,180.0 520.0,180.9 523.8,181.7 527.5,182.5 531.2,183.3 535.0,184.0 538.8,184.7 542.5,185.4 546.2,186.0 550.0,186.6 553.8,187.2 557.5,187.7 561.2,188.2 565.0,188.7 568.8,189.1 572.5,189.5 576.2,190.0 580.0,190.3 583.8,190.7 587.5,191.1 591.2,191.4 595.0,191.7 598.8,192.0 602.5,192.3 606.2,192.6 610.0,192.9 613.8,193.1 617.5,193.3 621.2,193.6 625.0,193.8 628.8,194.0 632.5,194.2 636.2,194.4 640.0,194.6" class="ln s3 dash"/>
+<polyline points="40.0,197.9 43.7,197.8 47.5,197.6 51.2,197.5 55.0,197.3 58.8,197.2 62.5,197.0 66.2,196.8 70.0,196.6 73.8,196.4 77.5,196.2 81.2,195.9 85.0,195.7 88.8,195.4 92.5,195.1 96.2,194.8 100.0,194.5 103.8,194.1 107.5,193.7 111.3,193.3 115.0,192.8 118.7,192.4 122.5,191.9 126.2,191.3 130.0,190.7 133.8,190.1 137.5,189.4 141.2,188.7 145.0,187.9 148.8,187.1 152.5,186.2 156.2,185.3 160.0,184.2 163.8,183.2 167.5,182.0 171.2,180.7 175.0,179.4 178.8,178.0 182.5,176.4 186.2,174.8 190.0,173.1 193.8,171.2 197.5,169.3 201.2,167.2 205.0,164.9 208.8,162.6 212.5,160.0 216.2,157.4 220.0,154.6 223.8,151.6 227.5,148.5 231.2,145.2 235.0,141.8 238.8,138.2 242.5,134.5 246.2,130.6 250.0,126.5 253.8,122.3 257.5,118.1 261.2,113.6 265.0,109.1 268.8,104.6 272.5,99.9 276.2,95.3 280.0,90.6 283.8,86.0 287.5,81.4 291.2,76.9 295.0,72.6 298.8,68.4 302.5,64.4 306.2,60.6 310.0,57.2 313.8,54.0 317.5,51.2 321.2,48.7 325.0,46.7 328.8,45.1 332.5,43.9 336.2,43.2 340.0,43.0 343.8,43.2 347.5,43.9 351.2,45.1 355.0,46.7 358.8,48.7 362.5,51.2 366.2,54.0 370.0,57.2 373.8,60.6 377.5,64.4 381.2,68.4 385.0,72.6 388.8,76.9 392.5,81.4 396.2,86.0 400.0,90.6 403.8,95.3 407.5,99.9 411.2,104.6 415.0,109.1 418.8,113.6 422.5,118.1 426.2,122.3 430.0,126.5 433.8,130.6 437.5,134.5 441.2,138.2 445.0,141.8 448.8,145.2 452.5,148.5 456.2,151.6 460.0,154.6 463.8,157.4 467.5,160.0 471.2,162.6 475.0,164.9 478.8,167.2 482.5,169.3 486.2,171.2 490.0,173.1 493.8,174.8 497.5,176.4 501.2,178.0 505.0,179.4 508.8,180.7 512.5,182.0 516.2,183.2 520.0,184.2 523.8,185.3 527.5,186.2 531.2,187.1 535.0,187.9 538.8,188.7 542.5,189.4 546.2,190.1 550.0,190.7 553.8,191.3 557.5,191.9 561.2,192.4 565.0,192.8 568.8,193.3 572.5,193.7 576.2,194.1 580.0,194.5 583.8,194.8 587.5,195.1 591.2,195.4 595.0,195.7 598.8,195.9 602.5,196.2 606.2,196.4 610.0,196.6 613.8,196.8 617.5,197.0 621.2,197.2 625.0,197.3 628.8,197.5 632.5,197.6 636.2,197.8 640.0,197.9" class="ln s2 thick dash"/>
+<polyline points="40.0,199.7 43.7,199.6 47.5,199.6 51.2,199.5 55.0,199.5 58.8,199.4 62.5,199.3 66.2,199.2 70.0,199.1 73.8,199.0 77.5,198.9 81.2,198.8 85.0,198.6 88.8,198.5 92.5,198.3 96.2,198.1 100.0,197.9 103.8,197.6 107.5,197.4 111.3,197.0 115.0,196.7 118.7,196.3 122.5,195.9 126.2,195.5 130.0,194.9 133.8,194.4 137.5,193.8 141.2,193.1 145.0,192.3 148.8,191.5 152.5,190.6 156.2,189.6 160.0,188.6 163.8,187.4 167.5,186.1 171.2,184.8 175.0,183.3 178.8,181.6 182.5,179.9 186.2,178.0 190.0,176.0 193.8,173.8 197.5,171.5 201.2,169.0 205.0,166.3 208.8,163.5 212.5,160.5 216.2,157.3 220.0,154.0 223.8,150.5 227.5,146.8 231.2,143.0 235.0,138.9 238.8,134.8 242.5,130.5 246.2,126.0 250.0,121.5 253.8,116.8 257.5,112.1 261.2,107.2 265.0,102.4 268.8,97.5 272.5,92.6 276.2,87.7 280.0,82.9 283.8,78.2 287.5,73.6 291.2,69.2 295.0,64.9 298.8,60.8 302.5,57.0 306.2,53.4 310.0,50.1 313.8,47.2 317.5,44.6 321.2,42.3 325.0,40.4 328.8,39.0 332.5,37.9 336.2,37.3 340.0,37.0 343.8,37.3 347.5,37.9 351.2,39.0 355.0,40.4 358.8,42.3 362.5,44.6 366.2,47.2 370.0,50.1 373.8,53.4 377.5,57.0 381.2,60.8 385.0,64.9 388.8,69.2 392.5,73.6 396.2,78.2 400.0,82.9 403.8,87.7 407.5,92.6 411.2,97.5 415.0,102.4 418.8,107.2 422.5,112.1 426.2,116.8 430.0,121.5 433.8,126.0 437.5,130.5 441.2,134.8 445.0,138.9 448.8,143.0 452.5,146.8 456.2,150.5 460.0,154.0 463.8,157.3 467.5,160.5 471.2,163.5 475.0,166.3 478.8,169.0 482.5,171.5 486.2,173.8 490.0,176.0 493.8,178.0 497.5,179.9 501.2,181.6 505.0,183.3 508.8,184.8 512.5,186.1 516.2,187.4 520.0,188.6 523.8,189.6 527.5,190.6 531.2,191.5 535.0,192.3 538.8,193.1 542.5,193.8 546.2,194.4 550.0,194.9 553.8,195.5 557.5,195.9 561.2,196.3 565.0,196.7 568.8,197.0 572.5,197.4 576.2,197.6 580.0,197.9 583.8,198.1 587.5,198.3 591.2,198.5 595.0,198.6 598.8,198.8 602.5,198.9 606.2,199.0 610.0,199.1 613.8,199.2 617.5,199.3 621.2,199.4 625.0,199.5 628.8,199.5 632.5,199.6 636.2,199.6 640.0,199.7" class="ln s1"/>
+<polyline points="40.0,199.9 43.7,199.9 47.5,199.9 51.2,199.9 55.0,199.9 58.8,199.9 62.5,199.8 66.2,199.8 70.0,199.7 73.8,199.7 77.5,199.6 81.2,199.6 85.0,199.5 88.8,199.4 92.5,199.3 96.2,199.2 100.0,199.0 103.8,198.8 107.5,198.6 111.3,198.4 115.0,198.2 118.7,197.9 122.5,197.5 126.2,197.2 130.0,196.7 133.8,196.2 137.5,195.7 141.2,195.1 145.0,194.4 148.8,193.6 152.5,192.8 156.2,191.8 160.0,190.7 163.8,189.6 167.5,188.3 171.2,186.9 175.0,185.3 178.8,183.6 182.5,181.8 186.2,179.8 190.0,177.7 193.8,175.4 197.5,172.9 201.2,170.2 205.0,167.3 208.8,164.3 212.5,161.1 216.2,157.7 220.0,154.1 223.8,150.4 227.5,146.4 231.2,142.3 235.0,138.1 238.8,133.7 242.5,129.1 246.2,124.5 250.0,119.7 253.8,114.8 257.5,109.9 261.2,104.9 265.0,99.9 268.8,94.9 272.5,89.9 276.2,85.0 280.0,80.2 283.8,75.5 287.5,70.9 291.2,66.4 295.0,62.2 298.8,58.2 302.5,54.4 306.2,50.9 310.0,47.7 313.8,44.8 317.5,42.3 321.2,40.1 325.0,38.3 328.8,36.8 332.5,35.8 336.2,35.2 340.0,35.0 343.8,35.2 347.5,35.8 351.2,36.8 355.0,38.3 358.8,40.1 362.5,42.3 366.2,44.8 370.0,47.7 373.8,50.9 377.5,54.4 381.2,58.2 385.0,62.2 388.8,66.4 392.5,70.9 396.2,75.5 400.0,80.2 403.8,85.0 407.5,89.9 411.2,94.9 415.0,99.9 418.8,104.9 422.5,109.9 426.2,114.8 430.0,119.7 433.8,124.5 437.5,129.1 441.2,133.7 445.0,138.1 448.8,142.3 452.5,146.4 456.2,150.4 460.0,154.1 463.8,157.7 467.5,161.1 471.2,164.3 475.0,167.3 478.8,170.2 482.5,172.9 486.2,175.4 490.0,177.7 493.8,179.8 497.5,181.8 501.2,183.6 505.0,185.3 508.8,186.9 512.5,188.3 516.2,189.6 520.0,190.7 523.8,191.8 527.5,192.8 531.2,193.6 535.0,194.4 538.8,195.1 542.5,195.7 546.2,196.2 550.0,196.7 553.8,197.2 557.5,197.5 561.2,197.9 565.0,198.2 568.8,198.4 572.5,198.6 576.2,198.8 580.0,199.0 583.8,199.2 587.5,199.3 591.2,199.4 595.0,199.5 598.8,199.6 602.5,199.6 606.2,199.7 610.0,199.7 613.8,199.8 617.5,199.8 621.2,199.9 625.0,199.9 628.8,199.9 632.5,199.9 636.2,199.9 640.0,199.9" class="ln thick"/>
+<text x="418.8" y="29.0" text-anchor="start" class="sm b">z (standard normal)</text>
+<text x="512.5" y="120.0" text-anchor="start" class="sm b t1">t, d.f. = 20</text>
+<text x="512.5" y="138.0" text-anchor="start" class="sm b t2">t, d.f. = 5</text>
+<text x="512.5" y="156.0" text-anchor="start" class="sm b t3">t, d.f. = 2</text>
+<text x="47.5" y="160.0" text-anchor="start" class="sm b tA">fatter tails</text>
+<text x="47.5" y="176.0" text-anchor="start" class="sm tA">= larger critical value</text>
+</svg><figcaption>Drawn from the exact density functions. Every t curve is bell-shaped, symmetric about 0 and lower in the middle than z, with fatter tails; as d.f. grows it closes in on z. At d.f. = 20 it is already close.<span class="ar">مرسومة من دوال الكثافة الدقيقة: منحنى t جرسي ومتماثل حول الصفر، أقل ارتفاعًا في الوسط من z وأذياله أثقل، وكلما زادت درجات الحرية اقترب من z.</span></figcaption></figure>
+  <div class="callout note"><span class="ct">Properties of the t distribution <span class="src">Textbook</span></span><p>(1) Bell-shaped. (2) Symmetric about the mean. (3) Mean, median and mode all equal 0, located at the centre. (4) The curve never touches the x-axis. (5) The variance is greater than 1. (6) It is a <strong>family of curves</strong> based on the <strong>degrees of freedom</strong>, d.f. = n − 1 here (the number of values free to vary after a sample statistic has been computed). (7) As the sample size increases, the t distribution approaches the standard normal distribution; Table F's last row (∞) is z.</p></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: لماذا توزيع t؟</span>عندما لا نعرف <span class="g">σ</span> للمجتمع نستخدم بدلها <span class="v" dir="ltr">s</span> من العينة. لكن s نفسها تتغير من عينة لأخرى، فيزيد عدم اليقين، ولذلك نستخدم <b>توزيع t</b> بدل z. منحنى t يشبه الجرس ومتماثل حول الصفر، لكنه أقل ارتفاعًا في الوسط وأذياله أثقل، فتكون قيمه الحرجة أكبر من z والفترة أعرض. وهو <b>عائلة</b> من المنحنيات تختلف حسب <b>درجات الحرية</b> <span class="v" dir="ltr">d.f. = n − 1</span>، وكلما كبرت n اقترب من z.</div>
+
+  <h3>2 · Reading Table F <span class="src">Slides · CLO7</span></h3>
+  <div>
+    <div class="tbl-wrap"><table>
+      <caption>Table F excerpt (the row of Example 7-5 circled on the slide)</caption>
+      <thead><tr><th rowspan="3">d.f.</th><th>Confidence</th><th class="num">80%</th><th class="num">90%</th><th class="num">95%</th><th class="num">98%</th><th class="num">99%</th></tr>
+        <tr><th>One tail <span class="g">α</span></th><th class="num">0.10</th><th class="num">0.05</th><th class="num">0.025</th><th class="num">0.01</th><th class="num">0.005</th></tr>
+        <tr><th>Two tails <span class="g">α</span></th><th class="num">0.20</th><th class="num">0.10</th><th class="num">0.05</th><th class="num">0.02</th><th class="num">0.01</th></tr></thead>
+      <tbody><tr><td class="num"><strong>6</strong></td><td></td><td class="num">1.440</td><td class="num">1.943</td><td class="num">2.447</td><td class="num">3.143</td><td class="num">3.707</td></tr><tr><td class="num"><strong>11</strong></td><td></td><td class="num">1.363</td><td class="num">1.796</td><td class="num">2.201</td><td class="num">2.718</td><td class="num">3.106</td></tr><tr><td class="num"><strong>14</strong></td><td></td><td class="num">1.345</td><td class="num">1.761</td><td class="num">2.145</td><td class="num">2.624</td><td class="num">2.977</td></tr><tr><td class="num"><strong>21</strong></td><td></td><td class="num">1.323</td><td class="num">1.721</td><td class="num"><strong>2.080</strong></td><td class="num">2.518</td><td class="num">2.831</td></tr><tr><td class="num"><strong>(z) ∞</strong></td><td></td><td class="num">1.282</td><td class="num">1.645</td><td class="num">1.960</td><td class="num">2.326</td><td class="num">2.576</td></tr></tbody></table></div>
+    <div class="cols2"><div><p><strong>Steps:</strong> (1) d.f. = n − 1. (2) Go down the left column to that d.f. (3) Go across to the column headed by the <strong>confidence level</strong> (for an interval use the "Confidence Intervals" row, or two tails <span class="g">α</span>). (4) Read the value.</p>
+      <p class="note" style="margin-top:8px">If the exact d.f. is not in the table, use the next <strong>smaller</strong> d.f. (larger t, more conservative interval).</p></div>
+      <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 7-5 <span class="src">Slides</span></span><p>Find t<sub><span class="g">α</span>/2</sub> for a 95% confidence interval when the sample size is 22.</p></div>
+        <div class="a"><p>d.f. = 22 − 1 = 21. Row 21, column 95%: <span class="ans">t<sub><span class="g">α</span>/2</sub> = 2.080</span>.</p><p>Compare z = 1.96: the t value is larger because n is small.</p></div></div>
+</div>
+  </div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: قراءة الجدول F</span>درجات الحرية <span class="v" dir="ltr">d.f. = n − 1</span>: ننزل في العمود الأيسر إلى الصف الخاص بها، ثم نتحرك أفقيًا إلى عمود <b>مستوى الثقة</b> (95% مثلًا)، ونقرأ القيمة. في مثال 7-5: <span class="v" dir="ltr">n = 22</span> إذن <span class="v" dir="ltr">d.f. = 21</span>، والقيمة <span class="v" dir="ltr">2.080</span>. لاحظ أن آخر صف في الجدول (∞) هو قيم z نفسها: 1.645 و 1.960 و 2.576.</div>
+
+  <h3>3 · Worked examples <span class="src">Slides · CLO7</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 7-6 · Temperature on Thanksgiving Day <span class="src">Slides</span></span><p>A random sample of high temperatures for 12 recent Thanksgiving Days had an average of 42°F. Assume the variable is normally distributed and the standard deviation of the <strong>sample</strong> temperatures was 8°F. Find the 95% confidence interval of the population mean.</p></div>
+    <div class="a"><p><span class="g">x̄</span> = 42, s = 8, n = 12. <span class="g">σ</span> is unknown and s must replace it, so use t with d.f. = 11: t<sub><span class="g">α</span>/2</sub> = 2.201. n &lt; 30, and the question says the variable is normal, so the assumption holds.</p>
+      <p class="fx">42 − 2.201<span class="frac"><span class="num">8</span><span class="den">√12</span></span> &lt; <span class="g">μ</span> &lt; 42 + 2.201<span class="frac"><span class="num">8</span><span class="den">√12</span></span> ⟹ 42 − 5.08 &lt; <span class="g">μ</span> &lt; 42 + 5.08 ⟹ <span class="ans">36.92 &lt; <span class="g">μ</span> &lt; 47.08</span></p>
+      <p>One can be 95% confident that the population mean temperature on Thanksgiving Day is between 36.92°F and 47.08°F. (The slide's right-hand bound prints s/n: a typo for s/√n.)</p></div></div>
+  <figure class="dg"><svg viewBox="0 0 680 136" style="max-width:680px" role="img" aria-label="Two intervals around 42: the z interval from 37.47 to 46.53 and the wider t interval from 36.92 to 47.08" xmlns="http://www.w3.org/2000/svg">
+<line x1="150.0" y1="110.0" x2="640.0" y2="110.0" class="ln"/>
+<line x1="150.0" y1="110.0" x2="150.0" y2="115.0" class="ln"/>
+<text x="150.0" y="128.0" text-anchor="middle" class="m soft">35</text>
+<line x1="185.0" y1="110.0" x2="185.0" y2="115.0" class="ln"/>
+<text x="185.0" y="128.0" text-anchor="middle" class="m soft">36</text>
+<line x1="220.0" y1="110.0" x2="220.0" y2="115.0" class="ln"/>
+<text x="220.0" y="128.0" text-anchor="middle" class="m soft">37</text>
+<line x1="255.0" y1="110.0" x2="255.0" y2="115.0" class="ln"/>
+<text x="255.0" y="128.0" text-anchor="middle" class="m soft">38</text>
+<line x1="290.0" y1="110.0" x2="290.0" y2="115.0" class="ln"/>
+<text x="290.0" y="128.0" text-anchor="middle" class="m soft">39</text>
+<line x1="325.0" y1="110.0" x2="325.0" y2="115.0" class="ln"/>
+<text x="325.0" y="128.0" text-anchor="middle" class="m soft">40</text>
+<line x1="360.0" y1="110.0" x2="360.0" y2="115.0" class="ln"/>
+<text x="360.0" y="128.0" text-anchor="middle" class="m soft">41</text>
+<line x1="395.0" y1="110.0" x2="395.0" y2="115.0" class="ln"/>
+<text x="395.0" y="128.0" text-anchor="middle" class="m soft">42</text>
+<line x1="430.0" y1="110.0" x2="430.0" y2="115.0" class="ln"/>
+<text x="430.0" y="128.0" text-anchor="middle" class="m soft">43</text>
+<line x1="465.0" y1="110.0" x2="465.0" y2="115.0" class="ln"/>
+<text x="465.0" y="128.0" text-anchor="middle" class="m soft">44</text>
+<line x1="500.0" y1="110.0" x2="500.0" y2="115.0" class="ln"/>
+<text x="500.0" y="128.0" text-anchor="middle" class="m soft">45</text>
+<line x1="535.0" y1="110.0" x2="535.0" y2="115.0" class="ln"/>
+<text x="535.0" y="128.0" text-anchor="middle" class="m soft">46</text>
+<line x1="570.0" y1="110.0" x2="570.0" y2="115.0" class="ln"/>
+<text x="570.0" y="128.0" text-anchor="middle" class="m soft">47</text>
+<line x1="605.0" y1="110.0" x2="605.0" y2="115.0" class="ln"/>
+<text x="605.0" y="128.0" text-anchor="middle" class="m soft">48</text>
+<line x1="640.0" y1="110.0" x2="640.0" y2="115.0" class="ln"/>
+<text x="640.0" y="128.0" text-anchor="middle" class="m soft">49</text>
+<line x1="236.6" y1="36.0" x2="553.4" y2="36.0" class="ln s1 thick"/>
+<line x1="236.6" y1="30.0" x2="236.6" y2="42.0" class="ln s1 thick"/>
+<line x1="553.4" y1="30.0" x2="553.4" y2="42.0" class="ln s1 thick"/>
+<circle cx="395.0" cy="36.0" r="3.5" class="f1"/>
+<text x="140.0" y="40.0" text-anchor="end" class="sm b t1">if σ = 8 known: z = 1.96</text>
+<text x="559.4" y="40.0" text-anchor="start" class="m">37.47 to 46.53</text>
+<line x1="217.1" y1="72.0" x2="572.9" y2="72.0" class="ln s2 thick"/>
+<line x1="217.1" y1="66.0" x2="217.1" y2="78.0" class="ln s2 thick"/>
+<line x1="572.9" y1="66.0" x2="572.9" y2="78.0" class="ln s2 thick"/>
+<circle cx="395.0" cy="72.0" r="3.5" class="f2"/>
+<text x="140.0" y="76.0" text-anchor="end" class="sm b t2">s = 8 (σ unknown): t = 2.201</text>
+<text x="578.9" y="76.0" text-anchor="start" class="m">36.92 to 47.08</text>
+</svg><figcaption>Example 7-6 numbers (<span class="g">x̄</span> = 42, n = 12). Using s instead of <span class="g">σ</span> adds uncertainty, and t = 2.201 is larger than 1.96, so the t interval is wider.<span class="ar">أرقام مثال <span dir="ltr" style="white-space:nowrap">7-6</span>: عندما نستخدم s بدل <span class="g">σ</span> يزيد عدم اليقين، و <span dir="ltr" style="white-space:nowrap">t = 2.201</span> أكبر من <span dir="ltr" style="white-space:nowrap">1.96</span>، لذلك تكون فترة t أعرض.</span></figcaption></figure>
+  <div class="ex"><div class="q"><span class="tag">Example 7-7 · Home fires started by candles <span class="src">Slides</span></span><p>A random sample of the number of home fires started by candles in 7 years: 5460, 5900, 6090, 6310, 7160, 8440, 9930. Find the 99% confidence interval for the mean number of home fires started by candles each year.</p></div>
+    <div class="a"><p><strong>Step 1</strong> (calculator or Chapter 3): ΣX = 49 290, so <span class="g">x̄</span> = 49 290/7 = <span class="v">7041.4</span>; s = <span class="v">1610.3</span>. Raw data means <span class="g">σ</span> is unknown: t.</p>
+      <p><strong>Step 2</strong>: 99%, d.f. = 6 → t<sub><span class="g">α</span>/2</sub> = <span class="v">3.707</span>.</p>
+      <p><strong>Step 3</strong>: E = 3.707 × <span class="frac"><span class="num">1610.3</span><span class="den">√7</span></span> = 3.707 × 608.6 = 2256.2</p>
+      <p class="fx">7041.4 − 2256.2 &lt; <span class="g">μ</span> &lt; 7041.4 + 2256.2 ⟹ <span class="ans">4785.2 &lt; <span class="g">μ</span> &lt; 9297.6</span></p>
+      <p>One can be 99% confident that the population mean number of home fires started by candles each year is between 4785.2 and 9297.6, based on a sample of 7 years. The interval is very wide: n = 7 and 99% together give t = 3.707.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Exercise 5 · Overtime hours <span class="src">Slides</span></span><p>(Variables approximately normal.) A random sample of 15 registered nurses worked on average 44.2 hours per week; the standard deviation of the sample was 2.6. Estimate the population mean with 90% confidence.</p></div>
+    <div class="a"><p>"Standard deviation of the sample" → s → t. d.f. = 14, 90% → t = 1.761. s/√n = 2.6/√15 = 0.671.</p>
+      <p class="fx">E = 1.761 × 0.671 = 1.18 ⟹ 44.2 − 1.2 &lt; <span class="g">μ</span> &lt; 44.2 + 1.2 ⟹ <span class="ans">43.0 &lt; <span class="g">μ</span> &lt; 45.4 hours</span></p>
+      <p>We are 90% confident that the mean hours worked per week by all registered nurses in the hospital is between 43.0 and 45.4.</p></div></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: خطوات حل سؤال t</span>(1) ابحث عن الكلمة المفتاحية: «انحراف معياري <b>للعينة</b>» أو بيانات خام ← <span class="g">σ</span> مجهولة ← t. (2) <span class="v" dir="ltr">d.f. = n − 1</span>. (3) من الجدول F: صف درجات الحرية وعمود مستوى الثقة. (4) <span class="v" dir="ltr">E = t·s/√n</span>. (5) الفترة <span class="v" dir="ltr"><span class="g">x̄</span> ± E</span>. (6) جملة التفسير. وإذا كانت <span class="v" dir="ltr">n < 30</span> اذكر أن المجتمع طبيعي (السؤال يقول ذلك عادة). في مثال 7-7 احسب <span class="v" dir="ltr"><span class="g">x̄</span></span> و <span class="v" dir="ltr">s</span> بالآلة الحاسبة أولًا.</div>
+
+  <h3>4 · z or t? The deck's decision chart <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th></th><th><span class="g">σ</span> known</th><th><span class="g">σ</span> unknown</th></tr></thead>
+      <tbody>
+        <tr><td>Critical value</td><td>z<sub><span class="g">α</span>/2</sub> (Table E)</td><td>t<sub><span class="g">α</span>/2</sub>, d.f. = n − 1 (Table F)</td></tr>
+        <tr><td>Interval</td><td class="fx"><span class="g">x̄</span> ± z<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num"><span class="g">σ</span></span><span class="den">√n</span></span></td><td class="fx"><span class="g">x̄</span> ± t<sub><span class="g">α</span>/2</sub><span class="frac"><span class="num">s</span><span class="den">√n</span></span></td></tr>
+        <tr><td>Standardised</td><td class="fx"><span class="frac"><span class="num"><span class="g">x̄</span> − <span class="g">μ</span></span><span class="den"><span class="g">σ</span>/√n</span></span></td><td class="fx"><span class="frac"><span class="num"><span class="g">x̄</span> − <span class="g">μ</span></span><span class="den">s/√n</span></span></td></tr>
+        <tr><td>If n &lt; 30</td><td colspan="2">the variable must be normally distributed</td></tr>
+      </tbody></table></div>
+    <div class="callout trap" style="margin:0"><span class="ct">Traps that cost marks</span>
+      <p>• "n ≥ 30, so use z": <strong>wrong</strong>. The choice is about <span class="g">σ</span>, not n. With s and n = 50, use t with d.f. = 49 (Table F has no row 49, so use the next smaller listed row).</p>
+      <p>• Using n instead of n − 1 for d.f.</p>
+      <p>• Reading the one-tail <span class="g">α</span> row for an interval: 95% is two tails <span class="g">α</span> = 0.05.</p>
+      <p>• Forgetting √n: s/n instead of s/√n (the slide's own typo in Example 7-6).</p></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Chapter 7 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 7 lecture deck, aligned to the SQU STAT 2101 course outline (Fall 2026). Textbook: Bluman, <em>Elementary Statistics</em>, 10th ed. Every number was computed by code from the question data; t values are computed and match Table F.</p>
+  <p>00 · Exam brief · 01 · Lesson 7-1: CI for <span class="g">μ</span>, <span class="g">σ</span> known + sample size · <strong style="color:var(--accent)">02 · Lesson 7-2: CI for <span class="g">μ</span>, <span class="g">σ</span> unknown (t)</strong> · 03 · Lesson 7-3: CI and sample size for p · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
+</footer>
+</div>

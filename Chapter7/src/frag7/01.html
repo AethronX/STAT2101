@@ -1,0 +1,134 @@
+<section id="s71" style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head">
+    <span class="sec-num">7-1</span>
+    <h2>Confidence Intervals for the Mean When σ Is Known, and Sample Size
+      <span class="ar">فترة الثقة للمتوسط عندما يكون الانحراف المعياري للمجتمع σ معلومًا، وحجم العينة</span>
+    </h2>
+  </div>
+
+  <h3>0 · The bridge from Chapter 6: four distributions on one slide <span class="src">Slides · CLO6</span></h3>
+  <p>The deck opens with a review table. Each row is a variable, its mean, its standard deviation, and the z-score that standardises it. Row 7 (the sample mean) is the one Chapter 7 is built on.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Variable</th><th>Mean μ</th><th>Standard deviation σ</th><th>Standardise with</th><th>Used in</th></tr></thead>
+    <tbody>
+      <tr><td class="fx">Z ~ N(0, 1)</td><td class="num">0</td><td class="num">1</td><td>—</td><td>Table E</td></tr>
+      <tr><td class="fx">X ~ N(μ, σ)</td><td class="fx">μ</td><td class="fx">σ</td><td class="fx">z = ⟪X − μ‖σ⟫</td><td>one individual</td></tr>
+      <tr><td class="fx"><strong>x̄ ~ N(μ, σ/√n)</strong></td><td class="fx">μ<sub>x̄</sub> = μ</td><td class="fx">σ<sub>x̄</sub> = ⟪σ‖√n⟫ (standard error)</td><td class="fx">z = ⟪x̄ − μ‖σ/√n⟫</td><td><strong>Chapter 7</strong></td></tr>
+      <tr><td class="fx">X ~ B(n, p)</td><td class="fx">n·p</td><td class="fx">√(n·p·q)</td><td class="fx">z = ⟪X − np‖√(npq)⟫</td><td>normal approximation</td></tr>
+    </tbody>
+  </table></div>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Exercise 24 · Ages of proofreaders <span class="src">Slides</span></span><p>Mean age 36.2 years, σ = 3.7, normal. (a) One proofreader: P(36 &lt; X &lt; 37.5). (b) A sample of 15: P(36 &lt; x̄ &lt; 37.5).</p></div>
+      <div class="a"><p>(a) z = ⟪36 − 36.2‖3.7⟫ = −0.05 and z = ⟪37.5 − 36.2‖3.7⟫ = 0.35.</p><p class="fx">P = 0.6368 − 0.4801 = ⦃0.1567⦄</p>
+        <p>(b) σ<sub>x̄</sub> = 3.7/√15 = 0.955. z = ⟪36 − 36.2‖0.955⟫ = −0.21 and z = ⟪37.5 − 36.2‖0.955⟫ = 1.36.</p><p class="fx">P = 0.9131 − 0.4168 = ⦃0.4963⦄</p>
+        <p>Same band, three times the probability: means vary far less than individuals.</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 16 · College cities <span class="src">Slides</span></span><p>71.1% of State College's population are college students. In a random sample of 150 people, find P(more than 50 are <strong>not</strong> college students).</p></div>
+      <div class="a"><p>"Not a student" is the success: p = 1 − 0.711 = 0.289, q = 0.711. np = 43.35 and nq = 106.65 are both ≥ 5, so the normal approximation applies.</p>
+        <p class="fx">μ = 150(0.289) = 43.35 &nbsp; σ = √(150 × 0.289 × 0.711) = 5.55</p>
+        <p>"More than 50" = 51 or more, so with the continuity correction use 50.5: z = ⟪50.5 − 43.35‖5.55⟫ = 1.29.</p>
+        <p class="fx">P(X &gt; 50.5) = 1 − 0.9015 = ⦃0.0985⦄</p>
+        <p class="note">The slide's z formula has no correction; without it z = (50 − 43.35)/5.55 = 1.20 and P = 0.1151. The textbook answer is 0.0985. Follow the method your doctor used in Chapter 6.</p></div></div>
+  </div>
+  <fig id="bridge_clt"/>
+  <fig id="bridge_binom"/>
+  <ar t="الربط مع الفصل السادس">في الفصل السادس عرفنا أن متوسط العينة {{x̄}} يتبع توزيعًا طبيعيًا مركزه {{μ}} وانحرافه المعياري {{σ/√n}} (ويسمى <b>الخطأ المعياري</b>). لاحظ في تمرين 24: الفترة نفسها 36 إلى 37.5 تحتوي 16% فقط من الأعمار المفردة، لكنها تحتوي 50% تقريبًا من متوسطات العينات. لأن المتوسطات قريبة من μ، نستطيع أن نبني حول {{x̄}} فترة نثق أنها تحتوي μ. هذا هو الفصل السابع كله.</ar>
+
+  <h3>1 · Estimation: point estimate and interval estimate <span class="src">Slides · CLO7</span></h3>
+  <p>A researcher wants the average age of the residents of a town. A random sample of 100 residents has mean age 57. From the sample mean, the researcher infers that the average age of <em>all</em> residents is 57 years: a <strong>point estimate</strong>. The same researcher may instead say "I am 95% confident that μ is between 40 and 80": an <strong>interval estimate</strong> with a <strong>confidence level</strong>.</p>
+  <fig id="estimation"/>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:20%">Term</th><th>Definition (exam wording)</th><th style="width:26%">Example</th></tr></thead>
+    <tbody>
+      <tr><td><span class="term">Point estimate</span><arn>التقدير النقطي</arn></td><td>A specific numerical value estimate of a parameter. The best point estimate of the population mean μ is the sample mean x̄: μ̂ = x̄.</td><td>57 years; 54 days (Ex 7-1).</td></tr>
+      <tr><td><span class="term">Interval estimate</span><arn>التقدير بفترة</arn></td><td>An interval or a range of values used to estimate the parameter. This estimate <strong>may or may not contain</strong> the value of the parameter being estimated: <span class="v">μ ∈ x̄ ± error</span>.</td><td>40 to 80 years.</td></tr>
+      <tr><td><span class="term">Confidence level</span><arn>مستوى الثقة</arn></td><td>The probability that the interval estimate will contain the parameter (the long-run success rate of the method): <span class="v">1 − α = P(x̄ − E &lt; μ &lt; x̄ + E)</span>.</td><td>95%, so α = 0.05.</td></tr>
+      <tr><td><span class="term">Confidence interval</span><arn>فترة الثقة</arn></td><td>A specific interval estimate of a parameter determined by using data obtained from a sample and by using the specific confidence level of the estimate.</td><td>52.3 &lt; μ &lt; 55.7.</td></tr>
+      <tr><td><span class="term">Margin of error E</span><arn>هامش الخطأ</arn></td><td>The maximum likely difference between the point estimate and the parameter: <span class="v">E = z<sub>α/2</sub>(σ/√n)</span>. Also called the maximal error of the estimate.</td><td>1.7 days.</td></tr>
+      <tr><td><span class="term">LCL, UCL</span></td><td>Lower and upper confidence limits: <span class="v">x̄ − E</span> and <span class="v">x̄ + E</span>.</td><td>52.3 and 55.7.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The two questions the slides attach to an interval estimate: <strong>how do you calculate the error?</strong> (section 2) and <strong>how confident are we that the parameter is in the interval?</strong> (section 4).</p>
+  <ar t="الشرح بالعربي: التقدير">التقدير النقطي رقم واحد (مثل 57 سنة)، وهو بسيط لكنه لا يخبرنا كم هو قريب من الحقيقة. أما فترة الثقة فهي مدى من القيم مع <b>مستوى ثقة</b> (مثل 95%) يبيّن مدى ثقتنا بأن الفترة تحتوي المعلمة. أفضل تقدير نقطي لمتوسط المجتمع {{μ}} هو متوسط العينة {{x̄}}. والفترة قد تحتوي المعلمة وقد لا تحتويها، لذلك نتكلم عن <b>ثقة</b> وليس يقين.</ar>
+
+  <h3>2 · Where the formula comes from <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>By the CLT, about 95% of the means of same-size samples fall within <strong>±1.96 standard errors</strong> of μ, that is in <span class="v">μ ± 1.96(σ/√n)</span>. So if a specific sample mean x̄ is selected, there is a 95% probability that the interval <span class="v">μ ± 1.96(σ/√n)</span> contains x̄. Turned around, the interval <span class="v">x̄ ± 1.96(σ/√n)</span> will contain μ for 95% of samples:</p>
+      <p class="fx">x̄ − 1.96⟪σ‖√n⟫ &lt; μ &lt; x̄ + 1.96⟪σ‖√n⟫</p>
+      <p>In general, start from the z-score of x̄ and solve for the distance between x̄ and μ:</p>
+      <p class="fx">z<sub>α/2</sub> = ⟪x̄ − μ‖σ/√n⟫ &nbsp;⟹&nbsp; x̄ − μ = z<sub>α/2</sub>⟪σ‖√n⟫ = E</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · CI for μ, σ known</div>
+      <p class="fx">x̄ − z<sub>α/2</sub>⟪σ‖√n⟫ &lt; μ &lt; x̄ + z<sub>α/2</sub>⟪σ‖√n⟫</p>
+      <p class="fx">E = z<sub>α/2</sub>⟪σ‖√n⟫ &nbsp; (margin of error)</p>
+      <p class="note"><strong>Assumptions</strong> (write them when asked "state the assumptions"): (1) the sample is a <strong>random sample</strong>; (2) either <strong>n ≥ 30</strong>, or the population is <strong>normally distributed</strong> when n &lt; 30.</p>
+      <p class="note">z<sub>α/2</sub>: 90% → <strong>1.65</strong> · 95% → <strong>1.96</strong> · 99% → <strong>2.58</strong> (slide) · 98% → 2.33 · 80% → 1.28.</p></div>
+  </div>
+  <fig id="ci95"/>
+  <fig id="zvalues"/>
+  <div class="callout tip"><span class="ct">Finding z for any confidence level (e.g. 98%)</span><p>α = 1 − 0.98 = 0.02 → α/2 = 0.01 → the area to the <strong>left</strong> of +z is 1 − 0.01 = 0.99 → in Table E the closest area is 0.9901 at <strong>z = 2.33</strong>. Same steps for 80%: α/2 = 0.10, area 0.90, z = 1.28. Table F's last row (z, ∞) gives the same values: 1.282, 1.645, 1.960, 2.326, 2.576.</p></div>
+  <ar t="الشرح بالعربي: من أين جاءت الصيغة؟">من الفصل السادس: 95% من متوسطات العينات تقع على بعد {{1.96}} خطأ معياري من μ. إذن لو أخذنا x̄ وذهبنا يمينًا ويسارًا مسافة {{1.96·σ/√n}} فإن الفترة الناتجة تحتوي μ في 95% من العينات. هذه المسافة هي <b>هامش الخطأ</b> {{E = z·σ/√n}}. مستوى الثقة {{1 − α}} هو المساحة في الوسط، و {{α/2}} في كل ذيل. احفظ القيم: 90% ← [[1.65]]، 95% ← [[1.96]]، 99% ← [[2.58]]. والشرطان: <b>عينة عشوائية</b>، و <b>n ≥ 30</b> أو المجتمع طبيعي إذا كانت n أقل من 30.</ar>
+
+  <h3>3 · Worked examples <span class="src">Slides · CLO7</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 7-1 · Days to sell an Aveo <span class="src">Slides</span></span><p>A random sample of 50 cars had a mean time on the dealer's lot of 54 days. Assume the population standard deviation is 6.0 days. Find the best point estimate of the population mean and the 95% confidence interval of the population mean.</p></div>
+    <div class="a"><p>σ is given as the <strong>population</strong> SD, so z. Point estimate: x̄ = ⦃54 days⦄. 95% → z = 1.96.</p>
+      <p class="fx">54 − 1.96⟪6.0‖√50⟫ &lt; μ &lt; 54 + 1.96⟪6.0‖√50⟫ &nbsp;⟹&nbsp; 54 − 1.7 &lt; μ &lt; 54 + 1.7 &nbsp;⟹&nbsp; ⦃52.3 &lt; μ &lt; 55.7⦄ &nbsp; or &nbsp; 54 ± 1.7</p>
+      <p><strong>Interpretation:</strong> we are 95% confident that the population mean number of days it takes to sell a Chevrolet Aveo is between 52.3 and 55.7 days.</p></div></div>
+  <fig id="anatomy"/>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Example 7-2 · Number of patients <span class="src">Slides</span></span><p>An urgent care centre sees an average of 18 patients per hour. Assume σ = 3.2. A random sample of 42 hours was selected. Find the 99% confidence interval of the mean.</p></div>
+      <div class="a"><p>Point estimate 18; 99% → z = 2.58; σ/√n = 3.2/√42 = 0.494.</p>
+        <p class="fx">E = 2.58 × 0.494 = 1.3</p>
+        <p class="fx">18 − 1.3 &lt; μ &lt; 18 + 1.3 ⟹ ⦃16.7 &lt; μ &lt; 19.3⦄</p>
+        <p>Rounded: <strong>17 &lt; μ &lt; 19</strong>. One can be 99% confident that the mean number of patients the centre can care for in one hour is between 17 and 19.</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 10 · Fast-food bills <span class="src">Slides</span></span><p>A random sample of 50 drive-thru cars had an average bill of $18.21. The population SD is $5.92. Estimate the mean bill for all cars with 98% confidence.</p></div>
+      <div class="a"><p>98% → α/2 = 0.01 → z = 2.33. σ/√n = 5.92/√50 = 0.837.</p>
+        <p class="fx">E = 2.33 × 0.837 = 1.95</p>
+        <p class="fx">18.21 − 1.95 &lt; μ &lt; 18.21 + 1.95 ⟹ ⦃$16.26 &lt; μ &lt; $20.16⦄</p>
+        <p>We are 98% confident that the mean drive-thru bill is between $16.26 and $20.16. (With Table F's 2.326: $16.26 to $20.16, the same to the cent.)</p></div></div>
+  </div>
+  <ar t="خطوات الحل في الامتحان">(1) اكتب المعطيات: {{x̄}}، {{σ}}، {{n}}، ومستوى الثقة. (2) قرّر: σ للمجتمع معلومة ← نستخدم z. (3) أوجد {{z}} من مستوى الثقة. (4) احسب الخطأ المعياري {{σ/√n}} ثم {{E = z·σ/√n}}. (5) اكتب الفترة {{x̄ − E < μ < x̄ + E}}. (6) اكتب جملة التفسير: «نحن واثقون بنسبة 95% أن متوسط المجتمع ... يقع بين ... و ...». لا تنسَ الوحدة (أيام، دولار، مريض).</ar>
+
+  <h3>4 · What "95% confident" means <span class="src">Slides · CLO8</span></h3>
+  <fig id="many"/>
+  <div>
+    <div><p>The slide shows many 95% intervals, each built around its own sample mean (the dots), against the fixed μ. <strong>μ is a fixed number; the interval is what varies from sample to sample.</strong> If we took all possible samples of the same size and built an interval from each, about 95% of those intervals would contain μ and about 5% would miss it.</p>
+      <div class="callout trap" style="margin:8px 0 0"><span class="ct">Interpretation: right and wrong <span class="src">Textbook</span></span>
+        <p>✔ "We are 95% confident that the population mean is between 52.3 and 55.7 days."</p>
+        <p>✔ "If the sampling were repeated many times, about 95% of the intervals built this way would contain μ."</p>
+        <p>✘ "There is a 95% probability that μ is between 52.3 and 55.7." (μ is not random; this particular interval either contains it or not.)</p>
+        <p>✘ "95% of the cars sell in 52.3 to 55.7 days." (The interval is about the <strong>mean</strong>, not individual cars.)</p>
+        <p>✘ "95% of sample means fall between 52.3 and 55.7." (The interval is about μ, not about x̄.)</p></div></div>
+  </div>
+  <ar t="الشرح بالعربي: معنى الثقة 95%">المعلمة {{μ}} رقم ثابت لا يتغير، أما الفترة فتتغير من عينة لأخرى. معنى 95% أن <b>الطريقة</b> تنجح في 95% من العينات: لو كررنا أخذ العينات وبنينا فترة من كل عينة فحوالي 95% من الفترات تحتوي μ. لذلك الصياغة الصحيحة: «نحن <b>واثقون</b> بنسبة 95% أن μ بين ... و ...». ومن الخطأ أن تقول «احتمال 95% أن μ داخل هذه الفترة»، أو أن تتكلم عن الأفراد بدل المتوسط.</ar>
+
+  <h3>5 · What makes the interval wider or narrower <span class="src">Textbook · CLO7</span></h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Change (others fixed)</th><th>Effect on E = z·σ/√n</th><th>Interval</th></tr></thead>
+    <tbody>
+      <tr><td>Confidence level ↑ (95% → 99%)</td><td>z ↑ (1.96 → 2.58)</td><td><strong>wider</strong>, less precise</td></tr>
+      <tr><td>Sample size n ↑</td><td>√n ↑, E ↓</td><td><strong>narrower</strong>; 4 × n gives ½ E</td></tr>
+      <tr><td>Population SD σ ↑</td><td>E ↑</td><td><strong>wider</strong></td></tr>
+      <tr><td>Sample mean x̄ changes</td><td>no effect on E</td><td>same width, shifted</td></tr>
+    </tbody>
+  </table></div>
+  <fig id="levels"/>
+  <fig id="n_vs_e"/>
+
+  <h3>6 · Sample size for estimating μ <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>Before collecting data, decide how close you want to be (E) and how confident (z), then solve the margin-of-error formula for n:</p>
+      <p class="fx">E = z<sub>α/2</sub>⟪σ‖√n⟫ &nbsp;⟹&nbsp; √n = ⟪z<sub>α/2</sub>·σ‖E⟫ &nbsp;⟹&nbsp; n = (⟪z<sub>α/2</sub>·σ‖E⟫)²</p>
+      <p>"Within 2" means <span class="v">|x̄ − μ| &lt; 2</span>, so E = 2. σ comes from the population or "a previous study".</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · minimum sample size, mean</div>
+      <p class="fx">n = (⟪z<sub>α/2</sub> · σ‖E⟫)²</p>
+      <p class="note"><strong>Always round UP</strong> to the next whole number, even 54.02 → 55. Rounding down would give an E slightly larger than required.</p></div>
+  </div>
+  <div class="cols2">
+    <div class="ex"><div class="q"><span class="tag">Example 7-4 · Automobile thefts <span class="src">Slides</span></span><p>Estimate the average number of automobile thefts per day within 2 automobiles, 99% confident; from a previous study σ = 4.2. How many days should be surveyed?</p></div>
+      <div class="a"><p>E = 2, σ = 4.2, z<sub>0.01/2</sub> = z<sub>0.005</sub> = 2.58.</p><p class="fx">n = (⟪2.58 × 4.2‖2⟫)² = (5.418)² = 29.35 ⟹ ⦃30 days⦄ (round up)</p></div></div>
+    <div class="ex"><div class="q"><span class="tag">Exercise 21 · Christmas presents <span class="src">Slides</span></span><p>How large a sample is needed to estimate the mean amount spent on Christmas presents within $2, 95% confident, if σ = $7.50?</p></div>
+      <div class="a"><p class="fx">n = (⟪1.96 × 7.50‖2⟫)² = (7.35)² = 54.02 ⟹ ⦃55 people⦄</p><p>54.02 is not "close enough to 54": the rule is always up.</p></div></div>
+  </div>
+  <ar t="الشرح بالعربي: حجم العينة">قبل جمع البيانات نحدد: كم نريد أن نقترب من μ (هامش الخطأ {{E}}، وهو الرقم بعد كلمة <b>within</b>)، وبأي ثقة ({{z}})، ونأخذ {{σ}} من دراسة سابقة. ثم نطبّق {{n = (z·σ/E)²}}. والقاعدة الذهبية: <b>نقرّب دائمًا للأعلى</b> حتى لو كان الكسر صغيرًا ({{29.35 → 30}} و {{54.02 → 55}})، لأن التقريب للأسفل يجعل الخطأ أكبر من المطلوب.</ar>
+
+  <div class="callout note"><span class="ct">Rounding rule for a confidence interval <span class="src">Textbook</span></span><p>From raw data: round to one more decimal place than the data. From summary statistics (n, x̄, σ or s): round to the same number of decimal places as x̄. Keep full precision in the middle of the calculation and round only the final limits.</p></div>
+</section>

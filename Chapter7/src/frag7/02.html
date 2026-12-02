@@ -1,0 +1,74 @@
+<section id="s72" style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head">
+    <span class="sec-num">7-2</span>
+    <h2>Confidence Intervals for the Mean When σ Is Unknown
+      <span class="ar">فترة الثقة للمتوسط عندما تكون σ مجهولة: توزيع t</span>
+    </h2>
+  </div>
+
+  <h3>1 · Why a new distribution <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div><p>In practice σ is rarely known. Replace it with the sample standard deviation s. The statistic is no longer z; it follows <strong>Student's t distribution</strong>:</p>
+      <p class="fx">z<sub>α/2</sub> = ⟪x̄ − μ‖<b>σ</b>/√n⟫ &nbsp;⟶ (σ unknown) ⟶&nbsp; t<sub>α/2</sub> = ⟪x̄ − μ‖<b>s</b>/√n⟫</p>
+      <p>Because s itself varies from sample to sample, t has more spread than z: the curve is <strong>lower in the middle and fatter in the tails</strong>, so its critical values are larger and the intervals are wider.</p></div>
+    <div class="formula" style="margin:0"><div class="label">Formula · CI for μ, σ unknown</div>
+      <p class="fx">x̄ − t<sub>α/2</sub>⟪s‖√n⟫ &lt; μ &lt; x̄ + t<sub>α/2</sub>⟪s‖√n⟫</p>
+      <p class="fx">E = t<sub>α/2</sub><sup>(n−1)</sup>⟪s‖√n⟫ &nbsp; d.f. = n − 1</p>
+      <p class="note">t<sub>α/2</sub> is the <strong>critical value</strong>; E is the maximal error of the estimate (margin of error).</p>
+      <p class="note"><strong>Assumptions</strong> (handwritten slide, <em>اعتبار</em>): (1) random sample; (2) n ≥ 30, or the population is normal when n &lt; 30.</p></div>
+  </div>
+  <fig id="t_vs_z"/>
+  <div class="callout note"><span class="ct">Properties of the t distribution <span class="src">Textbook</span></span><p>(1) Bell-shaped. (2) Symmetric about the mean. (3) Mean, median and mode all equal 0, located at the centre. (4) The curve never touches the x-axis. (5) The variance is greater than 1. (6) It is a <strong>family of curves</strong> based on the <strong>degrees of freedom</strong>, d.f. = n − 1 here (the number of values free to vary after a sample statistic has been computed). (7) As the sample size increases, the t distribution approaches the standard normal distribution; Table F's last row (∞) is z.</p></div>
+  <ar t="الشرح بالعربي: لماذا توزيع t؟">عندما لا نعرف σ للمجتمع نستخدم بدلها {{s}} من العينة. لكن s نفسها تتغير من عينة لأخرى، فيزيد عدم اليقين، ولذلك نستخدم <b>توزيع t</b> بدل z. منحنى t يشبه الجرس ومتماثل حول الصفر، لكنه أقل ارتفاعًا في الوسط وأذياله أثقل، فتكون قيمه الحرجة أكبر من z والفترة أعرض. وهو <b>عائلة</b> من المنحنيات تختلف حسب <b>درجات الحرية</b> {{d.f. = n − 1}}، وكلما كبرت n اقترب من z.</ar>
+
+  <h3>2 · Reading Table F <span class="src">Slides · CLO7</span></h3>
+  <div>
+    <div class="tbl-wrap"><table>
+      <caption>Table F excerpt (the row of Example 7-5 circled on the slide)</caption>
+      <thead><tr><th rowspan="3">d.f.</th><th>Confidence</th><th class="num">80%</th><th class="num">90%</th><th class="num">95%</th><th class="num">98%</th><th class="num">99%</th></tr>
+        <tr><th>One tail α</th><th class="num">0.10</th><th class="num">0.05</th><th class="num">0.025</th><th class="num">0.01</th><th class="num">0.005</th></tr>
+        <tr><th>Two tails α</th><th class="num">0.20</th><th class="num">0.10</th><th class="num">0.05</th><th class="num">0.02</th><th class="num">0.01</th></tr></thead>
+      <tbody>TFROWS</tbody></table></div>
+    <div class="cols2"><div><p><strong>Steps:</strong> (1) d.f. = n − 1. (2) Go down the left column to that d.f. (3) Go across to the column headed by the <strong>confidence level</strong> (for an interval use the "Confidence Intervals" row, or two tails α). (4) Read the value.</p>
+      <p class="note" style="margin-top:8px">If the exact d.f. is not in the table, use the next <strong>smaller</strong> d.f. (larger t, more conservative interval).</p></div>
+      <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 7-5 <span class="src">Slides</span></span><p>Find t<sub>α/2</sub> for a 95% confidence interval when the sample size is 22.</p></div>
+        <div class="a"><p>d.f. = 22 − 1 = 21. Row 21, column 95%: <span class="ans">t<sub>α/2</sub> = 2.080</span>.</p><p>Compare z = 1.96: the t value is larger because n is small.</p></div></div>
+</div>
+  </div>
+  <ar t="الشرح بالعربي: قراءة الجدول F">درجات الحرية {{d.f. = n − 1}}: ننزل في العمود الأيسر إلى الصف الخاص بها، ثم نتحرك أفقيًا إلى عمود <b>مستوى الثقة</b> (95% مثلًا)، ونقرأ القيمة. في مثال 7-5: {{n = 22}} إذن {{d.f. = 21}}، والقيمة {{2.080}}. لاحظ أن آخر صف في الجدول (∞) هو قيم z نفسها: 1.645 و 1.960 و 2.576.</ar>
+
+  <h3>3 · Worked examples <span class="src">Slides · CLO7</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 7-6 · Temperature on Thanksgiving Day <span class="src">Slides</span></span><p>A random sample of high temperatures for 12 recent Thanksgiving Days had an average of 42°F. Assume the variable is normally distributed and the standard deviation of the <strong>sample</strong> temperatures was 8°F. Find the 95% confidence interval of the population mean.</p></div>
+    <div class="a"><p>x̄ = 42, s = 8, n = 12. σ is unknown and s must replace it, so use t with d.f. = 11: t<sub>α/2</sub> = 2.201. n &lt; 30, and the question says the variable is normal, so the assumption holds.</p>
+      <p class="fx">42 − 2.201⟪8‖√12⟫ &lt; μ &lt; 42 + 2.201⟪8‖√12⟫ ⟹ 42 − 5.08 &lt; μ &lt; 42 + 5.08 ⟹ ⦃36.92 &lt; μ &lt; 47.08⦄</p>
+      <p>One can be 95% confident that the population mean temperature on Thanksgiving Day is between 36.92°F and 47.08°F. (The slide's right-hand bound prints s/n: a typo for s/√n.)</p></div></div>
+  <fig id="zt_width"/>
+  <div class="ex"><div class="q"><span class="tag">Example 7-7 · Home fires started by candles <span class="src">Slides</span></span><p>A random sample of the number of home fires started by candles in 7 years: 5460, 5900, 6090, 6310, 7160, 8440, 9930. Find the 99% confidence interval for the mean number of home fires started by candles each year.</p></div>
+    <div class="a"><p><strong>Step 1</strong> (calculator or Chapter 3): ΣX = 49 290, so x̄ = 49 290/7 = <span class="v">7041.4</span>; s = <span class="v">1610.3</span>. Raw data means σ is unknown: t.</p>
+      <p><strong>Step 2</strong>: 99%, d.f. = 6 → t<sub>α/2</sub> = <span class="v">3.707</span>.</p>
+      <p><strong>Step 3</strong>: E = 3.707 × ⟪1610.3‖√7⟫ = 3.707 × 608.6 = 2256.2</p>
+      <p class="fx">7041.4 − 2256.2 &lt; μ &lt; 7041.4 + 2256.2 ⟹ ⦃4785.2 &lt; μ &lt; 9297.6⦄</p>
+      <p>One can be 99% confident that the population mean number of home fires started by candles each year is between 4785.2 and 9297.6, based on a sample of 7 years. The interval is very wide: n = 7 and 99% together give t = 3.707.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Exercise 5 · Overtime hours <span class="src">Slides</span></span><p>(Variables approximately normal.) A random sample of 15 registered nurses worked on average 44.2 hours per week; the standard deviation of the sample was 2.6. Estimate the population mean with 90% confidence.</p></div>
+    <div class="a"><p>"Standard deviation of the sample" → s → t. d.f. = 14, 90% → t = 1.761. s/√n = 2.6/√15 = 0.671.</p>
+      <p class="fx">E = 1.761 × 0.671 = 1.18 ⟹ 44.2 − 1.2 &lt; μ &lt; 44.2 + 1.2 ⟹ ⦃43.0 &lt; μ &lt; 45.4 hours⦄</p>
+      <p>We are 90% confident that the mean hours worked per week by all registered nurses in the hospital is between 43.0 and 45.4.</p></div></div>
+  <ar t="الشرح بالعربي: خطوات حل سؤال t">(1) ابحث عن الكلمة المفتاحية: «انحراف معياري <b>للعينة</b>» أو بيانات خام ← σ مجهولة ← t. (2) {{d.f. = n − 1}}. (3) من الجدول F: صف درجات الحرية وعمود مستوى الثقة. (4) {{E = t·s/√n}}. (5) الفترة {{x̄ ± E}}. (6) جملة التفسير. وإذا كانت {{n < 30}} اذكر أن المجتمع طبيعي (السؤال يقول ذلك عادة). في مثال 7-7 احسب {{x̄}} و {{s}} بالآلة الحاسبة أولًا.</ar>
+
+  <h3>4 · z or t? The deck's decision chart <span class="src">Slides · CLO7</span></h3>
+  <div class="cols2">
+    <div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th></th><th>σ known</th><th>σ unknown</th></tr></thead>
+      <tbody>
+        <tr><td>Critical value</td><td>z<sub>α/2</sub> (Table E)</td><td>t<sub>α/2</sub>, d.f. = n − 1 (Table F)</td></tr>
+        <tr><td>Interval</td><td class="fx">x̄ ± z<sub>α/2</sub>⟪σ‖√n⟫</td><td class="fx">x̄ ± t<sub>α/2</sub>⟪s‖√n⟫</td></tr>
+        <tr><td>Standardised</td><td class="fx">⟪x̄ − μ‖σ/√n⟫</td><td class="fx">⟪x̄ − μ‖s/√n⟫</td></tr>
+        <tr><td>If n &lt; 30</td><td colspan="2">the variable must be normally distributed</td></tr>
+      </tbody></table></div>
+    <div class="callout trap" style="margin:0"><span class="ct">Traps that cost marks</span>
+      <p>• "n ≥ 30, so use z": <strong>wrong</strong>. The choice is about σ, not n. With s and n = 50, use t with d.f. = 49 (Table F has no row 49, so use the next smaller listed row).</p>
+      <p>• Using n instead of n − 1 for d.f.</p>
+      <p>• Reading the one-tail α row for an interval: 95% is two tails α = 0.05.</p>
+      <p>• Forgetting √n: s/n instead of s/√n (the slide's own typo in Example 7-6).</p></div>
+  </div>
+</section>
