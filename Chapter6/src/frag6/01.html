@@ -1,0 +1,77 @@
+<section style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head"><span class="sec-num">6-1</span>
+    <h2>The normal distribution and its applications<span class="ar">التوزيع الطبيعي، المساحات، المسائل العكسية، واختبار الطبيعية (6-1 و 6-2)</span></h2></div>
+  <h3>1 · Properties <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <ul><li>bell-shaped, <strong>unimodal</strong></li><li>mean = median = mode</li><li><strong>symmetric</strong> about the mean</li>
+      <li>continuous: for each x there is f(x)</li><li>the curve never touches the x-axis</li><li><strong>total area under the curve = 1</strong></li></ul>
+    <div class="callout note" style="margin:0"><span class="ct">Consequences you use in every question</span>
+      <p>Area = probability = proportion = percentage ÷ 100.</p>
+      <p>Half the area (0.5) lies on each side of μ.</p>
+      <p>P(X = a) = 0, so P(X &lt; a) = P(X ≤ a) and P(a &lt; X &lt; b) = P(a ≤ X ≤ b).</p></div>
+  </div>
+  <fig id="emp"/>
+  <h3>2 · The standard normal Z and Table E <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Standardise: X ~ N(μ, σ) → Z ~ N(0, 1)</div><p class="fx">z = (X − μ) / σ</p></div>
+  <p>Table E gives the area to the <strong>left</strong> of z (z to two decimals). Step 1: draw the curve and shade the area. Step 2: use the table value, 1 − the value, or a difference.</p>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-1 <span class="src">Slides</span></span><p>Find the area to the left of z = 1.73.</p></div>
+      <div class="a"><p>Left area = table value = ⦃0.9582⦄. 95.82% of the area is to the left of 1.73.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-2 <span class="src">Slides</span></span><p>Find the area to the right of z = −1.24.</p></div>
+      <div class="a"><p>Table: 0.1075 to the left. Right area = 1 − 0.1075 = ⦃0.8925⦄.</p></div></div>
+  </div>
+  <h3>3 · Areas for any normal X: the marks example <span class="src">Slides</span></h3>
+  <p>Marks in a test out of 100 are normally distributed with μ = 70 and σ = 12. Three steps: <strong>draw and shade</strong>, <strong>convert X to z</strong>, <strong>find the area</strong>.</p>
+  <fig id="marks"/>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Part</th><th>z</th><th>Area</th><th>Answer</th></tr></thead><tbody>
+    <tr><td>P(X &lt; 40)</td><td class="fx">(40 − 70)/12 = −2.50</td><td>table</td><td>⦃0.0062⦄</td></tr>
+    <tr><td>P(X &gt; 40)</td><td class="fx">−2.50</td><td>1 − 0.0062</td><td>⦃0.9938⦄</td></tr>
+    <tr><td>P(40 &lt; X &lt; 70)</td><td class="fx">−2.50 and 0</td><td>0.5 − 0.0062</td><td>⦃0.4938⦄</td></tr>
+    <tr><td>P(X &lt; 85)</td><td class="fx">(85 − 70)/12 = 1.25</td><td>table</td><td>⦃0.8944⦄</td></tr>
+    <tr><td>P(X &gt; 85)</td><td class="fx">1.25</td><td>1 − 0.8944</td><td>⦃0.1056⦄</td></tr>
+    <tr><td>P(70 &lt; X &lt; 85)</td><td class="fx">0 and 1.25</td><td>0.8944 − 0.5</td><td>⦃0.3944⦄</td></tr>
+    <tr><td>P(40 &lt; X &lt; 85)</td><td class="fx">−2.50 and 1.25</td><td>0.8944 − 0.0062</td><td>⦃0.8882⦄</td></tr>
+    <tr><td>P(X = 40)</td><td colspan="2">a single point has no area</td><td>⦃0⦄</td></tr>
+  </tbody></table></div>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-7 · Newspaper recycling <span class="src">Slides</span></span><p>A household generates on average 28 lb of newspaper a month, σ = 2, approximately normal. Find the probability a household generates (a) between 27 and 31 lb; (b) more than 30.2 lb.</p></div>
+      <div class="a"><p>(a) z = (27 − 28)/2 = −0.5 → 0.3085; z = (31 − 28)/2 = 1.5 → 0.9332; 0.9332 − 0.3085 = ⦃0.6247⦄.</p><p>(b) z = (30.2 − 28)/2 = 1.1 → 0.8643; 1 − 0.8643 = ⦃0.1357⦄.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-8 · Decibels <span class="src">Slides</span></span><p>The average decibel level at a full concert is 120, σ = 6, approximately normal. If 100 concerts are selected, approximately how many will have a level less than 112?</p></div>
+      <div class="a"><p>z = (112 − 120)/6 = −1.33 → 0.0918.</p><p>How many = 100 × 0.0918 = 9.18 ≈ ⦃9 concerts⦄.</p></div></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Exercise 2 · Teachers' salaries <span class="src">Slides</span></span><p>The average annual salary for U.S. teachers is $47,750, σ = $5,680, normal. Find the probability that a randomly selected teacher earns (a) between $35,000 and $45,000; (b) more than $40,000.</p></div>
+    <div class="a"><p>(a) z = (45,000 − 47,750)/5,680 = −0.48 → 0.3156; z = (35,000 − 47,750)/5,680 = −2.24 → 0.0125; 0.3156 − 0.0125 = ⦃0.3031⦄.</p>
+      <p>(b) z = (40,000 − 47,750)/5,680 = −1.36 → 0.0869; 1 − 0.0869 = ⦃0.9131⦄.</p></div></div>
+  <ar t="الشرح بالعربي: ثلاث خطوات لكل مساحة">(1) ارسم المنحنى وظلّل المطلوب. (2) حوّل X إلى {{z = (X − μ)/σ}} وقرّب z لمنزلتين. (3) الجدول يعطي المساحة على <b>اليسار</b>: «أقل من» قيمة الجدول، «أكبر من» 1 ناقص الجدول، «بين» نطرح قيمتين. وسؤال «كم عددًا من 100» = 100 × الاحتمال ثم نقرّب.</ar>
+  <h3>4 · Inverse problems: from an area to X <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Finding data values for specific probabilities</div><p>Step 1 draw and shade the area · Step 2 find z from the table (look <strong>inside</strong> the table for the area, read z in the margins) · Step 3 <span class="fx">X = μ + z·σ</span></p></div>
+  <fig id="inv"/>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Marks · grade A <span class="src">Slides</span></span><p>To get an A, students must score in the top 5%. Find the lowest possible score to get A.</p></div>
+      <div class="a"><p>Top 5% → area to the left 0.95 → z = 1.645 (halfway between 1.64 and 1.65).</p><p>X = 70 + 1.645(12) = ⦃89.74⦄. A student needs about 90.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Exercise 36 · Find the mean <span class="src">Slides</span></span><p>In a normal distribution, find μ when σ is 6 and 3.75% of the area lies to the left of 85.</p></div>
+      <div class="a"><p>Area 0.0375 to the left → z = −1.78.</p><p>−1.78 = (85 − μ)/6 → −10.68 = 85 − μ → μ = ⦃95.68⦄.</p></div></div>
+  </div>
+  <div class="callout trap"><span class="ct">Inverse traps</span>
+    <p>• "Top 5%", "highest 10%": the table needs the area on the <strong>left</strong> (0.95, 0.90). "Bottom 5%": use 0.05 directly (z negative).</p>
+    <p>• Middle 90%: 5% in each tail → z = ±1.645. Middle 95% → ±1.96.</p>
+    <p>• If the X is below the mean, z must be negative. A positive z with X &lt; μ is a sign error.</p></div>
+  <h3>5 · Determining normality <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>Three checks: <strong>histogram</strong> shape, <strong>skewness</strong> by the Pearson coefficient, and <strong>outliers</strong>.</p>
+      <div class="formula" style="margin:6px 0"><div class="label">Pearson coefficient of skewness</div><p class="fx">PC = 3(x̄ − median) / s</p></div></div>
+    <div class="tbl-wrap" style="margin:0"><table><thead><tr><th>Data</th><th>x̄</th><th>median</th><th>s</th><th>PC</th></tr></thead><tbody>
+      <tr><td>6-11 inventory (18 firms)</td><td>79.5</td><td>77.5</td><td>40.45</td><td>⦃0.148⦄</td></tr>
+      <tr><td>Ex 42 runs (17 years)</td><td>45.24</td><td>52</td><td>20.58</td><td>⦃−0.99⦄</td></tr></tbody></table></div>
+  </div>
+  <fig id="pc"/>
+  <p>Both are inside (−1, 1): not significantly skewed. The inventory histogram is roughly bell-shaped with no outliers → approximately normal. For the runs data PC = −0.99 is close to −1, so check the histogram and outliers before concluding.</p>
+  <ar t="الشرح بالعربي: هل البيانات طبيعية؟">نرسم المدرج ونرى شكله، ونحسب {{PC = 3(x̄ − median)/s}}: إذا كان 1 أو أكثر فالالتواء يميني معنوي، وإذا كان −1 أو أقل فالالتواء يساري معنوي، وبينهما لا يوجد التواء معنوي. ثم نبحث عن القيم الشاذة.</ar>
+  <pre class="rout">&gt; pnorm(40, mean = 70, sd = 12)          # P(X &lt; 40)
+[1] 0.00621
+&gt; 1 - pnorm(85, 70, 12)                   # P(X &gt; 85)
+[1] 0.10565
+&gt; qnorm(0.95, 70, 12)                     # top 5% cut-off
+[1] 89.7382</pre>
+</section>

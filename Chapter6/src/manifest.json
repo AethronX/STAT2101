@@ -1,0 +1,32 @@
+[
+ {
+  "src": "/home/user/STAT2101/Chapter6/html/00-Exam-Brief.html",
+  "out": "/home/user/STAT2101/Chapter6/STAT2101-Ch6-00-Exam-Brief.pdf",
+  "title": "Chapter 6 Exam Brief"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter6/html/01-Lesson-6-1-6-2-Normal-Distribution.html",
+  "out": "/home/user/STAT2101/Chapter6/STAT2101-Ch6-01-Lesson-6-1-6-2-Normal-Distribution.pdf",
+  "title": "Lessons 6-1 and 6-2 Normal Distribution"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter6/html/02-Lesson-6-3-Central-Limit-Theorem.html",
+  "out": "/home/user/STAT2101/Chapter6/STAT2101-Ch6-02-Lesson-6-3-Central-Limit-Theorem.pdf",
+  "title": "Lesson 6-3 Central Limit Theorem"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter6/html/03-Lesson-6-4-Normal-Approximation.html",
+  "out": "/home/user/STAT2101/Chapter6/STAT2101-Ch6-03-Lesson-6-4-Normal-Approximation.pdf",
+  "title": "Lesson 6-4 Normal Approximation"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter6/html/04-Questions.html",
+  "out": "/home/user/STAT2101/Chapter6/STAT2101-Ch6-04-Questions.pdf",
+  "title": "Chapter 6 Exam Questions"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter6/html/05-Answers.html",
+  "out": "/home/user/STAT2101/Chapter6/STAT2101-Ch6-05-Answers.pdf",
+  "title": "Chapter 6 Full Answers"
+ }
+]

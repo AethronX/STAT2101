@@ -1,0 +1,45 @@
+<section style="--sec:var(--ink-3);--wash:var(--ink-3-wash)">
+  <div class="sec-head"><span class="sec-num">6-4</span>
+    <h2>The normal approximation to the binomial<span class="ar">تقريب ذي الحدين بالتوزيع الطبيعي وتصحيح الاستمرارية</span></h2></div>
+  <h3>1 · Why and when <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>The binomial needs fixed n, two outcomes, independent trials and the same p. For a large n (a coin tossed 100 times) the formula needs too many terms; the binomial histogram looks like a bell, so we use the normal curve.</p>
+      <div class="formula" style="margin:6px 0"><div class="label">Condition and parameters</div><p class="fx">np ≥ 5 and nq ≥ 5 · μ = np · σ = √(npq)</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Exercise 7 <span class="src">Slides</span></span><p>Can the normal approximation be used? (a) n = 20, p = 0.5; (b) n = 10, p = 0.6; (c) n = 40, p = 0.9.</p></div>
+      <div class="a"><p>(a) np = 10, nq = 10 → ⦃yes⦄. (b) np = 6, nq = 4 → ⦃no⦄. (c) np = 36, nq = 4 → ⦃no⦄.</p><p>Both must be at least 5; one failure is enough to refuse.</p></div></div>
+  </div>
+  <h3>2 · Continuity correction <span class="src">Slides</span></h3>
+  <p>The binomial is discrete (bars), the normal is continuous. Each whole number X is a bar from X − 0.5 to X + 0.5.</p>
+  <fig id="cc"/>
+  <div class="tbl-wrap"><table><thead><tr><th>Binomial</th><th>Normal</th><th>Example (a = 6)</th></tr></thead><tbody>
+    <tr><td>P(X = a)</td><td>P(a − 0.5 &lt; X &lt; a + 0.5)</td><td>P(5.5 &lt; X &lt; 6.5)</td></tr>
+    <tr><td>P(X ≥ a)</td><td>P(X &gt; a − 0.5)</td><td>P(X &gt; 5.5)</td></tr>
+    <tr><td>P(X &gt; a)</td><td>P(X &gt; a + 0.5)</td><td>P(X &gt; 6.5)</td></tr>
+    <tr><td>P(X ≤ a)</td><td>P(X &lt; a + 0.5)</td><td>P(X &lt; 6.5)</td></tr>
+    <tr><td>P(X &lt; a)</td><td>P(X &lt; a − 0.5)</td><td>P(X &lt; 5.5)</td></tr>
+  </tbody></table></div>
+  <div class="formula"><div class="label">Six steps (slides)</div>
+    <ol class="steps"><li>Check np ≥ 5 and nq ≥ 5.</li><li>Find μ = np and σ = √(npq).</li><li>Write the problem with X.</li><li>Apply the continuity correction and shade the area.</li><li>Find the z values.</li><li>Find the solution from Table E.</li></ol></div>
+  <h3>3 · Slide examples <span class="src">Slides</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 6-16 · Falling asleep while driving</span><p>25% of drivers have fallen asleep at the wheel. If 200 drivers are selected, find the probability that 62 will say they have.</p></div>
+    <div class="a"><p>np = 50, nq = 150 ✓. μ = 50, σ = √(200 × 0.25 × 0.75) = 6.12.</p>
+      <p>P(X = 62) → P(61.5 &lt; X &lt; 62.5). z = (61.5 − 50)/6.12 = 1.88 → 0.9699; z = (62.5 − 50)/6.12 = 2.04 → 0.9793.</p>
+      <p>Answer 0.9793 − 0.9699 = ⦃0.0094⦄ (the exact binomial value is 0.0098).</p></div></div>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Exercise 15 · Back injuries</span><p>22% of work injuries are back injuries. If 400 work-injured people are selected, find the probability that 92 or fewer have back injuries.</p></div>
+      <div class="a"><p>μ = 88, σ = √(400 × 0.22 × 0.78) = 8.28.</p><p>P(X ≤ 92) → P(X &lt; 92.5): z = (92.5 − 88)/8.28 = 0.54 → ⦃0.7054⦄.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-17 · Ragweed allergies</span><p>10% of Americans are allergic to ragweed. In a sample of 200, find the probability that 10 or more are allergic.</p></div>
+      <div class="a"><p>μ = 20, σ = √(200 × 0.1 × 0.9) = 4.24.</p><p>P(X ≥ 10) → P(X &gt; 9.5): z = (9.5 − 20)/4.24 = −2.47 → 1 − 0.0068 = ⦃0.9932⦄.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Coin tossed 100 times</span><p>X = number of heads. Find (a) P(X = 50); (b) P(X ≥ 50).</p></div>
+      <div class="a"><p>μ = 50, σ = √25 = 5.</p><p>(a) P(49.5 &lt; X &lt; 50.5): z = ±0.10 → 0.5398 − 0.4602 = ⦃0.0796⦄.</p><p>(b) P(X &gt; 49.5): z = −0.10 → 1 − 0.4602 = ⦃0.5398⦄.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Exercise 16 · College cities</span><p>71.1% of State College's population are college students. In a sample of 150 people, find the probability that more than 50 are <strong>not</strong> college students.</p></div>
+      <div class="a"><p>"Not a student": p = 1 − 0.711 = 0.289. μ = 43.35, σ = √(150 × 0.289 × 0.711) = 5.55.</p><p>P(X &gt; 50) → P(X &gt; 50.5): z = (50.5 − 43.35)/5.55 = 1.29 → 1 − 0.9015 = ⦃0.0985⦄.</p></div></div>
+  </div>
+  <div class="callout trap"><span class="ct">Exercise 12 on the last slide: check before you approximate</span>
+    <p>78.9% speak English only at home; 15 people are chosen. Here nq = 15 × 0.211 = 3.2 &lt; 5, so the normal approximation is <strong>not</strong> allowed: use the binomial formula (Chapter 5). For example P(at least 9 do not speak English only) = P(X ≥ 9) with n = 15, p = 0.211 = 0.0012.</p></div>
+  <div class="callout trap"><span class="ct">Approximation traps</span>
+    <p>• "More than 50" → 50.5, "at least 50" → 49.5. Say aloud: is 50 included? Included → go outward; excluded → go inward.</p>
+    <p>• Read which outcome is the "success": Exercise 16 asks about <strong>not</strong> students, so p = 0.289.</p>
+    <p>• σ = √(npq), not npq. 200 × 0.25 × 0.75 = 37.5 is the variance.</p></div>
+  <ar t="الشرح بالعربي">إذا كانت n كبيرة في ذي الحدين نقرّب بالطبيعي بشرط {{np ≥ 5}} و {{nq ≥ 5}}. المتوسط {{np}} والانحراف {{√(npq)}}. ولأن ذا الحدين أعداد صحيحة نضيف أو نطرح 0.5: إذا كان العدد الحدّي <b>داخل</b> المطلوب نذهب لحافته الخارجية، وإذا كان <b>خارجه</b> نذهب لحافته الداخلية. «يساوي 62» يصبح من 61.5 إلى 62.5.</ar>
+</section>

@@ -1,0 +1,44 @@
+<section style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head"><span class="sec-num">6-3</span>
+    <h2>The central limit theorem<span class="ar">توزيع متوسطات العينات ونظرية النهاية المركزية</span></h2></div>
+  <h3>1 · The distribution of sample means <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>Different groups of students each take a sample of n Science students and compute the average GPA. Every group gets a different x̄₁, x̄₂, …, x̄ₖ, so <strong>X̄ is itself a random variable</strong>.</p>
+      <p>A <strong>sampling distribution of sample means</strong> is the distribution of the means of all possible random samples of size n from a population.</p>
+      <p><strong>Sampling error</strong> = sample measure − population measure, because a sample is not a perfect copy of the population.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Properties of the distribution of sample means</span>
+      <p>1. The mean of the sample means equals the population mean: <span class="fx">μ<sub>x̄</sub> = μ</span>.</p>
+      <p>2. Its standard deviation is smaller: <span class="fx">σ<sub>x̄</sub> = σ/√n</span> (the <strong>standard error</strong>).</p></div>
+  </div>
+  <div class="formula"><div class="label">Central limit theorem</div>
+    <p>As n increases, the distribution of x̄ approaches a normal distribution with mean μ and standard deviation σ/√n.</p>
+    <p class="fx">z = (x̄ − μ) / (σ/√n)</p></div>
+  <div class="tbl-wrap"><table><caption>When can you use it? (slide diagram)</caption>
+    <thead><tr><th>X is normal</th><th>X is not normal but n ≥ 30</th><th>X is approximately normal, n ≥ 30</th></tr></thead>
+    <tbody><tr><td>any n</td><td>CLT makes x̄ approximately normal</td><td>yes</td></tr></tbody></table></div>
+  <fig id="clt"/>
+  <h3>2 · Slide examples <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-13 · Children and TV</span><p>Children aged 2–5 watch an average of 25 hours of TV a week, σ = 3, normal. If 20 children are selected, find the probability that the mean number of hours is greater than 26.3.</p></div>
+      <div class="a"><p class="fx">z = (26.3 − 25)/(3/√20) = 1.3/0.671 = 1.94</p><p>P(x̄ &gt; 26.3) = 1 − 0.9738 = ⦃0.0262⦄</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 6-14 · Drive times</span><p>The average drive to work is 9.6 miles, σ = 1.8. For a random sample of 36 people, find the probability that the mean is between 9 and 10 miles.</p></div>
+      <div class="a"><p>σ<sub>x̄</sub> = 1.8/√36 = 0.3. z = (9 − 9.6)/0.3 = −2.00 → 0.0228; z = (10 − 9.6)/0.3 = 1.33 → 0.9082.</p><p>P(9 &lt; x̄ &lt; 10) = 0.9082 − 0.0228 = ⦃0.8854⦄</p></div></div>
+  </div>
+  <h3>3 · One value or a mean? (Table 6-1) <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Use</th><th>Clue words</th></tr></thead><tbody>
+    <tr><td class="fx">z = (X − μ)/σ</td><td>information about an <strong>individual</strong> value, X normal</td><td>"a randomly selected child", "one household"</td></tr>
+    <tr><td class="fx">z = (x̄ − μ)/(σ/√n)</td><td>information about a <strong>sample mean</strong> (X normal or n ≥ 30)</td><td>"a sample of 20 … the <strong>mean</strong> / average"</td></tr>
+  </tbody></table></div>
+  <div class="ex"><div class="q"><span class="tag">Compare · same data, two questions <span class="src">Practice</span></span><p>Using 6-13 (μ = 25, σ = 3): (a) P(one child watches more than 26.3 h); (b) P(mean of 20 children &gt; 26.3 h).</p></div>
+    <div class="a"><p>(a) z = 1.3/3 = 0.43 → 1 − 0.6664 = ⦃0.3336⦄. (b) z = 1.94 → ⦃0.0262⦄.</p><p>A mean of 20 varies √20 ≈ 4.5 times less than one child, so the same value is far rarer for a mean.</p></div></div>
+  <div class="callout trap"><span class="ct">CLT traps</span>
+    <p>• The word <strong>mean / average</strong> with a sample size → divide σ by √n. Forgetting √n is the most expensive error in the final.</p>
+    <p>• n ≥ 30 is needed only when X is <strong>not</strong> normal. If X is normal, the CLT formula works for any n (6-13 has n = 20).</p>
+    <p>• √n, not n: 3/√20 = 0.671, not 3/20.</p></div>
+  <ar t="الشرح بالعربي">متوسط العينة {{x̄}} متغير عشوائي له نفس مركز المجتمع {{μ}} لكن انحرافه أصغر {{σ/√n}} ويسمى الخطأ المعياري. نستخدم {{z = (x̄ − μ)/(σ/√n)}} إذا كان المجتمع طبيعيًا (أي n) أو كان {{n ≥ 30}}. كلمة «متوسط» مع حجم عينة في السؤال = اقسم σ على √n.</ar>
+  <pre class="rout">&gt; 1 - pnorm(26.3, mean = 25, sd = 3/sqrt(20))     # Ex 6-13
+[1] 0.02633
+&gt; pnorm(10, 9.6, 1.8/6) - pnorm(9, 9.6, 1.8/6)     # Ex 6-14
+[1] 0.88604</pre>
+  <p class="note">R uses the exact z, so its answers differ slightly from the table (z rounded to two decimals). In the exam, use the table.</p>
+</section>
