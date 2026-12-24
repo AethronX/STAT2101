@@ -1,0 +1,37 @@
+[
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/00-Exam-Brief.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-00-Exam-Brief.pdf",
+  "title": "Chapter 8 Exam Brief"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/01-Lesson-8-1-Steps-in-Hypothesis-Testing.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-01-Lesson-8-1-Steps-in-Hypothesis-Testing.pdf",
+  "title": "Lesson 8-1 Steps in Hypothesis Testing"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/02-Lesson-8-2-z-Test-for-a-Mean.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-02-Lesson-8-2-z-Test-for-a-Mean.pdf",
+  "title": "Lesson 8-2 z Test for a Mean"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/03-Lesson-8-3-t-Test-for-a-Mean.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-03-Lesson-8-3-t-Test-for-a-Mean.pdf",
+  "title": "Lesson 8-3 t Test for a Mean"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/04-Lesson-8-4-z-Test-for-a-Proportion.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-04-Lesson-8-4-z-Test-for-a-Proportion.pdf",
+  "title": "Lesson 8-4 z Test for a Proportion"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/05-Questions.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-05-Questions.pdf",
+  "title": "Chapter 8 Exam Questions"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter8/html/06-Answers.html",
+  "out": "/home/user/STAT2101/Chapter8/STAT2101-Ch8-06-Answers.pdf",
+  "title": "Chapter 8 Full Answers"
+ }
+]

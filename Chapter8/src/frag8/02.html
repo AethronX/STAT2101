@@ -1,0 +1,37 @@
+<section style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head"><span class="sec-num">8-2</span>
+    <h2>z test for a mean (σ known)<span class="ar">اختبار z للمتوسط عندما يكون الانحراف المعياري للمجتمع معلومًا</span></h2></div>
+  <div class="formula"><div class="label">Test value <span class="src">Slides</span></div><p class="fx">z = (x̄ − μ₀) / (σ/√n)</p>
+    <p>Use when σ is known and the population is normal or n ≥ 30. μ₀ is the value in H₀, not a sample value.</p></div>
+  <h3>1 · Method I: the traditional method <span class="src">Slides</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 8-5 · Cost of rehabilitation</span><p>The average cost of rehabilitation for stroke victims is $24,672. To see if the average cost at a particular hospital is different, a researcher selects a random sample of 35 stroke victims and finds the average cost is $26,343. The population standard deviation is $3,251. At α = 0.01, can it be concluded that the average cost at this hospital is different from $24,672?</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: μ = 24,672 and H₁: μ ≠ 24,672 (claim). Two-tailed.</p>
+      <p><strong>Step 2</strong> α = 0.01, two-tailed → critical values ±2.58.</p>
+      <p><strong>Step 3</strong> <span class="fx">z = (26,343 − 24,672)/(3,251/√35) = 1,671/549.5 = 3.04</span></p>
+      <p><strong>Step 4</strong> 3.04 &gt; 2.58: the test value is in the critical region → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is enough evidence to <strong>support the claim</strong> that the average cost is different from $24,672.</p></div></div>
+  <fig id="cr85"/>
+  <h3>2 · Method II: the P-value method <span class="src">Slides</span></h3>
+  <p>The <strong>P-value</strong> is the probability of getting a test value as extreme as (or more extreme than) the one observed, if H₀ is true. Small P-value → the sample is unusual under H₀ → reject H₀.</p>
+  <div class="ex"><div class="q"><span class="tag">Example 8-6 · Cost of college tuition</span><p>A researcher wishes to test the claim that the average cost of tuition and fees at a four-year public college is greater than $5,700. She selects a random sample of 36 colleges and finds the mean is $5,950. The population standard deviation is $659. Is there evidence to support the claim at α = 0.05? Use the P-value method.</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: μ = 5,700 and H₁: μ &gt; 5,700 (claim). Right-tailed.</p>
+      <p><strong>Step 2</strong> <span class="fx">z = (5,950 − 5,700)/(659/√36) = 250/109.83 = 2.28</span></p>
+      <p><strong>Step 3</strong> P-value = P(Z &gt; 2.28) = 1 − 0.9887 = ⦃0.0113⦄.</p>
+      <p><strong>Step 4</strong> 0.0113 ≤ 0.05 → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is enough evidence to support the claim that the tuition is greater than $5,700.</p>
+      <p class="note">Slide note: at α = 0.01 the decision changes, because 0.0113 &gt; 0.01 → do not reject H₀.</p></div></div>
+  <fig id="pv86"/>
+  <h3>3 · Board exercise <span class="src">Board</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Board · z test, left-tailed</span><p>A sample of n = 15 gives x̄ = 11.2. The population is normal with σ = 2. Test the claim that μ &lt; 12.4 at α = 0.10.</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: μ = 12.4 and H₁: μ &lt; 12.4 (claim). Left-tailed.</p>
+      <p><strong>Step 2</strong> α = 0.10, left → critical value −1.28.</p>
+      <p><strong>Step 3</strong> <span class="fx">z = (11.2 − 12.4)/(2/√15) = −1.2/0.516 = −2.32</span></p>
+      <p><strong>Step 4</strong> −2.32 &lt; −1.28: in the critical region → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is enough evidence to support the claim that μ &lt; 12.4.</p>
+      <p class="note">The board copy reads H₀: μ &gt; 12.4, z<sub>α</sub> = 1.28 and "not rejected". Those are slips: H₀ holds the equality, a left-tailed critical value is negative, and −2.32 lies beyond −1.28, so H₀ is rejected.</p></div></div>
+  <div class="callout trap"><span class="ct">z-test traps</span>
+    <p>• Divide by σ/√n, not σ: the test is about a <strong>mean</strong>.</p>
+    <p>• For a two-tailed P-value, double the tail: 2·P(Z &gt; |z₀|).</p>
+    <p>• A left-tailed critical value is negative. Compare signed numbers: −2.32 is <em>less</em> than −1.28.</p></div>
+  <ar t="الشرح بالعربي">نستخدم اختبار z للمتوسط إذا كانت σ للمجتمع معطاة. القيمة الحرجة من α ونوع الذيل (مثلًا ±2.58 عند 0.01 بذيلين). الطريقة الثانية: القيمة الاحتمالية = المساحة بعد قيمة الاختبار (وتضاعف في الذيلين)، ونرفض H₀ إذا كانت {{P-value ≤ α}}. الطريقتان تعطيان نفس القرار دائمًا.</ar>
+</section>

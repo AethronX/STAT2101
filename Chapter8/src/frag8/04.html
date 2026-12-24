@@ -1,0 +1,34 @@
+<section style="--sec:var(--ink-4);--wash:var(--ink-4-wash)">
+  <div class="sec-head"><span class="sec-num">8-4</span>
+    <h2>z test for a proportion<span class="ar">اختبار z للنسبة</span></h2></div>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Test value <span class="src">Slides</span></div><p class="fx">z = (p̂ − p) / √(pq/n)</p><p>p̂ = X/n (sample proportion), p = the value in H₀, q = 1 − p.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Conditions</span><p>1. random sample</p><p>2. the binomial conditions hold</p><p>3. np ≥ 5 and nq ≥ 5 (with the H₀ value of p)</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 8-19 · Avoiding $1 coins <span class="src">Slides</span></span><p>A survey claims that at least 77% of people avoid using $1 coins. A random sample of 80 people found that 55 avoid them. At α = 0.01, test the claim.</p></div>
+    <div class="a"><p><strong>Step 1</strong> "At least" → H₀: p = 0.77 (claim) and H₁: p &lt; 0.77. Left-tailed.</p>
+      <p><strong>Step 2</strong> α = 0.01, left → −2.33.</p>
+      <p><strong>Step 3</strong> p̂ = 55/80 = 0.6875. <span class="fx">z = (0.6875 − 0.77)/√(0.77 × 0.23/80) = −0.0825/0.0471 = −1.75</span></p>
+      <p><strong>Step 4</strong> −1.75 &gt; −2.33: not in the critical region → ⦃do not reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is not enough evidence to reject the claim that at least 77% avoid $1 coins.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Example 8-20 · Attorneys <span class="src">Slides</span></span><p>A researcher claims that more than 25% of attorneys advertise. A sample of 200 attorneys found that 63 advertise. At α = 0.05, test the claim using the P-value method.</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: p = 0.25 and H₁: p &gt; 0.25 (claim). Right-tailed.</p>
+      <p><strong>Step 2</strong> p̂ = 63/200 = 0.315. <span class="fx">z = (0.315 − 0.25)/√(0.25 × 0.75/200) = 0.065/0.0306 = 2.12</span></p>
+      <p><strong>Step 3</strong> P-value = 1 − 0.9830 = ⦃0.0170⦄.</p>
+      <p><strong>Step 4</strong> 0.0170 ≤ 0.05 → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is enough evidence to support the claim that more than 25% of attorneys advertise.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Board · proportion, left-tailed <span class="src">Board</span></span><p>In a sample of 50, 26 have a property. Test the claim that p &lt; 0.6 at α = 0.05.</p></div>
+    <div class="a"><p>H₀: p = 0.6, H₁: p &lt; 0.6 (claim). Check np = 30, nq = 20 ✓. Critical value −1.65.</p>
+      <p>p̂ = 26/50 = 0.52. <span class="fx">z = (0.52 − 0.6)/√(0.6 × 0.4/50) = −0.08/0.0693 = −1.15</span></p>
+      <p>−1.15 &gt; −1.65 → ⦃do not reject H₀⦄. Not enough evidence to support the claim that p &lt; 0.6.</p></div></div>
+  <div class="callout trap"><span class="ct">Proportion traps</span>
+    <p>• Under the square root use the <strong>H₀ value p</strong>, not p̂. (In Chapter 7 intervals it is p̂.)</p>
+    <p>• Turn percentages into decimals: 77% → 0.77. Turn counts into p̂: 55 of 80 → 0.6875.</p>
+    <p>• "At least 77%" is H₀ (≥) and the test is left-tailed.</p></div>
+  <h3>Which of the three tests? <span class="src">Summary</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Clue in the question</th><th>Test</th><th>Table</th></tr></thead><tbody>
+    <tr><td>mean, "population standard deviation σ = …"</td><td>z for a mean</td><td>E</td></tr>
+    <tr><td>mean, "sample standard deviation s = …" (or raw data)</td><td>t, d.f. = n − 1</td><td>F</td></tr>
+    <tr><td>percentage, proportion, "X out of n"</td><td>z for a proportion</td><td>E</td></tr></tbody></table></div>
+  <ar t="الشرح بالعربي">في اختبار النسبة نحسب {{p̂ = X/n}} ونضع تحت الجذر قيمة p من H₀ وليس p̂. الشرط {{np ≥ 5}} و {{nq ≥ 5}}. ثم نفس الخطوات الخمس. وانتبه لكلمة «على الأقل» فهي ≥ وتذهب إلى H₀ والاختبار من اليسار.</ar>
+</section>

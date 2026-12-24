@@ -1,0 +1,50 @@
+<section style="--sec:var(--ink-3);--wash:var(--ink-3-wash)">
+  <div class="sec-head"><span class="sec-num">8-3</span>
+    <h2>t test for a mean (σ unknown)<span class="ar">اختبار t للمتوسط عندما يكون σ مجهولًا</span></h2></div>
+  <div class="formula"><div class="label">Test value <span class="src">Slides</span></div><p class="fx">t = (x̄ − μ₀) / (s/√n)   d.f. = n − 1</p>
+    <p>Use when σ is unknown (only the sample s is given) and the population is normal or approximately normal.</p></div>
+  <h3>1 · Critical values from Table F <span class="src">Slides</span></h3>
+  <p>Find the d.f. row, then the column for α under <strong>one tail</strong> or <strong>two tails</strong>. The sign follows the tail.</p>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 8-9</span><p>Find the critical t value for α = 0.01 with d.f. = 24, left-tailed.</p></div>
+      <div class="a"><p>One tail, α = 0.01, row 24 → 2.492. Left → ⦃−2.492⦄.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 8-10</span><p>Find the critical t values for α = 0.10 with d.f. = 18, two-tailed.</p></div>
+      <div class="a"><p>Two tails, α = 0.10, row 18 → ⦃±1.734⦄.</p></div></div>
+  </div>
+  <h3>2 · Method I <span class="src">Slides</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 8-12 · Hospital infections</span><p>A medical investigation claims that the average number of infections per week at a hospital is 16.3. A random sample of 10 weeks had a mean of 17.7 infections. The sample standard deviation is 1.8. Is there enough evidence to reject the investigator's claim at α = 0.05?</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: μ = 16.3 (claim) and H₁: μ ≠ 16.3. Two-tailed.</p>
+      <p><strong>Step 2</strong> d.f. = 9, two tails, α = 0.05 → ±2.262.</p>
+      <p><strong>Step 3</strong> <span class="fx">t = (17.7 − 16.3)/(1.8/√10) = 1.4/0.569 = 2.460</span></p>
+      <p><strong>Step 4</strong> 2.460 &gt; 2.262 → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> The claim is H₀, so: there is enough evidence to <strong>reject the claim</strong> that the average is 16.3.</p></div></div>
+  <h3>3 · P-values from Table F: an interval <span class="src">Slides</span></h3>
+  <p>Table F gives only a few areas, so the P-value is an <strong>interval</strong>. Locate |t| between two values in the d.f. row and read the two α headings (one-tailed or two-tailed row).</p>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 8-14</span><p>Find the P-value when t = 2.056, n = 11, right-tailed.</p></div>
+      <div class="a"><p>d.f. = 10. In row 10: 1.812 (one tail 0.05) &lt; 2.056 &lt; 2.228 (one tail 0.025).</p><p>⦃0.025 &lt; P-value &lt; 0.05⦄ (calculator 0.033).</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 8-15</span><p>Find the P-value when t = 2.983, n = 6, two-tailed.</p></div>
+      <div class="a"><p>d.f. = 5. In row 5: 2.571 (two tails 0.05) &lt; 2.983 &lt; 3.365 (two tails 0.02).</p><p>⦃0.02 &lt; P-value &lt; 0.05⦄ (calculator 0.031).</p></div></div>
+  </div>
+  <h3>4 · Method II <span class="src">Slides</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Example 8-16 · Jogger's oxygen uptake</span><p>A physician claims that joggers' maximal volume oxygen uptake is greater than the average of all adults. A sample of 15 joggers has a mean of 40.6 ml/kg and a standard deviation of 6 ml/kg. If the average of all adults is 36.7 ml/kg, is there enough evidence to support the physician's claim at α = 0.05?</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: μ = 36.7 and H₁: μ &gt; 36.7 (claim). Right-tailed.</p>
+      <p><strong>Step 2</strong> <span class="fx">t = (40.6 − 36.7)/(6/√15) = 3.9/1.549 = 2.517</span></p>
+      <p><strong>Step 3</strong> d.f. = 14: 2.145 (0.025) &lt; 2.517 &lt; 2.624 (0.01) → 0.01 &lt; P-value &lt; 0.025 (calculator 0.012).</p>
+      <p><strong>Step 4</strong> The whole interval is below 0.05 → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is enough evidence to support the claim that joggers' uptake is greater than 36.7.</p></div></div>
+  <h3>5 · Board exercise <span class="src">Board</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Board · t test, two-tailed</span><p>A sample of 24 gives x̄ = 42.1 and s = 5.3. Test the claim that μ ≠ 36 at α = 0.01.</p></div>
+    <div class="a"><p><strong>Step 1</strong> H₀: μ = 36 and H₁: μ ≠ 36 (claim).</p>
+      <p><strong>Step 2</strong> d.f. = 23, two tails, α = 0.01 → ±2.807.</p>
+      <p><strong>Step 3</strong> <span class="fx">t = (42.1 − 36)/(5.3/√24) = 6.1/1.082 = 5.64</span></p>
+      <p><strong>Step 4</strong> 5.64 &gt; 2.807 → ⦃reject H₀⦄.</p>
+      <p><strong>Step 5</strong> There is enough evidence to <strong>support</strong> the claim that μ ≠ 36.</p>
+      <p class="note">The board copy shows t = 3.64; recomputing gives 5.64. The decision is the same either way. Because the claim is H₁, the sentence is "support the claim".</p></div></div>
+  <div class="callout trap"><span class="ct">t-test traps</span>
+    <p>• d.f. = n − 1, not n. Use the one-tail or two-tail heading that matches H₁.</p>
+    <p>• "s = …" or "sample standard deviation" → t. "σ = …" or "population standard deviation" → z.</p>
+    <p>• A P-value interval leads to a decision only if the whole interval is on one side of α.</p></div>
+  <fig id="three8"/>
+  <ar t="الشرح بالعربي">إذا كان الانحراف المعطى للعينة s (و σ مجهول) نستخدم {{t = (x̄ − μ₀)/(s/√n)}} بدرجات حرية {{n − 1}}. القيمة الحرجة من جدول F بعمود ذيل واحد أو ذيلين. والقيمة الاحتمالية من الجدول تكون <b>فترة</b>: نضع |t| بين قيمتين في الصف ونقرأ عنواني العمودين.</ar>
+</section>

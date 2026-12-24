@@ -1,0 +1,59 @@
+<section style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head"><span class="sec-num">8-1</span>
+    <h2>Steps in hypothesis testing<span class="ar">الفرضيات، أنواع الخطأ، مناطق الرفض، والخطوات الخمس</span></h2></div>
+  <p>Three methods are used: <strong>1. the traditional method</strong> (critical values), <strong>2. the P-value method</strong>, <strong>3. the confidence interval method</strong> (Chapter 7). This chapter uses the first two; the third is the link in §6. <span class="src">Slides</span></p>
+  <h3>1 · Hypotheses <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>A <strong>hypothesis</strong> is a claim about a parameter that we want to test.</p>
+      <p><strong>H₀ (null)</strong>: the currently accepted value of the parameter. It always contains equality: =, ≤ or ≥.</p>
+      <p><strong>H₁ (alternative)</strong>: contrary to H₀: ≠, &lt; or &gt;.</p>
+      <p>Court analogy: H₀ = the defendant is innocent; H₁ = guilty. H₀ is assumed true unless the data show the opposite.</p></div>
+    <div class="tbl-wrap" style="margin:0"><table><thead><tr><th>Right-tailed</th><th>Left-tailed</th><th>Two-tailed</th></tr></thead><tbody>
+      <tr><td class="fx">H₀: μ ≤ μ₀</td><td class="fx">H₀: μ ≥ μ₀</td><td class="fx">H₀: μ = μ₀</td></tr>
+      <tr><td class="fx">H₁: μ &gt; μ₀</td><td class="fx">H₁: μ &lt; μ₀</td><td class="fx">H₁: μ ≠ μ₀</td></tr></tbody></table></div>
+  </div>
+  <div class="tbl-wrap"><table><caption>From the words of the claim to H₀ and H₁</caption>
+    <thead><tr><th>Words</th><th>Symbol</th><th>Goes in</th><th>Tail</th></tr></thead><tbody>
+    <tr><td>is, equals, is still, has not changed</td><td>=</td><td>H₀</td><td>two</td></tr>
+    <tr><td>is different from, has changed, is not</td><td>≠</td><td>H₁</td><td>two</td></tr>
+    <tr><td>more than, greater, exceeds, increased</td><td>&gt;</td><td>H₁</td><td>right</td></tr>
+    <tr><td>at most, no more than, does not exceed</td><td>≤</td><td>H₀</td><td>right</td></tr>
+    <tr><td>less than, below, fewer, decreased</td><td>&lt;</td><td>H₁</td><td>left</td></tr>
+    <tr><td>at least, no less than, a minimum of</td><td>≥</td><td>H₀</td><td>left</td></tr>
+  </tbody></table></div>
+  <div class="ex"><div class="q"><span class="tag">Practice · write the hypotheses <span class="src">Practice</span></span><p>(a) A café claims its mean waiting time is <em>less than</em> 6 minutes. (b) A teacher claims the class mean is <em>still</em> 70. (c) A company claims <em>at least</em> 80% of customers are satisfied.</p></div>
+    <div class="a"><p>(a) H₀: μ = 6, H₁: μ &lt; 6 (claim), left-tailed. (b) H₀: μ = 70 (claim), H₁: μ ≠ 70, two-tailed. (c) H₀: p = 0.80 (claim), H₁: p &lt; 0.80, left-tailed.</p>
+      <p>The tail follows <strong>H₁</strong>, never the claim.</p></div></div>
+  <h3>2 · Decisions and errors <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Decision</th><th>H₀ is true</th><th>H₀ is false</th></tr></thead><tbody>
+    <tr><td><strong>Reject H₀</strong></td><td style="background:#fde8e8"><strong>Type I error</strong>, probability α</td><td style="background:#e6f4ea">correct decision</td></tr>
+    <tr><td><strong>Do not reject H₀</strong></td><td style="background:#e6f4ea">correct decision</td><td style="background:#fde8e8"><strong>Type II error</strong>, probability β</td></tr></tbody></table></div>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Definitions</div><p class="fx">α = P(reject H₀ | H₀ true)</p><p class="fx">β = P(do not reject H₀ | H₀ false)</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Facts on the slide</span><p>• α + β ≠ 1</p><p>• if α decreases, β increases</p><p>• α = level of significance (0.10, 0.05, 0.01)</p></div>
+  </div>
+  <ar t="الشرح بالعربي: نوعا الخطأ">الخطأ من النوع الأول: نرفض H₀ وهي صحيحة (مثل إدانة بريء)، واحتماله α. الخطأ من النوع الثاني: لا نرفض H₀ وهي خاطئة (مثل تبرئة مذنب)، واحتماله β. تصغير α يكبّر β، ومجموعهما ليس 1.</ar>
+  <h3>3 · Critical region and critical values <span class="src">Slides</span></h3>
+  <p>The <strong>critical (rejection) region</strong> is the range of test values that leads to rejecting H₀; the <strong>critical value</strong> separates it from the non-critical region. Its side comes from H₁.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>α</th><th>right-tailed</th><th>left-tailed</th><th>two-tailed</th></tr></thead><tbody>
+    <tr><td>0.10</td><td>+1.28</td><td>−1.28</td><td>±1.65</td></tr><tr><td>0.05</td><td>+1.65</td><td>−1.65</td><td>±1.96</td></tr><tr><td>0.01</td><td>+2.33</td><td>−2.33</td><td>±2.58</td></tr></tbody></table></div>
+  <p>Reject H₀ if: right-tailed z₀ &gt; z<sub>α</sub>; left-tailed z₀ &lt; −z<sub>α</sub>; two-tailed z₀ &lt; −z<sub>α/2</sub> or z₀ &gt; z<sub>α/2</sub>.</p>
+  <h3>4 · The five steps <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Method I · traditional</div><ol class="steps"><li>State H₀, H₁ and identify the claim.</li><li>Find the critical value(s).</li><li>Compute the test value.</li><li>Decide: reject H₀ if the test value is in the critical region.</li><li>Summarise the results.</li></ol></div>
+    <div class="formula" style="margin:0"><div class="label">Method II · P-value</div><ol class="steps"><li>State H₀, H₁ and identify the claim.</li><li>Compute the test value.</li><li>Find the P-value.</li><li>Decide: reject H₀ if P-value ≤ α.</li><li>Summarise the results.</li></ol></div>
+  </div>
+  <div class="tbl-wrap"><table><caption>Step 5: the conclusion sentence (slide table)</caption>
+    <thead><tr><th>Decision</th><th>Claim is H₀</th><th>Claim is H₁</th></tr></thead><tbody>
+    <tr><td>Reject H₀</td><td>There is enough evidence to <strong>reject</strong> the claim.</td><td>There is enough evidence to <strong>support</strong> the claim.</td></tr>
+    <tr><td>Do not reject H₀</td><td>There is not enough evidence to reject the claim.</td><td>There is not enough evidence to support the claim.</td></tr></tbody></table></div>
+  <div class="callout trap"><span class="ct">Set-up traps</span>
+    <p>• Never write H₀ with ≠, &lt; or &gt;. Never put a sample value (x̄, p̂) in a hypothesis.</p>
+    <p>• "Do not reject H₀" is not "accept H₀": the data just did not give enough evidence.</p>
+    <p>• The sentence is about the <strong>claim</strong>; read which hypothesis holds it before writing.</p></div>
+  <h3>5 · P-value rules <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Test</th><th>right-tailed</th><th>left-tailed</th><th>two-tailed</th></tr></thead><tbody>
+    <tr><td>P-value</td><td class="fx">P(Z &gt; z₀)</td><td class="fx">P(Z &lt; z₀)</td><td class="fx">2·P(Z &gt; |z₀|)</td></tr></tbody></table></div>
+  <h3>6 · The third method: confidence intervals <span class="src">Link to Ch 7</span></h3>
+  <p>For a two-tailed test of a mean at α, build the (1 − α) confidence interval: if μ₀ is <strong>outside</strong> it, reject H₀; if inside, do not reject. Example: 95% CI 51.08 &lt; μ &lt; 58.92 contains 52, so H₀: μ = 52 is not rejected at α = 0.05.</p>
+</section>
