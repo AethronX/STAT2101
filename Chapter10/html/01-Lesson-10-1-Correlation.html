@@ -1,0 +1,795 @@
+<title>Lesson 10-1 Scatter Plots and Correlation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+span.g{text-transform:none}
+pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink-4);border-radius:3px;padding:7px 10px;margin:6px 0 8px;white-space:pre-wrap;break-inside:avoid;color:var(--fg)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}.steps li{counter-increment:s;padding-left:2em;position:relative;margin-bottom:4px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;font-family:var(--mono);font-size:.74rem;font-weight:700;color:#fff;background:var(--sec,var(--accent));border-radius:50%;width:1.45em;height:1.45em;display:flex;align-items:center;justify-content:center}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 10: Correlation and Regression</p>
+  <div class="meta-strip"><span class="chip"><strong>Slides</strong></span><span class="chip"><strong>File</strong> 2 / 5</span></div>
+</header>
+<section style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head"><span class="sec-num">10-1</span>
+    <h2>Scatter plots and correlation<span class="ar">شكل الانتشار ومعامل الارتباط واختبار معنويته</span></h2></div>
+  <h3>1 · Two variables <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p><strong>Y: response</strong> (dependent, outcome) variable: the one that might be affected.</p><p><strong>X: explanatory</strong> (independent, predictor) variable: the one that might influence Y. Think of Y as the variable that <em>might depend on X</em>.</p>
+      </div>
+    <div class="callout note" style="margin:0"><span class="ct">Two ways to explore</span><p><strong>Graphically</strong>: a scatter plot (Y on the vertical axis, X on the horizontal).</p><p><strong>Numerically</strong>: the correlation coefficient and the regression line.</p></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 880 205" style="max-width:880px" role="img" aria-label="Four scatter plot patterns" xmlns="http://www.w3.org/2000/svg">
+<line x1="20.0" y1="170.0" x2="210.0" y2="170.0" class="ln"/>
+<line x1="20.0" y1="170.0" x2="20.0" y2="20.0" class="ln"/>
+<circle cx="35.3" cy="160.0" r="3.5" class="f1"/>
+<circle cx="45.9" cy="146.8" r="3.5" class="f1"/>
+<circle cx="56.6" cy="142.7" r="3.5" class="f1"/>
+<circle cx="67.2" cy="129.1" r="3.5" class="f1"/>
+<circle cx="77.8" cy="120.5" r="3.5" class="f1"/>
+<circle cx="88.4" cy="125.5" r="3.5" class="f1"/>
+<circle cx="99.1" cy="118.6" r="3.5" class="f1"/>
+<circle cx="109.7" cy="91.2" r="3.5" class="f1"/>
+<circle cx="120.3" cy="96.6" r="3.5" class="f1"/>
+<circle cx="130.9" cy="89.0" r="3.5" class="f1"/>
+<circle cx="141.6" cy="63.1" r="3.5" class="f1"/>
+<circle cx="152.2" cy="67.3" r="3.5" class="f1"/>
+<circle cx="162.8" cy="50.6" r="3.5" class="f1"/>
+<circle cx="173.4" cy="50.9" r="3.5" class="f1"/>
+<circle cx="184.1" cy="38.9" r="3.5" class="f1"/>
+<circle cx="194.7" cy="42.2" r="3.5" class="f1"/>
+<text x="115.0" y="192.0" text-anchor="middle" class="sm b t1">(a) positive linear</text>
+<line x1="235.0" y1="170.0" x2="425.0" y2="170.0" class="ln"/>
+<line x1="235.0" y1="170.0" x2="235.0" y2="20.0" class="ln"/>
+<circle cx="250.3" cy="30.9" r="3.5" class="f4"/>
+<circle cx="260.9" cy="33.6" r="3.5" class="f4"/>
+<circle cx="271.6" cy="49.8" r="3.5" class="f4"/>
+<circle cx="282.2" cy="52.8" r="3.5" class="f4"/>
+<circle cx="292.8" cy="62.6" r="3.5" class="f4"/>
+<circle cx="303.4" cy="84.9" r="3.5" class="f4"/>
+<circle cx="314.1" cy="76.8" r="3.5" class="f4"/>
+<circle cx="324.7" cy="88.8" r="3.5" class="f4"/>
+<circle cx="335.3" cy="103.7" r="3.5" class="f4"/>
+<circle cx="345.9" cy="118.2" r="3.5" class="f4"/>
+<circle cx="356.6" cy="106.8" r="3.5" class="f4"/>
+<circle cx="367.2" cy="124.1" r="3.5" class="f4"/>
+<circle cx="377.8" cy="126.4" r="3.5" class="f4"/>
+<circle cx="388.4" cy="130.8" r="3.5" class="f4"/>
+<circle cx="399.1" cy="142.8" r="3.5" class="f4"/>
+<circle cx="409.7" cy="146.1" r="3.5" class="f4"/>
+<text x="330.0" y="192.0" text-anchor="middle" class="sm b t4">(b) negative linear</text>
+<line x1="450.0" y1="170.0" x2="640.0" y2="170.0" class="ln"/>
+<line x1="450.0" y1="170.0" x2="450.0" y2="20.0" class="ln"/>
+<circle cx="465.3" cy="141.8" r="3.5" class="f2"/>
+<circle cx="475.9" cy="106.7" r="3.5" class="f2"/>
+<circle cx="486.6" cy="93.1" r="3.5" class="f2"/>
+<circle cx="497.2" cy="63.3" r="3.5" class="f2"/>
+<circle cx="507.8" cy="50.0" r="3.5" class="f2"/>
+<circle cx="518.4" cy="57.3" r="3.5" class="f2"/>
+<circle cx="529.1" cy="49.1" r="3.5" class="f2"/>
+<circle cx="539.7" cy="43.6" r="3.5" class="f2"/>
+<circle cx="550.3" cy="30.0" r="3.5" class="f2"/>
+<circle cx="560.9" cy="42.1" r="3.5" class="f2"/>
+<circle cx="571.6" cy="45.0" r="3.5" class="f2"/>
+<circle cx="582.2" cy="63.6" r="3.5" class="f2"/>
+<circle cx="592.8" cy="73.4" r="3.5" class="f2"/>
+<circle cx="603.4" cy="94.5" r="3.5" class="f2"/>
+<circle cx="614.1" cy="117.2" r="3.5" class="f2"/>
+<circle cx="624.7" cy="137.3" r="3.5" class="f2"/>
+<text x="545.0" y="192.0" text-anchor="middle" class="sm b t2">(c) curvilinear</text>
+<line x1="665.0" y1="170.0" x2="855.0" y2="170.0" class="ln"/>
+<line x1="665.0" y1="170.0" x2="665.0" y2="20.0" class="ln"/>
+<circle cx="680.3" cy="84.0" r="3.5" class="f3"/>
+<circle cx="690.9" cy="42.5" r="3.5" class="f3"/>
+<circle cx="701.6" cy="71.3" r="3.5" class="f3"/>
+<circle cx="712.2" cy="39.2" r="3.5" class="f3"/>
+<circle cx="722.8" cy="48.7" r="3.5" class="f3"/>
+<circle cx="733.4" cy="31.2" r="3.5" class="f3"/>
+<circle cx="744.1" cy="72.7" r="3.5" class="f3"/>
+<circle cx="754.7" cy="138.8" r="3.5" class="f3"/>
+<circle cx="765.3" cy="48.1" r="3.5" class="f3"/>
+<circle cx="775.9" cy="34.6" r="3.5" class="f3"/>
+<circle cx="786.6" cy="42.4" r="3.5" class="f3"/>
+<circle cx="797.2" cy="86.0" r="3.5" class="f3"/>
+<circle cx="807.8" cy="67.2" r="3.5" class="f3"/>
+<circle cx="818.4" cy="132.6" r="3.5" class="f3"/>
+<circle cx="829.1" cy="51.9" r="3.5" class="f3"/>
+<circle cx="839.7" cy="85.4" r="3.5" class="f3"/>
+<text x="760.0" y="192.0" text-anchor="middle" class="sm b t3">(d) no relationship</text>
+</svg><figcaption>The four pictures on the 10-1 slide. r measures only the linear ones: a curve can have r near 0 and still a strong relationship.<span class="ar">الأنماط الأربعة: موجب، سالب، منحنٍ، ولا علاقة. معامل الارتباط r يقيس العلاقة الخطية فقط.</span></figcaption></figure>
+  <h3>2 · Example 10-2 · Absences and final grades <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Student</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody>
+    <tr><td>Absences x</td><td>6</td><td>2</td><td>15</td><td>9</td><td>12</td><td>5</td><td>8</td></tr>
+    <tr><td>Final grade y (%)</td><td>82</td><td>86</td><td>43</td><td>74</td><td>58</td><td>90</td><td>78</td></tr></tbody></table></div>
+  <p><strong>Interpretation of the scatter plot:</strong> the points go down from left to right, so there is a <strong>negative linear relationship</strong> between the number of absences and the final grade.</p>
+  <h3>3 · The correlation coefficient <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>The <strong>correlation coefficient</strong> measures the <strong>strength and direction</strong> of the linear relationship between two quantitative variables. We use the <strong>Pearson product-moment</strong> coefficient.</p>
+      <p><strong>ρ</strong> (rho): population correlation coefficient. <strong>r</strong>: sample correlation coefficient.</p>
+      <p>No causal effect is implied by correlation.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Properties of r (slide)</span>
+      <p>1. r is a <strong>unitless</strong> measure.</p><p>2. −1 ≤ r ≤ 1.</p><p>3. Interchanging x and y does not change r.</p><p>4. Changing the scale (units) of x or y does not change r.</p><p>5. r is sensitive to <strong>outliers</strong>.</p></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 880 120" style="max-width:880px" role="img" aria-label="Number line for r from minus 1 to 1" xmlns="http://www.w3.org/2000/svg">
+<line x1="60.0" y1="70.0" x2="820.0" y2="70.0" class="ln thick"/>
+<line x1="60.0" y1="62.0" x2="60.0" y2="78.0" class="ln"/>
+<text x="60.0" y="94.0" text-anchor="middle" class="m">−1</text>
+<line x1="250.0" y1="62.0" x2="250.0" y2="78.0" class="ln"/>
+<text x="250.0" y="94.0" text-anchor="middle" class="m">−0.5</text>
+<line x1="440.0" y1="62.0" x2="440.0" y2="78.0" class="ln"/>
+<text x="440.0" y="94.0" text-anchor="middle" class="m">0</text>
+<line x1="630.0" y1="62.0" x2="630.0" y2="78.0" class="ln"/>
+<text x="630.0" y="94.0" text-anchor="middle" class="m">+0.5</text>
+<line x1="820.0" y1="62.0" x2="820.0" y2="78.0" class="ln"/>
+<text x="820.0" y="94.0" text-anchor="middle" class="m">+1</text>
+<text x="136.0" y="112.0" text-anchor="middle" class="sm soft">strong negative</text>
+<text x="326.0" y="112.0" text-anchor="middle" class="sm soft">weak / moderate</text>
+<text x="440.0" y="112.0" text-anchor="middle" class="sm soft"></text>
+<text x="554.0" y="112.0" text-anchor="middle" class="sm soft">weak / moderate</text>
+<text x="744.0" y="112.0" text-anchor="middle" class="sm soft">strong positive</text>
+<circle cx="81.3" cy="70.0" r="7" class="f4"/>
+<line x1="81.3" y1="62.0" x2="121.3" y2="36.0" class="ln"/>
+<text x="125.3" y="34.0" text-anchor="start" class="sm b t4">r = −0.944 (absences data)</text>
+<text x="440.0" y="40.0" text-anchor="middle" class="sm soft">no linear relationship</text>
+</svg><figcaption>The sign gives the direction, the distance from 0 the strength.<span class="ar">الإشارة تحدد الاتجاه، والقرب من ±1 يحدد القوة.</span></figcaption></figure>
+  <h3>4 · Example 10-5 · Computing r <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>x</th><th>y</th><th>xy</th><th>x²</th><th>y²</th></tr></thead><tbody>
+    <tr><td>6</td><td>82</td><td>492</td><td>36</td><td>6,724</td></tr><tr><td>2</td><td>86</td><td>172</td><td>4</td><td>7,396</td></tr><tr><td>15</td><td>43</td><td>645</td><td>225</td><td>1,849</td></tr>
+    <tr><td>9</td><td>74</td><td>666</td><td>81</td><td>5,476</td></tr><tr><td>12</td><td>58</td><td>696</td><td>144</td><td>3,364</td></tr><tr><td>5</td><td>90</td><td>450</td><td>25</td><td>8,100</td></tr><tr><td>8</td><td>78</td><td>624</td><td>64</td><td>6,084</td></tr>
+    <tr><td><strong><span class="g">Σ</span>x = 57</strong></td><td><strong><span class="g">Σ</span>y = 511</strong></td><td><strong><span class="g">Σ</span>xy = 3,745</strong></td><td><strong><span class="g">Σ</span>x² = 579</strong></td><td><strong><span class="g">Σ</span>y² = 38,993</strong></td></tr></tbody></table></div>
+  <div class="ex"><div class="q"><span class="tag">Solution</span><p>n = 7.</p></div>
+    <div class="a"><p class="fx">numerator = 7(3,745) − 57(511) = 26,215 − 29,127 = −2,912</p>
+      <p class="fx">n<span class="g">Σ</span>x² − (<span class="g">Σ</span>x)² = 7(579) − 57² = 4,053 − 3,249 = 804</p>
+      <p class="fx">n<span class="g">Σ</span>y² − (<span class="g">Σ</span>y)² = 7(38,993) − 511² = 272,951 − 261,121 = 11,830</p>
+      <p class="fx">r = −2,912 / √(804 × 11,830) = −2,912 / 3,084.1 = −0.944</p>
+      <p><span class="ans">r = −0.944</span>: a strong negative linear relationship. This agrees with the scatter plot. <strong>But</strong> it does not mean absences alone cause the grade to decrease: correlation does not imply causality.</p></div></div>
+  <h3>5 · Causation vs correlation <span class="src">Slides</span></h3>
+  <p><strong>Causation</strong>: one thing directly causes another. <strong>Correlation</strong>: two things are related or move together, but one does not necessarily cause the other. Slide example: sunny days raise both ice-cream sales and robberies, so the two are correlated, yet ice cream does not cause robberies: a <strong>common cause</strong> (the sun) drives both.</p>
+  <h3>6 · Testing the significance of ρ <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Hypotheses and test value</div><p>H₀: ρ = 0 (no correlation in the population)</p><p>H₁: ρ ≠ 0 (a significant correlation)</p><p class="fx">t = r·√[(n − 2)/(1 − r²)], d.f. = n − 2</p><p>One-tailed versions (ρ &gt; 0 or ρ &lt; 0) use the same t.</p></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Absences data, α = 0.05</span><p>Is there a significant linear correlation?</p></div>
+      <div class="a"><p>t = −0.944·√[5/(1 − 0.891)] = <span class="ans">−6.41</span>.</p><p>d.f. = 5, two tails 0.05 → ±2.571.</p><p>|−6.41| &gt; 2.571 → reject H₀: there is a significant linear relationship between absences and grades.</p></div></div>
+  </div>
+  <div class="callout trap"><span class="ct">Traps</span>
+    <p>• d.f. = n − <strong>2</strong> here (two parameters), not n − 1 as in Chapter 8.</p>
+    <p>• (<span class="g">Σ</span>x)² ≠ <span class="g">Σ</span>x². 57² = 3,249 but <span class="g">Σ</span>x² = 579.</p>
+    <p>• r near 0 means no <em>linear</em> relationship; there may still be a curved one.</p></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي</span>معامل الارتباط r يقيس <b>قوة واتجاه</b> العلاقة الخطية، وقيمته بين −1 و 1، ويتأثر بالقيم الشاذة. نختبر معنويته بـ <span class="v" dir="ltr">t = r√((n − 2)/(1 − r²))</span> بدرجات حرية <span class="v" dir="ltr">n − 2</span>. وارتباط قوي لا يعني أن x سبب في y.</div>
+</section>
+
+<footer>
+  <p><strong>Chapter 10 study set: 5 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 10 deck. Textbook: Bluman, <em>Elementary Statistics</em>. Every number was computed by code; critical values from Table F. Extra Reading slides excluded.</p>
+  <p>00 · Exam brief · <strong style="color:var(--accent)">01 · Lesson 10-1: scatter plots, r, test of ρ</strong> · 02 · Lessons 10-2, 10-3: line, prediction, residual, R² · 03 · Exam-style questions · 04 · Full worked answers</p>
+</footer>
+</div>

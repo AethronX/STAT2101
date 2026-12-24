@@ -1,0 +1,49 @@
+<section style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head"><span class="sec-num">10-1</span>
+    <h2>Scatter plots and correlation<span class="ar">شكل الانتشار ومعامل الارتباط واختبار معنويته</span></h2></div>
+  <h3>1 · Two variables <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p><strong>Y: response</strong> (dependent, outcome) variable: the one that might be affected.</p><p><strong>X: explanatory</strong> (independent, predictor) variable: the one that might influence Y. Think of Y as the variable that <em>might depend on X</em>.</p>
+      </div>
+    <div class="callout note" style="margin:0"><span class="ct">Two ways to explore</span><p><strong>Graphically</strong>: a scatter plot (Y on the vertical axis, X on the horizontal).</p><p><strong>Numerically</strong>: the correlation coefficient and the regression line.</p></div>
+  </div>
+  <fig id="patterns"/>
+  <h3>2 · Example 10-2 · Absences and final grades <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Student</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody>
+    <tr><td>Absences x</td><td>6</td><td>2</td><td>15</td><td>9</td><td>12</td><td>5</td><td>8</td></tr>
+    <tr><td>Final grade y (%)</td><td>82</td><td>86</td><td>43</td><td>74</td><td>58</td><td>90</td><td>78</td></tr></tbody></table></div>
+  <p><strong>Interpretation of the scatter plot:</strong> the points go down from left to right, so there is a <strong>negative linear relationship</strong> between the number of absences and the final grade.</p>
+  <h3>3 · The correlation coefficient <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>The <strong>correlation coefficient</strong> measures the <strong>strength and direction</strong> of the linear relationship between two quantitative variables. We use the <strong>Pearson product-moment</strong> coefficient.</p>
+      <p><strong>ρ</strong> (rho): population correlation coefficient. <strong>r</strong>: sample correlation coefficient.</p>
+      <p>No causal effect is implied by correlation.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Properties of r (slide)</span>
+      <p>1. r is a <strong>unitless</strong> measure.</p><p>2. −1 ≤ r ≤ 1.</p><p>3. Interchanging x and y does not change r.</p><p>4. Changing the scale (units) of x or y does not change r.</p><p>5. r is sensitive to <strong>outliers</strong>.</p></div>
+  </div>
+  <fig id="rline"/>
+  <h3>4 · Example 10-5 · Computing r <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table><thead><tr><th>x</th><th>y</th><th>xy</th><th>x²</th><th>y²</th></tr></thead><tbody>
+    <tr><td>6</td><td>82</td><td>492</td><td>36</td><td>6,724</td></tr><tr><td>2</td><td>86</td><td>172</td><td>4</td><td>7,396</td></tr><tr><td>15</td><td>43</td><td>645</td><td>225</td><td>1,849</td></tr>
+    <tr><td>9</td><td>74</td><td>666</td><td>81</td><td>5,476</td></tr><tr><td>12</td><td>58</td><td>696</td><td>144</td><td>3,364</td></tr><tr><td>5</td><td>90</td><td>450</td><td>25</td><td>8,100</td></tr><tr><td>8</td><td>78</td><td>624</td><td>64</td><td>6,084</td></tr>
+    <tr><td><strong>Σx = 57</strong></td><td><strong>Σy = 511</strong></td><td><strong>Σxy = 3,745</strong></td><td><strong>Σx² = 579</strong></td><td><strong>Σy² = 38,993</strong></td></tr></tbody></table></div>
+  <div class="ex"><div class="q"><span class="tag">Solution</span><p>n = 7.</p></div>
+    <div class="a"><p class="fx">numerator = 7(3,745) − 57(511) = 26,215 − 29,127 = −2,912</p>
+      <p class="fx">nΣx² − (Σx)² = 7(579) − 57² = 4,053 − 3,249 = 804</p>
+      <p class="fx">nΣy² − (Σy)² = 7(38,993) − 511² = 272,951 − 261,121 = 11,830</p>
+      <p class="fx">r = −2,912 / √(804 × 11,830) = −2,912 / 3,084.1 = −0.944</p>
+      <p>⦃r = −0.944⦄: a strong negative linear relationship. This agrees with the scatter plot. <strong>But</strong> it does not mean absences alone cause the grade to decrease: correlation does not imply causality.</p></div></div>
+  <h3>5 · Causation vs correlation <span class="src">Slides</span></h3>
+  <p><strong>Causation</strong>: one thing directly causes another. <strong>Correlation</strong>: two things are related or move together, but one does not necessarily cause the other. Slide example: sunny days raise both ice-cream sales and robberies, so the two are correlated, yet ice cream does not cause robberies: a <strong>common cause</strong> (the sun) drives both.</p>
+  <h3>6 · Testing the significance of ρ <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Hypotheses and test value</div><p>H₀: ρ = 0 (no correlation in the population)</p><p>H₁: ρ ≠ 0 (a significant correlation)</p><p class="fx">t = r·√[(n − 2)/(1 − r²)], d.f. = n − 2</p><p>One-tailed versions (ρ &gt; 0 or ρ &lt; 0) use the same t.</p></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Absences data, α = 0.05</span><p>Is there a significant linear correlation?</p></div>
+      <div class="a"><p>t = −0.944·√[5/(1 − 0.891)] = ⦃−6.41⦄.</p><p>d.f. = 5, two tails 0.05 → ±2.571.</p><p>|−6.41| &gt; 2.571 → reject H₀: there is a significant linear relationship between absences and grades.</p></div></div>
+  </div>
+  <div class="callout trap"><span class="ct">Traps</span>
+    <p>• d.f. = n − <strong>2</strong> here (two parameters), not n − 1 as in Chapter 8.</p>
+    <p>• (Σx)² ≠ Σx². 57² = 3,249 but Σx² = 579.</p>
+    <p>• r near 0 means no <em>linear</em> relationship; there may still be a curved one.</p></div>
+  <ar t="الشرح بالعربي">معامل الارتباط r يقيس <b>قوة واتجاه</b> العلاقة الخطية، وقيمته بين −1 و 1، ويتأثر بالقيم الشاذة. نختبر معنويته بـ {{t = r√((n − 2)/(1 − r²))}} بدرجات حرية {{n − 2}}. وارتباط قوي لا يعني أن x سبب في y.</ar>
+</section>

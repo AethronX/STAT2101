@@ -1,0 +1,27 @@
+[
+ {
+  "src": "/home/user/STAT2101/Chapter10/html/00-Exam-Brief.html",
+  "out": "/home/user/STAT2101/Chapter10/STAT2101-Ch10-00-Exam-Brief.pdf",
+  "title": "Chapter 10 Exam Brief"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter10/html/01-Lesson-10-1-Correlation.html",
+  "out": "/home/user/STAT2101/Chapter10/STAT2101-Ch10-01-Lesson-10-1-Correlation.pdf",
+  "title": "Lesson 10-1 Scatter Plots and Correlation"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter10/html/02-Lesson-10-2-10-3-Regression-and-R2.html",
+  "out": "/home/user/STAT2101/Chapter10/STAT2101-Ch10-02-Lesson-10-2-10-3-Regression-and-R2.pdf",
+  "title": "Lessons 10-2 and 10-3 Regression and R\u00b2"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter10/html/03-Questions.html",
+  "out": "/home/user/STAT2101/Chapter10/STAT2101-Ch10-03-Questions.pdf",
+  "title": "Chapter 10 Exam Questions"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter10/html/04-Answers.html",
+  "out": "/home/user/STAT2101/Chapter10/STAT2101-Ch10-04-Answers.pdf",
+  "title": "Chapter 10 Full Answers"
+ }
+]
