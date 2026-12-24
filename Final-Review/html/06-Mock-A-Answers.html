@@ -1,0 +1,716 @@
+<title>Mock Final Exam A Answers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+body{font-size:12.2px;line-height:1.5}.paper{max-width:none}
+.uni{text-align:center;border-bottom:2px solid var(--fg);padding-bottom:6px;margin-bottom:12px}
+.uni .l1{font-family:var(--display);font-size:17px;font-weight:700}.uni .l2{font-size:12.5px}.uni .l3{font-size:11.5px;color:var(--fg-soft)}
+.mock{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 10px}
+.cover{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin:24px 0}
+.who p{margin:16px 0}.who span{display:inline-block;border-bottom:1px dotted var(--fg-soft);min-width:220px}
+.score{border-collapse:collapse;min-width:220px}.score td,.score th{border:1px solid var(--fg);padding:4px 12px;font-size:12px;text-align:left}
+.score thead th{background:var(--surface-2)!important;color:var(--fg)!important;text-transform:none;letter-spacing:0}
+.rules{font-size:11.5px;color:var(--fg-soft);border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin-top:18px}.rules li{margin:2px 0}
+.ar-box{font-family:var(--arabic);direction:rtl;text-align:right;border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin-top:10px;background:var(--surface)}
+h2.sect{font-family:var(--display);font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:3px;margin:4px 0 8px}
+.mc{display:grid;grid-template-columns:2.2em 1fr;gap:2px 6px;margin:0 0 8px;break-inside:avoid}
+.mc .n{font-weight:700}.opts{list-style:none;margin:3px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 16px}.opts li{margin:0}
+.qh{font-weight:700;margin:0 0 4px;break-after:avoid}.qh .tag{font-family:var(--mono);font-size:9px;color:var(--fg-faint);font-weight:500;margin-left:8px}
+.xt{border-collapse:collapse;margin:6px auto 8px;font-size:11.5px}.xt th,.xt td{border:1px solid var(--fg);padding:3px 11px;text-align:center}
+.xt thead th{background:var(--surface-2);color:var(--fg);font-weight:600;text-transform:none;letter-spacing:0;font-size:11.5px}
+.part{margin:5px 0 0;break-inside:avoid}.space{height:var(--h,92px);border-bottom:1px dotted var(--rule);margin:2px 0 6px}
+.pb{break-before:page}.pts{font-family:var(--mono);font-size:9.5px;color:var(--fg-faint)}
+.key{border-collapse:collapse;width:100%;font-size:11px}.key td,.key th{border:1px solid var(--rule);padding:3px 7px;vertical-align:top}
+.key thead th{background:var(--surface-2);color:var(--fg);text-transform:none;letter-spacing:0}.key td.k{font-family:var(--mono);font-weight:700;text-align:center}
+.sol{border:1px solid var(--rule);border-left:4px solid var(--sec,var(--ink-2));border-radius:4px;padding:7px 10px;margin:6px 0;break-inside:avoid;background:var(--surface)}
+.sol .shead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sol .fin{font-family:var(--mono);font-weight:700;background:var(--ink-2-wash);padding:1px 6px;border-radius:3px;text-align:right}
+.sol ol{margin:4px 0 2px;padding-left:1.3em}.sol li{margin:1px 0}
+.sol .ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:11.5px;margin-top:3px}
+.sol .trap{font-size:10.8px;color:var(--accent);margin-top:2px}
+.sec{border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin:0 0 10px;background:var(--surface)}.sec h3{margin:0 0 6px;font-size:13px}
+.grade td,.grade th{border:1px solid var(--rule);padding:3px 8px;font-size:11px}.grade{border-collapse:collapse;width:100%}
+.grade thead th{background:var(--surface-2);color:var(--fg);text-transform:none;letter-spacing:0}
+</style><div class="wrap"><div class="paper"><div class="uni"><div class="l1">Sultan Qaboos University · College of Science</div>
+<div class="l2">Department of Mathematics · STAT 2101 – Introduction to Statistics</div>
+<div class="l3">Mock Final Exam A · ANSWERS AND MARK SCHEME · Time: 3 hours · Chapters 1–8 and 10</div></div>
+<p class="mock">Practice mock final built from Dr. Yasir's slides · not an official exam</p>
+<h2 class="sect">Section A · Key</h2><table class="key"><thead><tr><th>#</th><th>Ch</th><th>Key</th><th>Why</th></tr></thead><tbody><tr><td>1</td><td>1</td><td class="k">c</td><td>Differences are meaningful but 0 °C is not a true zero → interval.</td></tr><tr><td>2</td><td>1</td><td class="k">b</td><td>Every k-th member after a random start.</td></tr><tr><td>3</td><td>2</td><td class="k">b</td><td>Width = 25 − 15 = 10; boundary = 24 + 0.5.</td></tr><tr><td>4</td><td>3</td><td class="k">b</td><td>Mean 8 → 13.4, range 9 → 36; median 7 and mode 7 stay.</td></tr><tr><td>5</td><td>3</td><td class="k">b</td><td>z_Ali = 1.4, z_Sara = 1.5.</td></tr><tr><td>6</td><td>3</td><td class="k">b</td><td>Chebyshev: k = 2 → 1 − 1/4 = 75%. The empirical rule needs a bell shape.</td></tr><tr><td>7</td><td>4</td><td class="k">c</td><td>0.4 + 0.5 − 0.4 × 0.5 = 0.7.</td></tr><tr><td>8</td><td>4</td><td class="k">b</td><td>₈C₃ = 56 (no titles → combination). 336 = ₈P₃.</td></tr><tr><td>9</td><td>5</td><td class="k">b</td><td>Σx·P(x) = 0 + 0.3 + 0.8 + 0.6 = 1.7.</td></tr><tr><td>10</td><td>5</td><td class="k">a</td><td>0.7⁵ = 0.1681.</td></tr><tr><td>11</td><td>6</td><td class="k">b</td><td>1 − 0.1151 = 0.8849.</td></tr><tr><td>12</td><td>6</td><td class="k">c</td><td>σ/√n = 15/5 = 3.</td></tr><tr><td>13</td><td>7</td><td class="k">b</td><td>The critical value grows (1.96 → 2.58), so E grows.</td></tr><tr><td>14</td><td>8</td><td class="k">b</td><td>Its probability is β.</td></tr><tr><td>15</td><td>10</td><td class="k">d</td><td>r = ±√0.64 = ±0.8, sign of the slope.</td></tr></tbody></table>
+<h2 class="sect" style="margin-top:12px">Section B · Worked answers and marks</h2>
+<p class="qh" style="margin-top:10px">Q1. [5 marks] <span class="tag">Chapter 1 · Data and graphs</span></p>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(a)</b> <span class="pts">[2 marks]</span></span><span class="fin">see steps</span></div><ol><li>College: qualitative, nominal.</li><li>Gym visits: quantitative, discrete, ratio (0 means none).</li><li>GPA: quantitative, continuous, ratio.</li></ol></div>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(b)</b> <span class="pts">[1 mark]</span></span><span class="fin">sample; statistic</span></div><ol><li>The 120 are taken from all SQU students → sample, and a measure from a sample is a statistic.</li></ol></div>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(c)</b> <span class="pts">[2 marks]</span></span><span class="fin">(i) bar or pie chart · (ii) histogram</span></div><ol><li>Qualitative data → bar chart / Pareto / pie.</li><li>Quantitative continuous data → histogram (or frequency polygon, ogive).</li></ol></div>
+<p class="qh" style="margin-top:10px">Q2. [9 marks] <span class="tag">Chapter 3 · Data description</span></p>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(a)</b> <span class="pts">[3 marks]</span></span><span class="fin">x̄ = 24, median = 21.5, mode = 18</span></div><ol><li>x̄ = Σx/n = 240/10 = 24</li><li>n even: median = average of 5th and 6th = (21 + 22)/2 = 21.5</li><li>18 appears twice → mode 18</li></ol><div class="ar">الوسيط لعدد زوجي = متوسط القيمتين في المنتصف.</div><div class="trap">Common mistake: Taking the 5th value only (21) as the median.</div></div>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(b)</b> <span class="pts">[2 marks]</span></span><span class="fin">s = 11.25</span></div><ol><li>Σx² = 6900</li><li>s² = [nΣx² − (Σx)²]/[n(n − 1)] = [10(6900) − 240²]/90 = 126.67</li><li>s = 11.25</li></ol><div class="trap">Common mistake: Dividing by n instead of n − 1.</div></div>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(c)</b> <span class="pts">[3 marks]</span></span><span class="fin">Q₁ = 18, Q₃ = 27, IQR = 9; 52 is an outlier</span></div><ol><li>Lower half 12, 15, 18, 18, 21 → Q₁ = 18; upper half 22, 25, 27, 30, 52 → Q₃ = 27</li><li>IQR = 9; fences 18 − 1.5(9) = 4.5 and 27 + 1.5(9) = 40.5</li><li>52 &gt; 40.5 → outlier</li></ol><div class="ar">القيمة الشاذة خارج Q₁ − 1.5IQR أو Q₃ + 1.5IQR.</div></div>
+<div class="sol" style="--sec:var(--ink-1)"><div class="shead"><span><b>(d)</b> <span class="pts">[1 mark]</span></span><span class="fin">median; mean → 20.89</span></div><ol><li>The outlier 52 pulls the mean up (right skew: mean &gt; median), so the median is the better centre.</li><li>Without 52: mean = 188/9 = 20.89, close to the median.</li></ol><div class="ar">الوسيط لا يتأثر بالقيم الشاذة بخلاف الوسط.</div></div>
+<p class="qh" style="margin-top:10px">Q3. [10 marks] <span class="tag">Chapter 4 · Probability and counting</span></p>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(a)</b> <span class="pts">[1 mark]</span></span><span class="fin">100/150 = 0.6667</span></div><ol><li>P(U) = 100/150 = 0.6667</li></ol></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(b)</b> <span class="pts">[2 marks]</span></span><span class="fin">120/150 = 0.8</span></div><ol><li>Not mutually exclusive (30 are both): P(S) + P(U) − P(S ∩ U) = 50/150 + 100/150 − 30/150 = 120/150</li></ol><div class="ar">«أو» مع تداخل: نطرح التقاطع.</div><div class="trap">Common mistake: Adding 50 + 100 without subtracting 30.</div></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(c)</b> <span class="pts">[1 mark]</span></span><span class="fin">45/60 = 0.75</span></div><ol><li>The Engineering row has 60 students: P(U | E) = 45/60 = 0.75</li></ol><div class="ar">«بشرط» تجعل المقام مجموع الصف.</div><div class="trap">Common mistake: Dividing by 150.</div></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(d)</b> <span class="pts">[1 mark]</span></span><span class="fin">No</span></div><ol><li>P(U) = 0.6667 but P(U | E) = 0.75</li><li>P(U | E) ≠ P(U) → dependent</li></ol><div class="ar">الاستقلال: P(A|B) = P(A).</div></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(e)</b> <span class="pts">[3 marks]</span></span><span class="fin">0.4439</span></div><ol><li>n(S) = ₅₀C₃ = 19,600</li><li>n(E) = ₃₀C₂ × ₂₀C₁ = 435 × 20 = 8,700</li><li>P = 8,700/19,600 = 0.4439</li></ol><div class="ar">نختار 2 من المستخدمين و 1 من غيرهم ثم نقسم على كل الطرق.</div><div class="trap">Common mistake: Using the binomial: sampling is without replacement from 50.</div></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(f)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.7929</span></div><ol><li>1 − P(all three use) = 1 − ₃₀C₃/₅₀C₃ = 1 − 4,060/19,600 = 0.7929</li></ol><div class="ar">«على الأقل واحد» = 1 − «لا أحد».</div></div>
+<p class="qh" style="margin-top:10px">Q4. [9 marks] <span class="tag">Chapter 5 · Discrete distributions</span></p>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(a)</b> <span class="pts">[1 mark]</span></span><span class="fin">k = 0.2</span></div><ol><li>ΣP(x) = 1 → k = 1 − 0.80 = 0.2</li></ol></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(b)</b> <span class="pts">[1 mark]</span></span><span class="fin">0.6</span></div><ol><li>0.30 + 0.2 + 0.10 = 0.6</li></ol></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(c)</b> <span class="pts">[2 marks]</span></span><span class="fin">μ = 1.85, σ = 1.1948</span></div><ol><li>μ = Σx·P(x) = 0 + 0.25 + 0.60 + 0.6 + 0.40 = 1.85</li><li>Σx²P(x) = 0 + 0.25 + 1.20 + 1.8 + 1.60 = 4.85</li><li>σ² = 4.85 − 1.85² = 1.4275; σ = 1.1948</li></ol><div class="ar">التباين = Σx²P(x) − μ².</div><div class="trap">Common mistake: Forgetting to subtract μ².</div></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(d)</b> <span class="pts">[1 mark]</span></span><span class="fin">binomial</span></div><ol><li>Fixed n = 8; two outcomes (uses / does not); independent students; same p = 0.35.</li></ol></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(e)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.2786</span></div><ol><li>₈C₃(0.35)³(0.65)⁵ = 56 × 0.0429 × 0.116 = 0.2786</li></ol></div>
+<div class="sol" style="--sec:var(--ink-2)"><div class="shead"><span><b>(f)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.5722; μ = 2.8</span></div><ol><li>P(X ≥ 3) = 1 − [P(0) + P(1) + P(2)] = 1 − (0.0319 + 0.1373 + 0.2587) = 0.5722</li><li>μ = np = 8(0.35) = 2.8</li></ol><div class="ar">«على الأقل 3» = 1 − (0 و 1 و 2).</div><div class="trap">Common mistake: 1 − P(X ≤ 3) includes 3 wrongly.</div></div>
+<p class="qh" style="margin-top:10px">Q5. [10 marks] <span class="tag">Chapter 6 · Normal distribution</span></p>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(a)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.0668</span></div><ol><li>z = (60 − 72)/8 = -1.5</li><li>P(Z &lt; -1.5) = 0.0668</li></ol></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(b)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.6519 = 65.19%</span></div><ol><li>z₁ = -0.88 → 0.1894; z₂ = 1.0 → 0.8413</li><li>0.8413 − 0.1894 = 0.6519</li></ol></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(c)</b> <span class="pts">[2 marks]</span></span><span class="fin">82.24 min</span></div><ol><li>Left area 0.90 → z = 1.28</li><li>X = μ + zσ = 72 + 1.28(8) = 82.24</li></ol><div class="ar">أعلى 10% = مساحة يسار 0.90.</div><div class="trap">Common mistake: Looking up 0.10 (gives a negative z).</div></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(d)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.1587</span></div><ol><li>σ<sub>x̄</sub> = 8/√16 = 2</li><li>z = (70 − 72)/2 = -1.0 → 0.1587</li></ol><div class="ar">متوسط عينة ← σ/√n.</div><div class="trap">Common mistake: Using σ = 8 (gives 0.4013).</div></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(e)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.9292</span></div><ol><li>np = 60, nq = 140 ≥ 5 ✓; μ = 60, σ = √(200 × 0.3 × 0.7) = 6.481</li><li>P(X &lt; 70) → P(X &lt; 69.5)</li><li>z = (69.5 − 60)/6.481 = 1.47 → 0.9292</li></ol><div class="ar">«أقل من 70» لا يشمل 70 ← 69.5.</div><div class="trap">Common mistake: Using 70.5.</div></div>
+<p class="qh" style="margin-top:10px">Q6. [8 marks] <span class="tag">Chapter 7 · Confidence intervals</span></p>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(a)</b> <span class="pts">[3 marks]</span></span><span class="fin">75.10 &lt; μ &lt; 81.70</span></div><ol><li>σ unknown, n = 16 → t with d.f. 15</li><li>t = 2.131; E = 2.131 × 6.2/√16 = 3.3</li><li>78.4 ± 3.3</li></ol><div class="ar">σ مجهولة ← t بدرجات حرية n − 1.</div><div class="trap">Common mistake: Using z = 1.96.</div></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(b)</b> <span class="pts">[1 mark]</span></span><span class="fin">No</span></div><ol><li>75 is outside the interval, so 75 is not a plausible value of μ at the 95% level.</li></ol></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(c)</b> <span class="pts">[2 marks]</span></span><span class="fin">n = 66</span></div><ol><li>n = (zσ/E)² = (1.96 × 6.2/1.5)² = 65.63</li><li>round <b>up</b> → 66</li></ol><div class="ar">حجم العينة يقرّب دائمًا للأعلى.</div><div class="trap">Common mistake: Rounding 65.63 down.</div></div>
+<div class="sol" style="--sec:var(--ink-3)"><div class="shead"><span><b>(d)</b> <span class="pts">[2 marks]</span></span><span class="fin">0.3927 &lt; p &lt; 0.4873</span></div><ol><li>p̂ = 132/300 = 0.44; q̂ = 0.56</li><li>E = 1.65√(0.44 × 0.56/300) = 0.0473</li><li>0.44 ± 0.0473</li></ol><div class="ar">في فترة النسبة نستخدم p̂ تحت الجذر.</div></div>
+<p class="qh" style="margin-top:10px">Q7. [9 marks] <span class="tag">Chapter 8 · Hypothesis testing</span></p>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(a)</b> <span class="pts">[4 marks]</span></span><span class="fin">z = −2.07 → reject; reject the claim</span></div><ol><li>H₀: μ = 3.6 (claim, ≥), H₁: μ &lt; 3.6 → left-tailed</li><li>Critical value −1.65</li><li>z = (3.42 − 3.6)/(0.55/√40) = −0.18/0.087 = −2.07</li><li>−2.07 &lt; −1.65 → reject H₀</li><li>The claim is H₀: there is enough evidence to <b>reject</b> the company's claim.</li></ol><div class="ar">«على الأقل» = ≥ في H₀، والاختبار يساري.</div><div class="trap">Common mistake: Writing "support the claim": the claim is H₀ here.</div></div>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(b)</b> <span class="pts">[1 mark]</span></span><span class="fin">0.0192</span></div><ol><li>P(Z &lt; −2.07) = 0.0192</li></ol></div>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(c)</b> <span class="pts">[4 marks]</span></span><span class="fin">t = 2.312 → reject; support</span></div><ol><li>x̄ = 6.6875, s = 0.5963</li><li>H₀: μ = 6.2, H₁: μ &gt; 6.2 (claim); d.f. 7, critical 1.895</li><li>t = (6.6875 − 6.2)/(0.5963/√8) = 2.312</li><li>2.312 &gt; 1.895 → reject H₀; enough evidence to support the claim</li></ol><div class="trap">Common mistake: Using d.f. = 8.</div></div>
+<p class="qh" style="margin-top:10px">Q8. [10 marks] <span class="tag">Chapter 10 · Correlation and regression</span></p>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(a)</b> <span class="pts">[1 mark]</span></span><span class="fin">44, 400, 3118, 378, 27290</span></div><ol><li>Build the table x, y, xy, x², y² and add the columns.</li></ol></div>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(b)</b> <span class="pts">[2 marks]</span></span><span class="fin">r = 0.9943</span></div><ol><li>r = 1108/√(332 × 3740) = 0.9943</li><li>very strong positive linear relationship</li></ol><div class="trap">Common mistake: Adding the brackets under the root.</div></div>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(c)</b> <span class="pts">[2 marks]</span></span><span class="fin">t = 18.72 → reject</span></div><ol><li>t = r√((n − 2)/(1 − r²)) = 18.72</li><li>d.f. 4 → ±2.776; 18.72 &gt; 2.776 → significant</li></ol><div class="trap">Common mistake: d.f. n − 1.</div></div>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(d)</b> <span class="pts">[3 marks]</span></span><span class="fin">y′ = 42.193 + 3.337x</span></div><ol><li>b = 1108/332 = 3.337</li><li>a = [(400)(378) − (44)(3118)]/332 = 42.193</li><li>each extra practice exam → about 3.34 more marks</li></ol></div>
+<div class="sol" style="--sec:var(--ink-4)"><div class="shead"><span><b>(e)</b> <span class="pts">[2 marks]</span></span><span class="fin">65.55; R² = 0.9887</span></div><ol><li>y′ = 42.193 + 3.337(7) = 65.55</li><li>R² = 0.9887: 98.9% of the variation in marks is explained by practice exams</li></ol></div>
+<div class="sec" style="margin-top:12px;break-inside:avoid"><h3>After marking: error analysis</h3>
+<table class="grade"><thead><tr><th>Part</th><th>Chapter</th><th>Marks</th><th>Your score</th><th>Mistake type (concept / formula / arithmetic / table / time)</th></tr></thead><tbody>
+<tr><td>Section A</td><td>all</td><td>30</td><td></td><td></td></tr><tr><td>Q1</td><td>1</td><td>5</td><td></td><td></td></tr><tr><td>Q2</td><td>3</td><td>9</td><td></td><td></td></tr><tr><td>Q3</td><td>4</td><td>10</td><td></td><td></td></tr><tr><td>Q4</td><td>5</td><td>9</td><td></td><td></td></tr><tr><td>Q5</td><td>6</td><td>10</td><td></td><td></td></tr><tr><td>Q6</td><td>7</td><td>8</td><td></td><td></td></tr><tr><td>Q7</td><td>8</td><td>9</td><td></td><td></td></tr><tr><td>Q8</td><td>10</td><td>10</td><td></td><td></td></tr><tr><td><b>Total</b></td><td></td><td><b>100</b></td><td></td><td></td></tr></tbody></table>
+<p style="margin:6px 0 0">Target for A+: <b>≥ 90%</b>. Any question under 70% → reread that chapter's one-page sheet and redo the question tomorrow without looking.</p>
+<div class="ar-box">بعد التصحيح: لكل خطأ حدّد نوعه. خطأ مفهوم ← ارجع للدرس. خطأ قانون ← ورقة الصفحة الواحدة. خطأ حسابي أو جدول ← أبطئ وتحقق من التقريب. خطأ وقت ← التزم بالتوقيت المقترح.</div></div></div></div>

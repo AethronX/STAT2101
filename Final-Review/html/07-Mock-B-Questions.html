@@ -1,0 +1,734 @@
+<title>Mock Final Exam B Questions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+body{font-size:12.2px;line-height:1.5}.paper{max-width:none}
+.uni{text-align:center;border-bottom:2px solid var(--fg);padding-bottom:6px;margin-bottom:12px}
+.uni .l1{font-family:var(--display);font-size:17px;font-weight:700}.uni .l2{font-size:12.5px}.uni .l3{font-size:11.5px;color:var(--fg-soft)}
+.mock{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-align:center;margin:0 0 10px}
+.cover{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin:24px 0}
+.who p{margin:16px 0}.who span{display:inline-block;border-bottom:1px dotted var(--fg-soft);min-width:220px}
+.score{border-collapse:collapse;min-width:220px}.score td,.score th{border:1px solid var(--fg);padding:4px 12px;font-size:12px;text-align:left}
+.score thead th{background:var(--surface-2)!important;color:var(--fg)!important;text-transform:none;letter-spacing:0}
+.rules{font-size:11.5px;color:var(--fg-soft);border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin-top:18px}.rules li{margin:2px 0}
+.ar-box{font-family:var(--arabic);direction:rtl;text-align:right;border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin-top:10px;background:var(--surface)}
+h2.sect{font-family:var(--display);font-size:15px;border-bottom:1px solid var(--rule);padding-bottom:3px;margin:4px 0 8px}
+.mc{display:grid;grid-template-columns:2.2em 1fr;gap:2px 6px;margin:0 0 8px;break-inside:avoid}
+.mc .n{font-weight:700}.opts{list-style:none;margin:3px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 16px}.opts li{margin:0}
+.qh{font-weight:700;margin:0 0 4px;break-after:avoid}.qh .tag{font-family:var(--mono);font-size:9px;color:var(--fg-faint);font-weight:500;margin-left:8px}
+.xt{border-collapse:collapse;margin:6px auto 8px;font-size:11.5px}.xt th,.xt td{border:1px solid var(--fg);padding:3px 11px;text-align:center}
+.xt thead th{background:var(--surface-2);color:var(--fg);font-weight:600;text-transform:none;letter-spacing:0;font-size:11.5px}
+.part{margin:5px 0 0;break-inside:avoid}.space{height:var(--h,92px);border-bottom:1px dotted var(--rule);margin:2px 0 6px}
+.pb{break-before:page}.pts{font-family:var(--mono);font-size:9.5px;color:var(--fg-faint)}
+.key{border-collapse:collapse;width:100%;font-size:11px}.key td,.key th{border:1px solid var(--rule);padding:3px 7px;vertical-align:top}
+.key thead th{background:var(--surface-2);color:var(--fg);text-transform:none;letter-spacing:0}.key td.k{font-family:var(--mono);font-weight:700;text-align:center}
+.sol{border:1px solid var(--rule);border-left:4px solid var(--sec,var(--ink-2));border-radius:4px;padding:7px 10px;margin:6px 0;break-inside:avoid;background:var(--surface)}
+.sol .shead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sol .fin{font-family:var(--mono);font-weight:700;background:var(--ink-2-wash);padding:1px 6px;border-radius:3px;text-align:right}
+.sol ol{margin:4px 0 2px;padding-left:1.3em}.sol li{margin:1px 0}
+.sol .ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:11.5px;margin-top:3px}
+.sol .trap{font-size:10.8px;color:var(--accent);margin-top:2px}
+.sec{border:1px solid var(--rule);border-radius:4px;padding:8px 12px;margin:0 0 10px;background:var(--surface)}.sec h3{margin:0 0 6px;font-size:13px}
+.grade td,.grade th{border:1px solid var(--rule);padding:3px 8px;font-size:11px}.grade{border-collapse:collapse;width:100%}
+.grade thead th{background:var(--surface-2);color:var(--fg);text-transform:none;letter-spacing:0}
+</style><div class="wrap"><div class="paper"><div class="uni"><div class="l1">Sultan Qaboos University · College of Science</div>
+<div class="l2">Department of Mathematics · STAT 2101 – Introduction to Statistics</div>
+<div class="l3">Mock Final Exam B · Time: 3 hours · Chapters 1–8 and 10</div></div>
+<p class="mock">Practice mock final built from Dr. Yasir's slides · not an official exam</p>
+<div class="cover"><div class="who"><p>Student's Name: <span></span></p><p>ID Number: <span></span></p><p>Section: <span style="min-width:80px"></span></p></div>
+<table class="score"><thead><tr><th>Part</th><th>Marks</th><th>Score</th></tr></thead><tbody><tr><td>Section A (MCQ)</td><td>30</td><td style='min-width:60px'></td></tr><tr><td>Q1</td><td>5</td><td></td></tr><tr><td>Q2</td><td>9</td><td></td></tr><tr><td>Q3</td><td>10</td><td></td></tr><tr><td>Q4</td><td>9</td><td></td></tr><tr><td>Q5</td><td>10</td><td></td></tr><tr><td>Q6</td><td>8</td><td></td></tr><tr><td>Q7</td><td>9</td><td></td></tr><tr><td>Q8</td><td>10</td><td></td></tr><tr><td><b>Total</b></td><td><b>100</b></td><td></td></tr></tbody></table></div>
+<div class="rules"><b>Instructions.</b><ul><li>Section A: 15 multiple-choice questions, 2 marks each. Circle one letter; no working needed.</li>
+<li>Section B: 8 structured questions. Show <b>all</b> your work: method marks are given for the formula, the substitution and the conclusion.</li>
+<li>Give probabilities to 4 decimals. Use Table E (z to 2 decimals) and Table F. For hypothesis tests write all five steps.</li>
+<li>Suggested timing: Section A 35 minutes · Section B 2 hours 15 minutes · checking 10 minutes.</li></ul></div>
+<div class="ar-box">حل هذا الاختبار في 3 ساعات متصلة بدون كتب، وبالآلة الحاسبة والجدولين فقط. ثم صحّح من ملف الإجابات وسجّل درجتك والأخطاء في جدول التحليل في آخر ملف الإجابات.</div>
+<div class="pb"></div><h2 class="sect">Section A · Multiple choice (30 marks)</h2>
+<div class="mc"><span class="n">1.</span><div>A researcher divides SQU students by college and randomly selects 30 from each college. This is:<ul class="opts"><li>(a) cluster sampling</li><li>(b) stratified sampling</li><li>(c) systematic sampling</li><li>(d) convenience sampling</li></ul></div></div>
+<div class="mc"><span class="n">2.</span><div>Rating a course as poor / fair / good / excellent is measured at which level?<ul class="opts"><li>(a) nominal</li><li>(b) ordinal</li><li>(c) interval</li><li>(d) ratio</li></ul></div></div>
+<div class="mc"><span class="n">3.</span><div>A distribution in which most values are small and a few are very large is:<ul class="opts"><li>(a) symmetric</li><li>(b) positively (right) skewed</li><li>(c) negatively (left) skewed</li><li>(d) uniform</li></ul></div></div>
+<div class="mc"><span class="n">4.</span><div>The variance of the sample 3, 5, 5, 6, 8, 9 is:<ul class="opts"><li>(a) 4.8</li><li>(b) 4</li><li>(c) 2.19</li><li>(d) 6</li></ul></div></div>
+<div class="mc"><span class="n">5.</span><div>Data are bell-shaped with mean 60 and SD 5. About what percentage lies between 50 and 70?<ul class="opts"><li>(a) 68%</li><li>(b) 75%</li><li>(c) 95%</li><li>(d) 99.7%</li></ul></div></div>
+<div class="mc"><span class="n">6.</span><div>A data set has CV = 12% and mean 50. The standard deviation is:<ul class="opts"><li>(a) 6</li><li>(b) 4.17</li><li>(c) 0.24</li><li>(d) 12</li></ul></div></div>
+<div class="mc"><span class="n">7.</span><div>Events A and B are mutually exclusive with P(A) = 0.3 and P(B) = 0.45. P(A and B) =<ul class="opts"><li>(a) 0.135</li><li>(b) 0.75</li><li>(c) 0</li><li>(d) 0.15</li></ul></div></div>
+<div class="mc"><span class="n">8.</span><div>How many different arrangements of the letters of NIZWA are there?<ul class="opts"><li>(a) 25</li><li>(b) 120</li><li>(c) 60</li><li>(d) 3125</li></ul></div></div>
+<div class="mc"><span class="n">9.</span><div>Which can be a probability distribution?<ul class="opts"><li>(a) P(x) = 0.2, 0.5, 0.4</li><li>(b) P(x) = 0.3, 0.3, 0.4</li><li>(c) P(x) = −0.1, 0.6, 0.5</li><li>(d) P(x) = 0.25, 0.25, 0.25</li></ul></div></div>
+<div class="mc"><span class="n">10.</span><div>X ~ B(20, 0.4). The variance of X is:<ul class="opts"><li>(a) 8</li><li>(b) 4.8</li><li>(c) 2.19</li><li>(d) 12</li></ul></div></div>
+<div class="mc"><span class="n">11.</span><div>The z value with an area of 0.0250 to its right is:<ul class="opts"><li>(a) −1.96</li><li>(b) 1.96</li><li>(c) 1.645</li><li>(d) 2.58</li></ul></div></div>
+<div class="mc"><span class="n">12.</span><div>For the binomial P(X ≤ 15), the continuity correction gives:<ul class="opts"><li>(a) P(X &lt; 14.5)</li><li>(b) P(X &lt; 15.5)</li><li>(c) P(X &gt; 15.5)</li><li>(d) P(14.5 &lt; X &lt; 15.5)</li></ul></div></div>
+<div class="mc"><span class="n">13.</span><div>Which is the correct interpretation of a 95% confidence interval (40, 46) for μ?<ul class="opts"><li>(a) 95% of the data are between 40 and 46</li><li>(b) we are 95% confident that μ lies between 40 and 46</li><li>(c) x̄ lies between 40 and 46 with probability 0.95</li><li>(d) μ = 43 with 95% certainty</li></ul></div></div>
+<div class="mc"><span class="n">14.</span><div>A right-tailed t test with n = 18 has t = 2.20. The P-value is between:<ul class="opts"><li>(a) 0.01 and 0.025</li><li>(b) 0.025 and 0.05</li><li>(c) 0.02 and 0.05</li><li>(d) 0.05 and 0.10</li></ul></div></div>
+<div class="mc"><span class="n">15.</span><div>Which r value indicates no linear relationship?<ul class="opts"><li>(a) −0.98</li><li>(b) 0.03</li><li>(c) 0.75</li><li>(d) −0.55</li></ul></div></div>
+<div class="pb"></div><h2 class="sect">Section B · Structured questions (70 marks)</h2>
+<div class="qblock"><p class="qh">Q1. [5 marks] <span class="tag">Chapter 1 · Data and graphs</span></p><p>A clinic in Sohar records for each patient: blood type (A, B, AB, O), number of visits this year, waiting time in minutes, and satisfaction (1 = poor … 5 = excellent).</p>
+<div class="part"><p>(a) Classify each variable (qualitative/quantitative, discrete/continuous) and give its level of measurement. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(b) The clinic surveys the first 40 patients who arrive on Sunday. Name this sampling method and one weakness. <span class="pts">[1]</span></p><div class="space" style="--h:86px"></div></div>
+<div class="part"><p>(c) The waiting times are grouped into classes 0–9, 10–19, …, 50–59. Give the class boundaries of the third class and its midpoint. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q2. [9 marks] <span class="tag">Chapter 3 · Data description</span></p><p>The commuting times (minutes) of 50 SQU staff are grouped below.</p><table class="xt"><thead><tr><th>Class</th><th>0–9</th><th>10–19</th><th>20–29</th><th>30–39</th><th>40–49</th></tr></thead><tbody><tr><td>Frequency</td><td>8</td><td>14</td><td>20</td><td>6</td><td>2</td></tr></tbody></table>
+<div class="part"><p>(a) Find the mean and the modal class. <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+<div class="part"><p>(b) Find the standard deviation. <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+<div class="part"><p>(c) A second data set has mean 26 and SD 6, shape unknown. At least what percentage of values lie between 14 and 38? Between 11 and 41? <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q3. [10 marks] <span class="tag">Chapter 4 · Probability and counting</span></p><p>A screening test for a condition is used at SQU Hospital. 4% of patients have the condition. The test is positive for 95% of patients with the condition and for 8% of patients without it.</p>
+<div class="part"><p>(a) Draw a tree diagram and find P(patient has the condition and tests positive). <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(b) Find P(a random patient tests positive). <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(c) A patient tests positive. Find the probability the patient has the condition. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(d) A password has 2 letters (A–Z) followed by 3 digits; no letter or digit repeats. How many passwords are possible? <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(e) A team of 4 is chosen from 7 nurses and 5 doctors. Find P(at least one doctor). <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q4. [9 marks] <span class="tag">Chapter 5 · Discrete distributions</span></p><p>A small shop in Nizwa sells X laptops per day:</p><table class="xt"><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>P(x)</td><td>0.4</td><td>0.3</td><td>0.2</td><td>0.1</td></tr></tbody></table>
+<div class="part"><p>(a) Find the mean, variance and standard deviation of daily sales. <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+<div class="part"><p>(b) A raffle ticket costs 2 OMR; the prize is 50 OMR and the probability of winning is 0.1. Find the expected gain. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(c) 15% of calls to a help desk are complaints. For 10 calls find P(exactly 2 complaints). <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(d) Find P(at least 2 complaints) and the expected number of complaints. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q5. [10 marks] <span class="tag">Chapter 6 · Normal distribution</span></p><p>Newborn weights at a Muscat hospital are normal with <b>μ = 3.4 kg</b> and <b>σ = 0.25 kg</b>.</p>
+<div class="part"><p>(a) Find the probability that a newborn weighs between 3.0 and 3.8 kg. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(b) The lightest 5% are monitored. Find the weight below which a newborn is monitored. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(c) Of 400 newborns, about how many weigh more than 3.8 kg? <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(d) Find the probability that the mean weight of 25 newborns is below 3.3 kg. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(e) 45% of mothers choose breastfeeding only. In a sample of 100, use the normal approximation to find P(X ≥ 50). <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q6. [8 marks] <span class="tag">Chapter 7 · Confidence intervals</span></p>
+<div class="part"><p>(a) A sample of 36 SQU students shows a mean weekly study time of 21.3 hours. σ = 4.5 hours. Find a 95% confidence interval for μ and interpret it. <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+<div class="part"><p>(b) How large a sample is needed to estimate μ within 1 hour with 99% confidence? <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(c) No estimate of p is available. How many students must be surveyed to estimate the proportion who own a car within 3% with 95% confidence? <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q7. [9 marks] <span class="tag">Chapter 8 · Hypothesis testing</span></p>
+<div class="part"><p>(a) A report says 55% of Omani youth use social media more than 3 hours a day. In a sample of 200, 124 do. At α = 0.05, test whether the proportion is different from 55%. Use the P-value method. <span class="pts">[5]</span></p><div class="space" style="--h:206px"></div></div>
+<div class="part"><p>(b) A manufacturer claims a battery lasts 30 hours on average. A sample of 12 batteries gives x̄ = 27.6 h and s = 4.1 h. At α = 0.01 test the claim (normal population). <span class="pts">[4]</span></p><div class="space" style="--h:176px"></div></div>
+</div>
+<div class="qblock"><p class="qh">Q8. [10 marks] <span class="tag">Chapter 10 · Correlation and regression</span></p><p>An SQU lab measures the age of 6 printers (years, x) and their speed (pages per minute, y):</p><table class="xt"><thead><tr><th>x</th><th>1</th><th>2</th><th>4</th><th>5</th><th>7</th><th>9</th></tr></thead><tbody><tr><td>y</td><td>30</td><td>27</td><td>24</td><td>20</td><td>17</td><td>12</td></tr></tbody></table>
+<div class="part"><p>(a) Compute r and describe the relationship. <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+<div class="part"><p>(b) Find the regression line and interpret the slope. <span class="pts">[3]</span></p><div class="space" style="--h:146px"></div></div>
+<div class="part"><p>(c) The printer aged 5 years prints 20 pages per minute. Find its residual and interpret. <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+<div class="part"><p>(d) Find R² and interpret. Would you use the line for a 20-year-old printer? <span class="pts">[2]</span></p><div class="space" style="--h:116px"></div></div>
+</div></div></div>

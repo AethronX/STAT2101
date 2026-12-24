@@ -1,0 +1,22 @@
+[
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/06-Mock-A-Questions.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-06-Mock-A-Questions.pdf",
+  "title": "Mock Final Exam A Questions"
+ },
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/06-Mock-A-Answers.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-06-Mock-A-Answers.pdf",
+  "title": "Mock Final Exam A Answers"
+ },
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/07-Mock-B-Questions.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-07-Mock-B-Questions.pdf",
+  "title": "Mock Final Exam B Questions"
+ },
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/07-Mock-B-Answers.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-07-Mock-B-Answers.pdf",
+  "title": "Mock Final Exam B Answers"
+ }
+]
