@@ -1,0 +1,17 @@
+[
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/02-Formula-Map.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-02-Formula-Map.pdf",
+  "title": "Formula Map"
+ },
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/03-Probability-Playbook.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-03-Probability-Playbook.pdf",
+  "title": "Probability Playbook"
+ },
+ {
+  "src": "/home/user/STAT2101/Final-Review/html/04-Ch6-Ch7-Ch8-Decision-Guide.html",
+  "out": "/home/user/STAT2101/Final-Review/STAT2101-Final-04-Ch6-Ch7-Ch8-Decision-Guide.pdf",
+  "title": "Chapters 6, 7, 8 Decision Guide"
+ }
+]

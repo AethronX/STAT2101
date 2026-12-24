@@ -1,0 +1,109 @@
+<section style="--sec:var(--accent);--wash:var(--accent-wash)">
+  <div class="sec-head"><span class="sec-num">03</span>
+    <h2>Probability playbook: any probability question, step by step
+      <span class="ar">أي سؤال احتمالات: كيف تعرف نوعه، وكيف تحله، وأين الفخ</span></h2></div>
+  <p>Probability appears in four chapters (4, 5, 6 and inside 7–8 as P-values). The questions look different but every one is solved by the same three moves: <strong>(1) name what is random, (2) translate the words into a mathematical event, (3) apply the one rule that fits.</strong> This file gives the decision tree, a word-to-math dictionary, and one solved model for every question type.</p>
+
+  <h3>1 · Move 1: what is random?</h3>
+  <fig id="prob"/>
+  <ar t="الخطوة الأولى دائمًا">قبل أي قانون اسأل: ما الشيء العشوائي؟ أحداث مثل «ذكر» و«علوم» ← الفصل 4. عدد طرق ترتيب أو اختيار ← قواعد العد. عدد نجاحات X من جدول أو تجربة ذات حدين ← الفصل 5. قياس متصل مثل وزن أو درجة ← الطبيعي، الفصل 6. متوسط عينة أو n كبير ← نظرية النهاية المركزية أو التقريب الطبيعي.</ar>
+
+  <h3>2 · Move 2: words → mathematics</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:30%">The question says</th><th style="width:30%">Write</th><th>Then</th></tr></thead><tbody>
+    <tr><td>"A or B", "either"</td><td class="fx">P(A ∪ B)</td><td>addition rule; subtract the overlap unless mutually exclusive</td></tr>
+    <tr><td>"A and B", "both", "in a row"</td><td class="fx">P(A ∩ B)</td><td>multiplication rule; independent or dependent?</td></tr>
+    <tr><td>"given", "if", "of those who", "among the …"</td><td class="fx">P(B | A)</td><td>conditional: P(A and B)/P(A); in a table, divide by the given total</td></tr>
+    <tr><td>"not", "neither"</td><td class="fx">1 − P(…)</td><td>complement</td></tr>
+    <tr><td>"at least one"</td><td class="fx">1 − P(none)</td><td>never list all the cases</td></tr>
+    <tr><td>"with / without replacement"</td><td>independent / dependent</td><td>without: the denominator drops by one each draw</td></tr>
+    <tr><td>"exactly k" (counts)</td><td class="fx">P(X = k)</td><td>binomial formula; in a normal approximation k ± 0.5</td></tr>
+    <tr><td>"at least k", "k or more", "no fewer than k"</td><td class="fx">P(X ≥ k)</td><td>discrete: k, k+1, … · continuous: same as &gt; k</td></tr>
+    <tr><td>"more than k", "exceeds"</td><td class="fx">P(X &gt; k)</td><td>discrete: starts at k + 1</td></tr>
+    <tr><td>"at most k", "no more than", "k or fewer"</td><td class="fx">P(X ≤ k)</td><td>discrete: 0, 1, …, k</td></tr>
+    <tr><td>"fewer than k", "less than"</td><td class="fx">P(X &lt; k)</td><td>discrete: ends at k − 1</td></tr>
+    <tr><td>"what percent", "what proportion"</td><td>a probability × 100</td><td>normal area</td></tr>
+    <tr><td>"how many of N"</td><td class="fx">N × P</td><td>round to a whole number</td></tr>
+    <tr><td>"top 5%", "lowest score to get …", "cut-off"</td><td>inverse normal</td><td>area → z → X = μ + zσ</td></tr>
+  </tbody></table></div>
+
+  <h3>3 · Chapter 4 models</h3>
+  <p>One two-way table carries most Chapter 4 question types. Learn to read it in all five ways.</p>
+  <div class="cols2">
+    <div class="tbl-wrap" style="margin:0"><table><caption>200 SQU students by college and gender (model data)</caption>
+      <thead><tr><th></th><th class="num">Male</th><th class="num">Female</th><th class="num">Total</th></tr></thead><tbody>
+      <tr><td>Science</td><td class="num">60</td><td class="num">40</td><td class="num">100</td></tr>
+      <tr><td>Arts</td><td class="num">30</td><td class="num">70</td><td class="num">100</td></tr>
+      <tr><td><strong>Total</strong></td><td class="num">90</td><td class="num">110</td><td class="num">200</td></tr></tbody></table></div>
+    <div><p>P(Female) = 110/200 = ⦃0.55⦄ · P(F and S) = 40/200 = ⦃0.20⦄</p>
+      <p>P(F or S) = 0.55 + 0.50 − 0.20 = ⦃0.85⦄</p>
+      <p>P(F | S) = 40/<strong>100</strong> = ⦃0.40⦄ (divide by the Science total)</p>
+      <p>P(S | F) = 40/<strong>110</strong> = ⦃0.364⦄ (divide by the Female total)</p>
+      <p>Independent? P(F | S) = 0.40 ≠ P(F) = 0.55 → ⦃dependent⦄.</p></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:22%">Type</th><th style="width:40%">Model</th><th>Answer and rule</th></tr></thead><tbody>
+    <tr><td>classical</td><td>two dice, P(sum = 7)</td><td>6/36 = 1/6: list the sample space, count</td></tr>
+    <tr><td>mutually exclusive "or"</td><td>a die shows 2 or 5</td><td>1/6 + 1/6 = 1/3 (no overlap)</td></tr>
+    <tr><td>overlapping "or"</td><td>a card is a king or a heart</td><td>4/52 + 13/52 − 1/52 = 16/52 = 0.308</td></tr>
+    <tr><td>independent "and"</td><td>two coins, both heads</td><td>½ × ½ = 0.25</td></tr>
+    <tr><td>dependent "and"</td><td>two aces without replacement</td><td>4/52 × 3/51 = 0.0045</td></tr>
+    <tr><td>at least one</td><td>3 independent bulbs, each fails with 0.1</td><td>1 − 0.9³ = 0.271</td></tr>
+    <tr><td>counting → probability</td><td>committee of 3 from 5 women, 4 men; exactly 2 women</td><td>₅C₂·₄C₁/₉C₃ = 40/84 = 0.476</td></tr>
+    <tr><td>order matters</td><td>president and secretary from 10</td><td>₁₀P₂ = 90 ways</td></tr>
+  </tbody></table></div>
+  <div class="callout trap"><span class="ct">Chapter 4 traps</span>
+    <p>• Mutually exclusive ≠ independent. Mutually exclusive events with positive probabilities are always <strong>dependent</strong> (if one happens the other cannot).</p>
+    <p>• "Given" changes the denominator, not the numerator: P(F | S) and P(S | F) share 40 on top.</p>
+    <p>• In counting, ask "does order matter?" before anything else: committee = C, positions/titles = P.</p></div>
+
+  <h3>4 · Chapter 5 models: a count X</h3>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Table of X</span><p>X = 3, 4, 5 with P = 0.4, 0.2, 0.4 (Ex 5-10). Mean and SD?</p></div>
+      <div class="a"><p class="fx">μ = 1.2 + 0.8 + 2.0 = ⦃4⦄; ΣX²P = 16.8; σ² = 16.8 − 16 = 0.8; σ = ⦃0.894⦄</p>
+        <p>Check first: ΣP = 1 and every P between 0 and 1.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Expected value</span><p>1000 tickets at $1 for a $750 TV (Ex 5-12).</p></div>
+      <div class="a"><p class="fx">E = 749(0.001) + (−1)(0.999) = ⦃−$0.25⦄</p><p>Net gain on a win = prize − cost.</p></div></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Binomial: the three standard questions</span><p>30% of teenagers have part-time jobs; 5 are selected (Ex 5-18).</p></div>
+    <div class="a"><p>(a) exactly 3: ₅C₃(0.3)³(0.7)² = ⦃0.132⦄. (b) at least 3: 0.132 + 0.028 + 0.002 = ⦃0.162⦄. (c) at least 1: 1 − 0.7⁵ = ⦃0.832⦄ (complement). Mean np = 1.5, σ = √(5 × 0.3 × 0.7) = 1.02.</p></div></div>
+  <ar t="الفصل الخامس في سطرين">جدول X و {{P(X)}}: تحقق من الشرطين ثم {{μ = ΣXP}} و {{σ² = ΣX²P − μ²}}. وإذا كانت التجربة ذات حدين (n ثابت، ناتجان، استقلال، p ثابتة): اكتب قائمة قيم X المطلوبة أولًا، ثم القانون أو الجدول B، واستخدم المكمّل إذا كانت القائمة طويلة.</ar>
+
+  <h3>5 · Chapter 6 models: a measurement, a mean, a big n</h3>
+  <fig id="areas"/>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:24%">Type</th><th style="width:36%">Model (from the slides)</th><th>Solution</th></tr></thead><tbody>
+    <tr><td>left area</td><td>marks N(70, 12), P(X &lt; 40)</td><td>z = −2.5 → ⦃0.0062⦄</td></tr>
+    <tr><td>right area</td><td>P(X &gt; 85)</td><td>z = 1.25 → 1 − 0.8944 = ⦃0.1056⦄</td></tr>
+    <tr><td>between</td><td>P(40 &lt; X &lt; 85)</td><td>0.8944 − 0.0062 = ⦃0.8882⦄</td></tr>
+    <tr><td>inverse</td><td>lowest mark for the top 5%</td><td>area 0.95 → z = 1.645 → 70 + 1.645(12) = ⦃89.74⦄</td></tr>
+    <tr><td>how many</td><td>decibels N(120, 6), 100 concerts, below 112 (6-8)</td><td>z = −1.33 → 0.0918 × 100 = ⦃9⦄</td></tr>
+    <tr><td>find μ backwards</td><td>σ = 6, 3.75% lies left of 85 (Ex 36)</td><td>area 0.0375 → z = −1.78; (85 − μ)/6 = −1.78 → μ = ⦃95.68⦄</td></tr>
+    <tr><td>sample mean (CLT)</td><td>μ 25, σ 3, n 20, P(x̄ &gt; 26.3) (6-13)</td><td>z = 1.3/(3/√20) = 1.94 → ⦃0.0262⦄</td></tr>
+    <tr><td>normal approx.</td><td>n 200, p 0.25, P(X = 62) (6-16)</td><td>μ 50, σ 6.12; 61.5 &lt; X &lt; 62.5 → ⦃0.0094⦄</td></tr>
+  </tbody></table></div>
+  <fig id="cc"/>
+  <div class="callout trap"><span class="ct">Chapter 6 traps</span>
+    <p>• P(X = a) = 0 for a normal, but <strong>not</strong> for a binomial: that is why the approximation needs ±0.5.</p>
+    <p>• "A randomly selected student" → σ. "The mean of 20 students" → σ/√n. One word changes the answer.</p>
+    <p>• For the inverse problem the table is read <strong>backwards</strong>: look for the area inside the table, read z from the margins. For the top 5% use area 0.95, not 0.05.</p>
+    <p>• Check np ≥ 5 and nq ≥ 5 before approximating (slide exercise 7: n = 10, p = 0.6 fails since nq = 4).</p></div>
+
+  <h3>6 · Probability inside Chapters 7, 8 and 10</h3>
+  <div class="cols2">
+    <div><p><strong>Confidence level</strong> = the middle area 1 − α; each tail α/2. "95%" means the method captures μ in 95% of samples, not "95% probability μ is in this interval".</p>
+      <p><strong>α</strong> = P(Type I error) = P(reject H₀ | H₀ true). <strong>β</strong> = P(Type II error).</p></div>
+    <div><p><strong>P-value</strong> = the probability, if H₀ is true, of a test value at least as extreme as the one observed: a normal or t tail area (Ch 8).</p>
+      <p>Small P-value → the data would be rare under H₀ → reject H₀.</p></div>
+  </div>
+  <fig id="tails"/>
+
+  <h3>7 · The answer template that collects every mark</h3>
+  <div class="formula"><div class="label">Write these five lines in every probability answer</div>
+    <p>(1) <strong>Define</strong>: X = … ; distribution (binomial n, p / normal μ, σ / x̄ with σ/√n).</p>
+    <p>(2) <strong>Translate</strong>: the question as P(…) with the right inequality.</p>
+    <p>(3) <strong>Picture</strong>: a sketch with the shaded area (normal) or the list of X values (discrete).</p>
+    <p>(4) <strong>Compute</strong>: formula with numbers substituted, then the table value.</p>
+    <p>(5) <strong>Answer in words</strong>: "The probability that … is 0.0262."</p></div>
+  <ar t="نصيحة A+">المصحح يعطي درجات على الخطوات وليس على الرقم الأخير فقط. اكتب تعريف X والتوزيع، ثم الاحتمال المطلوب بالرموز، ثم الرسم، ثم التعويض، ثم الجواب بجملة. حتى لو أخطأت في الحساب تحصل على أغلب الدرجة.</ar>
+</section>

@@ -1,0 +1,887 @@
+<title>Chapters 6, 7, 8 Decision Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+span.g{text-transform:none}
+pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink-4);border-radius:3px;padding:7px 10px;margin:6px 0 8px;white-space:pre-wrap;break-inside:avoid;color:var(--fg)}
+</style><style>
+.drill td:first-child{width:3%} .drill td{vertical-align:top}
+.kv td:first-child{white-space:nowrap;font-weight:600}
+.big3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0}
+.big3 > div{border:1px solid var(--rule);border-top:4px solid var(--sec);border-radius:4px;padding:8px 10px;background:var(--surface);break-inside:avoid}
+.big3 h4{margin:0 0 4px;font-family:var(--mono);font-size:12px;color:var(--sec)}
+.big3 p{margin:0 0 4px}
+.c1{--sec:var(--ink-1)} .c2{--sec:var(--ink-2)} .c3{--sec:var(--ink-3)} .c4{--sec:var(--ink-4)}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Final exam review</p>
+  <div class="meta-strip"><span class="chip"><strong>Ch 6 · 7 · 8</strong></span><span class="chip"><strong>Which chapter?</strong></span><span class="chip"><strong>Final</strong> 29/12 · 45%</span><span class="chip"><strong>File</strong> 4 / 4</span></div>
+</header>
+<section style="--sec:var(--accent);--wash:var(--accent-wash)">
+  <div class="sec-head"><span class="sec-num">04</span>
+    <h2>Chapters 6, 7 and 8: how to tell them apart and answer each one
+      <span class="ar">الفصول 6 و 7 و 8: كيف تفرّق بينها، وكيف تتعامل مع كل سؤال</span></h2></div>
+  <p>These three chapters use the <strong>same curve, the same z and t tables and the same standard error</strong>. That is why students mix them up. The difference is never in the data; it is in <strong>what the question asks for</strong>. This file gives the decision rule, then takes one story and asks it as a Chapter 6, 7 and 8 question so you can see the difference side by side.</p>
+  <div class="big3">
+    <div class="c1"><h4>Ch 6 · PROBABILITY</h4><p><span class="g">μ</span> and <span class="g">σ</span> are <strong>known</strong>. You find an <strong>area</strong> (or a value from an area).</p><p class="fx">answer: a number between 0 and 1</p></div>
+    <div class="c2"><h4>Ch 7 · ESTIMATION</h4><p><span class="g">μ</span> (or p) is <strong>unknown</strong>. Sample data give an <strong>interval</strong> for it.</p><p class="fx">answer: lower &lt; <span class="g">μ</span> &lt; upper</p></div>
+    <div class="c3"><h4>Ch 8 · TESTING</h4><p>Someone <strong>claims</strong> a value for <span class="g">μ</span> (or p). Data decide whether to <strong>reject</strong> it.</p><p class="fx">answer: reject / do not reject + sentence</p></div>
+  </div>
+  <div class="ar-note"><span class="lbl">الفرق في جملة واحدة</span>الفصل 6: المجتمع معروف (<span class="g">μ</span> و <span class="g">σ</span>) ونسأل عن <b>احتمال</b>. الفصل 7: المجتمع مجهول ونستخدم العينة لنعطي <b>فترة</b> لـ <span class="g">μ</span>. الفصل 8: يوجد <b>ادعاء</b> عن <span class="g">μ</span> ونستخدم العينة لنقرر رفضه أو عدم رفضه. البيانات قد تكون نفسها؛ الذي يتغير هو المطلوب.</div>
+
+  <h3>1 · The decision in 10 seconds</h3>
+  <figure class="dg"><svg viewBox="0 0 820 256" style="max-width:820px" role="img" aria-label="Decision diagram: read the last sentence; probability words lead to Chapter 6, estimate words to Chapter 7, claim and evidence words to Chapter 8" xmlns="http://www.w3.org/2000/svg">
+<marker id="df-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+<rect x="260.0" y="6.0" width="300.0" height="40.0" rx="5" class="washA ln sA"/>
+<text x="410.0" y="23.0" text-anchor="middle" class="sm b tA">Read the LAST sentence of the question</text>
+<text x="410.0" y="38.0" text-anchor="middle" class="sm">what is being asked for?</text>
+<line x1="410.0" y1="46.0" x2="410.0" y2="60.0" class="ln"/>
+<line x1="140.0" y1="60.0" x2="680.0" y2="60.0" class="ln"/>
+<line x1="140.0" y1="60.0" x2="140.0" y2="76.0" class="ln" marker-end="url(#df-arr)"/>
+<line x1="410.0" y1="60.0" x2="410.0" y2="76.0" class="ln" marker-end="url(#df-arr)"/>
+<line x1="680.0" y1="60.0" x2="680.0" y2="76.0" class="ln" marker-end="url(#df-arr)"/>
+<rect x="20.0" y="78.0" width="240.0" height="56.0" rx="5" class="wash1 ln s1"/>
+<text x="140.0" y="95.0" text-anchor="middle" class="sm b t1">"find the probability"</text>
+<text x="140.0" y="110.0" text-anchor="middle" class="sm">"what percent / how many"</text>
+<text x="140.0" y="124.0" text-anchor="middle" class="sm soft">"find the value / cut-off"</text>
+<rect x="290.0" y="78.0" width="240.0" height="56.0" rx="5" class="wash2 ln s2"/>
+<text x="410.0" y="95.0" text-anchor="middle" class="sm b t2">"estimate" "confidence interval"</text>
+<text x="410.0" y="110.0" text-anchor="middle" class="sm">"between what values"</text>
+<text x="410.0" y="124.0" text-anchor="middle" class="sm soft">"how large a sample"</text>
+<rect x="560.0" y="78.0" width="240.0" height="56.0" rx="5" class="wash3 ln s3"/>
+<text x="680.0" y="95.0" text-anchor="middle" class="sm b t3">"test the claim" "at α ="</text>
+<text x="680.0" y="110.0" text-anchor="middle" class="sm">"is there enough evidence"</text>
+<text x="680.0" y="124.0" text-anchor="middle" class="sm soft">"reject? P-value?"</text>
+<text x="140.0" y="156.0" text-anchor="middle" class="sm b t1">CHAPTER 6: the answer is an AREA</text>
+<text x="410.0" y="156.0" text-anchor="middle" class="sm b t2">CHAPTER 7: the answer is an INTERVAL</text>
+<text x="680.0" y="156.0" text-anchor="middle" class="sm b t3">CHAPTER 8: the answer is a DECISION</text>
+<text x="140.0" y="176.0" text-anchor="middle" class="sm">one value X → z = (X − μ)/σ</text>
+<text x="140.0" y="192.0" text-anchor="middle" class="sm">a mean x̄ of n → z = (x̄ − μ)/(σ/√n)</text>
+<text x="140.0" y="208.0" text-anchor="middle" class="sm">binomial, large n → ±0.5, np, √npq</text>
+<text x="410.0" y="176.0" text-anchor="middle" class="sm">mean, σ known → x̄ ± z·σ/√n</text>
+<text x="410.0" y="192.0" text-anchor="middle" class="sm">mean, σ unknown → x̄ ± t·s/√n</text>
+<text x="410.0" y="208.0" text-anchor="middle" class="sm">proportion → p̂ ± z√(p̂q̂/n)</text>
+<text x="680.0" y="176.0" text-anchor="middle" class="sm">mean, σ known → z test</text>
+<text x="680.0" y="192.0" text-anchor="middle" class="sm">mean, σ unknown → t test (n − 1)</text>
+<text x="680.0" y="208.0" text-anchor="middle" class="sm">proportion → z test with p₀</text>
+<rect x="20.0" y="222.0" width="780.0" height="28.0" rx="5" class="washA ln sA"/>
+<text x="410.0" y="241.0" text-anchor="middle" class="sm b tA">Then one question inside every chapter: MEAN or PROPORTION?  and for a mean: is σ (population SD) GIVEN?</text>
+</svg><figcaption>The verb decides the chapter: a probability is an area (Ch 6), an estimate is an interval (Ch 7), a claim needs a decision (Ch 8). Inside each chapter the same two questions pick the formula.<span class="ar">الفعل في آخر جملة يحدد الفصل: الاحتمال مساحة وهو الفصل السادس، والتقدير فترة وهو الفصل السابع، والادعاء يحتاج قرارًا وهو الفصل الثامن. وداخل كل فصل نفس السؤالين: متوسط أم نسبة؟ وهل <span class="g">σ</span> معطاة؟</span></figcaption></figure>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:28%">Clue in the question</th><th style="width:14%">Chapter</th><th>What it tells you</th></tr></thead><tbody>
+    <tr><td>"find the probability", "what percent", "how many of the 100"</td><td>6</td><td>an area under the normal curve</td></tr>
+    <tr><td>"a randomly selected …" (one item)</td><td>6-1/6-2</td><td>z = (X − <span class="g">μ</span>)/<span class="g">σ</span></td></tr>
+    <tr><td>"a sample of n … the <strong>mean</strong> …" with <span class="g">μ</span> given</td><td>6-3</td><td>z = (x̄ − <span class="g">μ</span>)/(<span class="g">σ</span>/√n)</td></tr>
+    <tr><td>"top 5%", "minimum score", "cut-off"</td><td>6 (inverse)</td><td>X = <span class="g">μ</span> + z<span class="g">σ</span></td></tr>
+    <tr><td>binomial words with a large n (200, 400 people)</td><td>6-4</td><td>np, √npq, ±0.5</td></tr>
+    <tr><td>"is the data approximately normal?", "Pearson coefficient"</td><td>6-2</td><td>PC = 3(x̄ − median)/s</td></tr>
+    <tr><td>"estimate", "find the 95% confidence interval", "true mean is between"</td><td>7</td><td>estimate ± E</td></tr>
+    <tr><td>"how large a sample", "within E of the true mean"</td><td>7</td><td>n = (z<span class="g">σ</span>/E)², round up</td></tr>
+    <tr><td>"claim", "test", "at α = …", "is there enough evidence", "P-value"</td><td>8</td><td>five steps, a decision</td></tr>
+    <tr><td><span class="g">μ</span> is unknown and no claim is made</td><td>7</td><td>you cannot test without a claim</td></tr>
+  </tbody></table></div>
+
+  <h3>2 · One story, asked four ways</h3>
+  <p><strong>Story.</strong> Daily time SQU students spend on Moodle is normally distributed with <span class="g">μ</span> = 52 minutes and <span class="g">σ</span> = 10. A sample of n = 25 students gives x̄ = 55 minutes.</p>
+  <figure class="dg"><svg viewBox="0 0 830 190" style="max-width:830px" role="img" aria-label="Three normal curves for the same data: a shaded tail area for Chapter 6, a shaded middle interval for Chapter 7, a shaded rejection region for Chapter 8" xmlns="http://www.w3.org/2000/svg">
+<polygon points="193.8,150.0 193.8,118.8 195.5,121.0 197.2,123.1 198.9,125.1 200.6,127.0 202.3,128.8 204.0,130.5 205.8,132.1 207.5,133.6 209.2,135.0 210.9,136.3 212.6,137.6 214.3,138.7 216.0,139.8 217.7,140.8 219.4,141.7 221.1,142.5 222.8,143.3 224.5,144.0 226.2,144.6 227.9,145.2 229.6,145.8 231.3,146.2 233.0,146.7 234.7,147.1 236.4,147.4 238.1,147.7 239.8,148.0 241.5,148.2 243.3,148.5 245.0,148.7 246.7,148.8 248.4,149.0 250.1,149.1 251.8,149.2 253.5,149.4 255.2,149.4 256.9,149.5 258.6,149.6 260.3,149.7 262.0,149.7 262.0,150.0" class="f1"/>
+<polyline points="18.0,149.7 20.0,149.6 22.1,149.6 24.1,149.5 26.1,149.4 28.2,149.3 30.2,149.1 32.2,148.9 34.3,148.8 36.3,148.5 38.3,148.3 40.4,148.0 42.4,147.6 44.4,147.2 46.5,146.8 48.5,146.3 50.5,145.7 52.6,145.1 54.6,144.3 56.6,143.5 58.7,142.6 60.7,141.6 62.7,140.6 64.8,139.3 66.8,138.0 68.8,136.6 70.9,135.0 72.9,133.3 74.9,131.5 77.0,129.5 79.0,127.4 81.0,125.1 83.1,122.7 85.1,120.2 87.1,117.6 89.2,114.8 91.2,111.9 93.2,108.9 95.3,105.9 97.3,102.7 99.3,99.5 101.4,96.2 103.4,92.9 105.4,89.6 107.5,86.4 109.5,83.1 111.5,79.9 113.6,76.8 115.6,73.8 117.6,71.0 119.7,68.2 121.7,65.7 123.7,63.4 125.8,61.3 127.8,59.4 129.8,57.8 131.9,56.4 133.9,55.4 135.9,54.6 138.0,54.2 140.0,54.0 142.0,54.2 144.1,54.6 146.1,55.4 148.1,56.4 150.2,57.8 152.2,59.4 154.2,61.3 156.3,63.4 158.3,65.7 160.3,68.2 162.4,71.0 164.4,73.8 166.4,76.8 168.5,79.9 170.5,83.1 172.5,86.4 174.6,89.6 176.6,92.9 178.6,96.2 180.7,99.5 182.7,102.7 184.7,105.9 186.8,108.9 188.8,111.9 190.8,114.8 192.9,117.6 194.9,120.2 196.9,122.7 199.0,125.1 201.0,127.4 203.0,129.5 205.1,131.5 207.1,133.3 209.1,135.0 211.2,136.6 213.2,138.0 215.2,139.3 217.3,140.6 219.3,141.6 221.3,142.6 223.4,143.5 225.4,144.3 227.4,145.1 229.5,145.7 231.5,146.3 233.5,146.8 235.6,147.2 237.6,147.6 239.6,148.0 241.7,148.3 243.7,148.5 245.7,148.8 247.8,148.9 249.8,149.1 251.8,149.3 253.9,149.4 255.9,149.5 257.9,149.6 260.0,149.6 262.0,149.7" class="ln thick"/>
+<line x1="14.0" y1="150.0" x2="266.0" y2="150.0" class="ln"/>
+<text x="140.0" y="18.0" text-anchor="middle" class="sm b t1">Ch 6-3 · P(x̄ > 55) = area</text>
+<text x="140.0" y="34.0" text-anchor="middle" class="sm b">z = 1.5 → 0.0668</text>
+<line x1="140.0" y1="150.0" x2="140.0" y2="155.0" class="ln"/>
+<text x="140.0" y="167.0" text-anchor="middle" class="sm">μ = 52</text>
+<line x1="193.8" y1="112.8" x2="193.8" y2="155.0" class="ln s1"/>
+<text x="193.8" y="167.0" text-anchor="middle" class="sm b t1">55</text>
+<text x="140.0" y="181.0" text-anchor="middle" class="sm soft">centre = μ, spread = σ/√n = 2</text>
+<polygon points="341.7,150.0 341.7,135.9 345.2,133.0 348.7,129.7 352.2,126.0 355.7,121.9 359.3,117.4 362.8,112.5 366.3,107.4 369.8,101.9 373.3,96.3 376.8,90.6 380.4,84.9 383.9,79.4 387.4,74.1 390.9,69.2 394.4,64.9 397.9,61.1 401.5,58.1 405.0,55.8 408.5,54.5 412.0,54.0 415.5,54.5 419.0,55.8 422.5,58.1 426.1,61.1 429.6,64.9 433.1,69.2 436.6,74.1 440.1,79.4 443.6,84.9 447.2,90.6 450.7,96.3 454.2,101.9 457.7,107.4 461.2,112.5 464.7,117.4 468.3,121.9 471.8,126.0 475.3,129.7 478.8,133.0 482.3,135.9 482.3,150.0" class="f2"/>
+<polyline points="290.0,149.7 292.0,149.6 294.1,149.6 296.1,149.5 298.1,149.4 300.2,149.3 302.2,149.1 304.2,148.9 306.3,148.8 308.3,148.5 310.3,148.3 312.4,148.0 314.4,147.6 316.4,147.2 318.5,146.8 320.5,146.3 322.5,145.7 324.6,145.1 326.6,144.3 328.6,143.5 330.7,142.6 332.7,141.6 334.7,140.6 336.8,139.3 338.8,138.0 340.8,136.6 342.9,135.0 344.9,133.3 346.9,131.5 349.0,129.5 351.0,127.4 353.0,125.1 355.1,122.7 357.1,120.2 359.1,117.6 361.2,114.8 363.2,111.9 365.2,108.9 367.3,105.9 369.3,102.7 371.3,99.5 373.4,96.2 375.4,92.9 377.4,89.6 379.5,86.4 381.5,83.1 383.5,79.9 385.6,76.8 387.6,73.8 389.6,71.0 391.7,68.2 393.7,65.7 395.7,63.4 397.8,61.3 399.8,59.4 401.8,57.8 403.9,56.4 405.9,55.4 407.9,54.6 410.0,54.2 412.0,54.0 414.0,54.2 416.1,54.6 418.1,55.4 420.1,56.4 422.2,57.8 424.2,59.4 426.2,61.3 428.3,63.4 430.3,65.7 432.3,68.2 434.4,71.0 436.4,73.8 438.4,76.8 440.5,79.9 442.5,83.1 444.5,86.4 446.6,89.6 448.6,92.9 450.6,96.2 452.7,99.5 454.7,102.7 456.7,105.9 458.8,108.9 460.8,111.9 462.8,114.8 464.9,117.6 466.9,120.2 468.9,122.7 471.0,125.1 473.0,127.4 475.0,129.5 477.1,131.5 479.1,133.3 481.1,135.0 483.2,136.6 485.2,138.0 487.2,139.3 489.3,140.6 491.3,141.6 493.3,142.6 495.4,143.5 497.4,144.3 499.4,145.1 501.5,145.7 503.5,146.3 505.5,146.8 507.6,147.2 509.6,147.6 511.6,148.0 513.7,148.3 515.7,148.5 517.7,148.8 519.8,148.9 521.8,149.1 523.8,149.3 525.9,149.4 527.9,149.5 529.9,149.6 532.0,149.6 534.0,149.7" class="ln thick"/>
+<line x1="286.0" y1="150.0" x2="538.0" y2="150.0" class="ln"/>
+<text x="412.0" y="18.0" text-anchor="middle" class="sm b t2">Ch 7 · 95% CI for μ</text>
+<text x="412.0" y="34.0" text-anchor="middle" class="sm b">51.08 < μ < 58.92</text>
+<line x1="412.0" y1="54.0" x2="412.0" y2="155.0" class="ln s2"/>
+<text x="412.0" y="167.0" text-anchor="middle" class="sm b t2">x̄ = 55</text>
+<text x="341.7" y="167.0" text-anchor="middle" class="sm">51.08</text>
+<text x="482.3" y="167.0" text-anchor="middle" class="sm">58.92</text>
+<text x="412.0" y="181.0" text-anchor="middle" class="sm soft">centre = x̄, half-width E = 1.96 × 2 = 3.92</text>
+<polygon points="743.2,150.0 743.2,125.4 744.8,127.1 746.3,128.8 747.9,130.4 749.5,131.8 751.1,133.3 752.6,134.6 754.2,135.8 755.8,137.0 757.3,138.1 758.9,139.1 760.5,140.1 762.0,141.0 763.6,141.8 765.2,142.6 766.8,143.3 768.3,143.9 769.9,144.5 771.5,145.1 773.0,145.6 774.6,146.0 776.2,146.5 777.7,146.8 779.3,147.2 780.9,147.5 782.5,147.8 784.0,148.0 785.6,148.3 787.2,148.5 788.7,148.6 790.3,148.8 791.9,149.0 793.4,149.1 795.0,149.2 796.6,149.3 798.2,149.4 799.7,149.5 801.3,149.5 802.9,149.6 804.4,149.7 806.0,149.7 806.0,150.0" class="f3"/>
+<polyline points="562.0,149.7 564.0,149.6 566.1,149.6 568.1,149.5 570.1,149.4 572.2,149.3 574.2,149.1 576.2,148.9 578.3,148.8 580.3,148.5 582.3,148.3 584.4,148.0 586.4,147.6 588.4,147.2 590.5,146.8 592.5,146.3 594.5,145.7 596.6,145.1 598.6,144.3 600.6,143.5 602.7,142.6 604.7,141.6 606.7,140.6 608.8,139.3 610.8,138.0 612.8,136.6 614.9,135.0 616.9,133.3 618.9,131.5 621.0,129.5 623.0,127.4 625.0,125.1 627.1,122.7 629.1,120.2 631.1,117.6 633.2,114.8 635.2,111.9 637.2,108.9 639.3,105.9 641.3,102.7 643.3,99.5 645.4,96.2 647.4,92.9 649.4,89.6 651.5,86.4 653.5,83.1 655.5,79.9 657.6,76.8 659.6,73.8 661.6,71.0 663.7,68.2 665.7,65.7 667.7,63.4 669.8,61.3 671.8,59.4 673.8,57.8 675.9,56.4 677.9,55.4 679.9,54.6 682.0,54.2 684.0,54.0 686.0,54.2 688.1,54.6 690.1,55.4 692.1,56.4 694.2,57.8 696.2,59.4 698.2,61.3 700.3,63.4 702.3,65.7 704.3,68.2 706.4,71.0 708.4,73.8 710.4,76.8 712.5,79.9 714.5,83.1 716.5,86.4 718.6,89.6 720.6,92.9 722.6,96.2 724.7,99.5 726.7,102.7 728.7,105.9 730.8,108.9 732.8,111.9 734.8,114.8 736.9,117.6 738.9,120.2 740.9,122.7 743.0,125.1 745.0,127.4 747.0,129.5 749.1,131.5 751.1,133.3 753.1,135.0 755.2,136.6 757.2,138.0 759.2,139.3 761.3,140.6 763.3,141.6 765.3,142.6 767.4,143.5 769.4,144.3 771.4,145.1 773.5,145.7 775.5,146.3 777.5,146.8 779.6,147.2 781.6,147.6 783.6,148.0 785.7,148.3 787.7,148.5 789.7,148.8 791.8,148.9 793.8,149.1 795.8,149.3 797.9,149.4 799.9,149.5 801.9,149.6 804.0,149.6 806.0,149.7" class="ln thick"/>
+<line x1="558.0" y1="150.0" x2="810.0" y2="150.0" class="ln"/>
+<text x="684.0" y="18.0" text-anchor="middle" class="sm b t3">Ch 8 · H₁: μ > 52, α = 0.05</text>
+<text x="684.0" y="34.0" text-anchor="middle" class="sm b">z = 1.5 < 1.65 → do not reject</text>
+<line x1="684.0" y1="150.0" x2="684.0" y2="155.0" class="ln"/>
+<text x="684.0" y="167.0" text-anchor="middle" class="sm">0</text>
+<line x1="743.2" y1="117.4" x2="743.2" y2="155.0" class="ln s3"/>
+<text x="757.2" y="167.0" text-anchor="middle" class="sm b t3">1.65</text>
+<line x1="737.8" y1="118.8" x2="737.8" y2="150.0" class="dash"/>
+<line x1="737.8" y1="118.8" x2="766.5" y2="88.0" class="ln-soft"/>
+<text x="769.5" y="86.0" text-anchor="start" class="sm b">z₀ = 1.5</text>
+<text x="684.0" y="181.0" text-anchor="middle" class="sm soft">centre = 0 (H₀ true), shaded = rejection region</text>
+</svg><figcaption>One story (<span class="g">μ</span> = 52, <span class="g">σ</span> = 10, n = 25, x̄ = 55) asked three ways. Same curve, same standard error 2, three different questions: an area, an interval, a decision.<span class="ar">قصة واحدة <span dir="ltr" style="white-space:nowrap">(<span class="g">μ</span> = 52</span> و <span dir="ltr" style="white-space:nowrap"><span class="g">σ</span> = 10</span> و <span dir="ltr" style="white-space:nowrap">n = 25</span> و x̄ = <span dir="ltr" style="white-space:nowrap">55)</span> بثلاث طرق: نفس المنحنى ونفس الخطأ المعياري 2، لكن السؤال مرة مساحة، ومرة فترة، ومرة قرار.</span></figcaption></figure>
+  <div class="ex"><div class="q"><span class="tag">Ch 6-1 · one student</span><p>Find the probability that a randomly selected student spends more than 60 minutes.</p></div>
+    <div class="a"><p class="fx">z = (60 − 52)/10 = 0.80 → P(X &gt; 60) = 1 − 0.7881 = <span class="ans">0.2119</span></p><p>About 21% of students spend more than an hour on Moodle.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Ch 6-3 · the mean of 25</span><p>Find the probability that the mean of a sample of 25 students is more than 55 minutes.</p></div>
+    <div class="a"><p class="fx"><span class="g">σ</span>ₓ̄ = 10/√25 = 2 → z = (55 − 52)/2 = 1.50 → P(x̄ &gt; 55) = 1 − 0.9332 = <span class="ans">0.0668</span></p><p>Same <span class="g">μ</span> and <span class="g">σ</span>, but the mean of 25 varies 5 times less than one value, so 55 is far rarer for a mean.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Ch 7-1 · estimate <span class="g">μ</span></span><p>Now suppose <span class="g">μ</span> is unknown. Use the sample (n = 25, x̄ = 55, <span class="g">σ</span> = 10) to find a 95% confidence interval for the mean time.</p></div>
+    <div class="a"><p class="fx">E = 1.96 × 10/√25 = 3.92 → 55 ± 3.92 → <span class="ans">51.08 &lt; <span class="g">μ</span> &lt; 58.92</span></p><p>We are 95% confident that the mean daily Moodle time of all SQU students is between 51.08 and 58.92 minutes. For E = 3 you would need n = (1.96 × 10/3)² = 42.7 → <span class="ans">43</span> students.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Ch 8-2 · test a claim</span><p>A lecturer claims students now spend <strong>more than</strong> 52 minutes. At α = 0.05, test the claim with the sample.</p></div>
+    <div class="a"><p>Step 1: H₀: <span class="g">μ</span> = 52, H₁: <span class="g">μ</span> &gt; 52 (claim). Step 2: right tail, α = 0.05 → C.V. = 1.65. Step 3: z = (55 − 52)/(10/√25) = 1.50.</p>
+      <p>Step 4: 1.50 &lt; 1.65 → <span class="ans">do not reject H₀</span>. P-value = 0.0668 &gt; 0.05 agrees. Step 5: There is not enough evidence to support the claim that the mean is more than 52 minutes.</p></div></div>
+  <div class="callout tip"><span class="ct">What changed and what did not</span>
+    <p>All four use the curve; three use the same SE = 2. Ch 6-3 centres on the <strong>known <span class="g">μ</span></strong> and finds an area. Ch 7 centres on <strong>x̄</strong> and builds an interval. Ch 8 centres on the <strong>claimed <span class="g">μ</span>₀</strong> and asks if x̄ is too far away. Note the link: the interval 51.08–58.92 contains 52, and a two-tailed test at α = 0.05 would not reject <span class="g">μ</span> = 52 either.</p></div>
+  <div class="ar-note"><span class="lbl">لاحظ الربط</span>نفس الخطأ المعياري <span class="v" dir="ltr"><span class="g">σ</span>/√n = 2</span> في ثلاثة أسئلة. في الفصل 6 المركز هو <span class="g">μ</span> المعروف، وفي الفصل 7 المركز هو <span class="v" dir="ltr">x̄</span>، وفي الفصل 8 المركز هو القيمة المدعاة <span class="g">μ</span>₀. وإذا كانت فترة الثقة 95% تحتوي <span class="g">μ</span>₀ فإن اختبار الطرفين عند 0.05 لا يرفض H₀.</div>
+
+  <h3>3 · The same story when <span class="g">σ</span> is unknown, and for a proportion</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:18%">Version</th><th>Ch 6 (probability)</th><th>Ch 7 (interval)</th><th>Ch 8 (test)</th></tr></thead><tbody>
+    <tr><td><strong><span class="g">σ</span> known</strong><br><span class="g">σ</span> = 10</td><td>z = (x̄ − <span class="g">μ</span>)/(<span class="g">σ</span>/√n)<br>P(x̄ &gt; 55) = 0.0668</td><td>x̄ ± 1.96·<span class="g">σ</span>/√n<br>51.08 to 58.92</td><td>z = 1.50 vs 1.65<br>do not reject</td></tr>
+    <tr><td><strong><span class="g">σ</span> unknown</strong><br>sample s = 10</td><td>(not asked in Ch 6: probability needs a known population)</td><td>t = 2.064 (d.f. 24)<br>55 ± 4.13 → 50.87 to 59.13</td><td>t = 1.50 vs 1.711 (d.f. 24)<br>do not reject</td></tr>
+    <tr><td><strong>proportion</strong><br>14 of 40 use Moodle &gt; 1 h</td><td>if p = 0.5: P(X ≤ 14), <span class="g">μ</span> 20, <span class="g">σ</span> 3.16 → z = −1.74 → 0.0409</td><td>p̂ = 0.35 ± 1.96√(0.35·0.65/40)<br>0.202 to 0.498</td><td>claim p &lt; 0.5: z = (0.35 − 0.5)/√(0.25/40) = −1.90 &lt; −1.65<br>reject → support the claim</td></tr>
+  </tbody></table></div>
+  <div class="cols2">
+    <div class="callout trap" style="margin:0"><span class="ct">z or t? Only one question decides</span>
+      <p>Is the <strong>population</strong> standard deviation <span class="g">σ</span> given? Yes → z. No, only the sample s (or raw data) → t with d.f. = n − 1.</p>
+      <p>It does <strong>not</strong> depend on n. A large n with s still uses t (Table F's last row is close to z).</p>
+      <p>Words for <span class="g">σ</span>: "population SD", "known to be", "from previous studies". Words for s: "sample SD", "the sample had a standard deviation of".</p></div>
+    <div class="callout trap" style="margin:0"><span class="ct">Proportion: three different roots</span>
+      <p>6-4 (a count X): <span class="g">σ</span> = √(npq) with the population p.</p>
+      <p>7-3 (interval): √(p̂q̂/n) with the <strong>sample</strong> p̂.</p>
+      <p>8-4 (test): √(p₀q₀/n) with the <strong>claimed</strong> p₀.</p>
+      <p>"36%" → p̂ = 0.36 in a CI; "the claim is 36%" → p₀ = 0.36 in a test.</p></div>
+  </div>
+
+  <h3>4 · Chapter 8 in depth: the part that loses most marks</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Writing H₀ and H₁ from the words of the claim</caption>
+    <thead><tr><th>The claim says <span class="g">μ</span> (or p) …</th><th>Symbol</th><th>H₀</th><th>H₁</th><th>Claim is</th><th>Tail</th></tr></thead><tbody>
+    <tr><td>is, equals, is still</td><td>=</td><td class="fx"><span class="g">μ</span> = k</td><td class="fx"><span class="g">μ</span> ≠ k</td><td>H₀</td><td>two</td></tr>
+    <tr><td>is different from, has changed</td><td>≠</td><td class="fx"><span class="g">μ</span> = k</td><td class="fx"><span class="g">μ</span> ≠ k</td><td>H₁</td><td>two</td></tr>
+    <tr><td>is more than, exceeds, is greater</td><td>&gt;</td><td class="fx"><span class="g">μ</span> = k (≤)</td><td class="fx"><span class="g">μ</span> &gt; k</td><td>H₁</td><td>right</td></tr>
+    <tr><td>is at least, no less than</td><td>≥</td><td class="fx"><span class="g">μ</span> = k (≥)</td><td class="fx"><span class="g">μ</span> &lt; k</td><td>H₀</td><td>left</td></tr>
+    <tr><td>is less than, below, lower</td><td>&lt;</td><td class="fx"><span class="g">μ</span> = k (≥)</td><td class="fx"><span class="g">μ</span> &lt; k</td><td>H₁</td><td>left</td></tr>
+    <tr><td>is at most, no more than</td><td>≤</td><td class="fx"><span class="g">μ</span> = k (≤)</td><td class="fx"><span class="g">μ</span> &gt; k</td><td>H₀</td><td>right</td></tr>
+  </tbody></table></div>
+  <p>The tail always follows <strong>H₁</strong>, never the claim. Slide 8-19: "at least 77% oppose" → H₀: p = 0.77 (claim), H₁: p &lt; 0.77 → left tail.</p>
+  <figure class="dg"><svg viewBox="0 0 830 148" style="max-width:830px" role="img" aria-label="Three curves with rejection regions: right tail, left tail and both tails, with the matching P-value rule" xmlns="http://www.w3.org/2000/svg">
+<polygon points="199.2,118.0 199.2,99.0 200.8,100.4 202.3,101.6 203.9,102.9 205.5,104.0 207.1,105.1 208.6,106.1 210.2,107.1 211.8,108.0 213.3,108.8 214.9,109.6 216.5,110.4 218.0,111.0 219.6,111.7 221.2,112.3 222.8,112.8 224.3,113.3 225.9,113.8 227.5,114.2 229.0,114.6 230.6,114.9 232.2,115.3 233.7,115.6 235.3,115.8 236.9,116.1 238.5,116.3 240.0,116.5 241.6,116.7 243.2,116.8 244.7,117.0 246.3,117.1 247.9,117.2 249.4,117.3 251.0,117.4 252.6,117.5 254.2,117.5 255.7,117.6 257.3,117.6 258.9,117.7 260.4,117.7 262.0,117.8 262.0,118.0" class="f3"/>
+<polyline points="18.0,117.8 20.0,117.7 22.1,117.7 24.1,117.6 26.1,117.5 28.2,117.4 30.2,117.3 32.2,117.2 34.3,117.0 36.3,116.9 38.3,116.7 40.4,116.4 42.4,116.2 44.4,115.9 46.5,115.5 48.5,115.1 50.5,114.7 52.6,114.2 54.6,113.6 56.6,113.0 58.7,112.3 60.7,111.6 62.7,110.7 64.8,109.8 66.8,108.8 68.8,107.6 70.9,106.4 72.9,105.1 74.9,103.7 77.0,102.2 79.0,100.6 81.0,98.8 83.1,97.0 85.1,95.0 87.1,93.0 89.2,90.9 91.2,88.7 93.2,86.4 95.3,84.0 97.3,81.5 99.3,79.1 101.4,76.6 103.4,74.0 105.4,71.5 107.5,68.9 109.5,66.4 111.5,64.0 113.6,61.6 115.6,59.3 117.6,57.1 119.7,55.0 121.7,53.0 123.7,51.2 125.8,49.6 127.8,48.2 129.8,46.9 131.9,45.9 133.9,45.1 135.9,44.5 138.0,44.1 140.0,44.0 142.0,44.1 144.1,44.5 146.1,45.1 148.1,45.9 150.2,46.9 152.2,48.2 154.2,49.6 156.3,51.2 158.3,53.0 160.3,55.0 162.4,57.1 164.4,59.3 166.4,61.6 168.5,64.0 170.5,66.4 172.5,68.9 174.6,71.5 176.6,74.0 178.6,76.6 180.7,79.1 182.7,81.5 184.7,84.0 186.8,86.4 188.8,88.7 190.8,90.9 192.9,93.0 194.9,95.0 196.9,97.0 199.0,98.8 201.0,100.6 203.0,102.2 205.1,103.7 207.1,105.1 209.1,106.4 211.2,107.6 213.2,108.8 215.2,109.8 217.3,110.7 219.3,111.6 221.3,112.3 223.4,113.0 225.4,113.6 227.4,114.2 229.5,114.7 231.5,115.1 233.5,115.5 235.6,115.9 237.6,116.2 239.6,116.4 241.7,116.7 243.7,116.9 245.7,117.0 247.8,117.2 249.8,117.3 251.8,117.4 253.9,117.5 255.9,117.6 257.9,117.7 260.0,117.7 262.0,117.8" class="ln thick"/>
+<line x1="14.0" y1="118.0" x2="266.0" y2="118.0" class="ln"/>
+<text x="140.0" y="16.0" text-anchor="middle" class="sm b t3">right-tailed</text>
+<text x="140.0" y="32.0" text-anchor="middle" class="sm b">H₁: μ > μ₀</text>
+<text x="140.0" y="138.0" text-anchor="middle" class="sm">P-value = P(Z > z₀)</text>
+<polygon points="290.0,118.0 290.0,117.8 291.6,117.7 293.1,117.7 294.7,117.6 296.3,117.6 297.8,117.5 299.4,117.5 301.0,117.4 302.6,117.3 304.1,117.2 305.7,117.1 307.3,117.0 308.8,116.8 310.4,116.7 312.0,116.5 313.5,116.3 315.1,116.1 316.7,115.8 318.3,115.6 319.8,115.3 321.4,114.9 323.0,114.6 324.5,114.2 326.1,113.8 327.7,113.3 329.2,112.8 330.8,112.3 332.4,111.7 334.0,111.0 335.5,110.4 337.1,109.6 338.7,108.8 340.2,108.0 341.8,107.1 343.4,106.1 344.9,105.1 346.5,104.0 348.1,102.9 349.7,101.6 351.2,100.4 352.8,99.0 352.8,118.0" class="f3"/>
+<polyline points="290.0,117.8 292.0,117.7 294.1,117.7 296.1,117.6 298.1,117.5 300.2,117.4 302.2,117.3 304.2,117.2 306.3,117.0 308.3,116.9 310.3,116.7 312.4,116.4 314.4,116.2 316.4,115.9 318.5,115.5 320.5,115.1 322.5,114.7 324.6,114.2 326.6,113.6 328.6,113.0 330.7,112.3 332.7,111.6 334.7,110.7 336.8,109.8 338.8,108.8 340.8,107.6 342.9,106.4 344.9,105.1 346.9,103.7 349.0,102.2 351.0,100.6 353.0,98.8 355.1,97.0 357.1,95.0 359.1,93.0 361.2,90.9 363.2,88.7 365.2,86.4 367.3,84.0 369.3,81.5 371.3,79.1 373.4,76.6 375.4,74.0 377.4,71.5 379.5,68.9 381.5,66.4 383.5,64.0 385.6,61.6 387.6,59.3 389.6,57.1 391.7,55.0 393.7,53.0 395.7,51.2 397.8,49.6 399.8,48.2 401.8,46.9 403.9,45.9 405.9,45.1 407.9,44.5 410.0,44.1 412.0,44.0 414.0,44.1 416.1,44.5 418.1,45.1 420.1,45.9 422.2,46.9 424.2,48.2 426.2,49.6 428.3,51.2 430.3,53.0 432.3,55.0 434.4,57.1 436.4,59.3 438.4,61.6 440.5,64.0 442.5,66.4 444.5,68.9 446.6,71.5 448.6,74.0 450.6,76.6 452.7,79.1 454.7,81.5 456.7,84.0 458.8,86.4 460.8,88.7 462.8,90.9 464.9,93.0 466.9,95.0 468.9,97.0 471.0,98.8 473.0,100.6 475.0,102.2 477.1,103.7 479.1,105.1 481.1,106.4 483.2,107.6 485.2,108.8 487.2,109.8 489.3,110.7 491.3,111.6 493.3,112.3 495.4,113.0 497.4,113.6 499.4,114.2 501.5,114.7 503.5,115.1 505.5,115.5 507.6,115.9 509.6,116.2 511.6,116.4 513.7,116.7 515.7,116.9 517.7,117.0 519.8,117.2 521.8,117.3 523.8,117.4 525.9,117.5 527.9,117.6 529.9,117.7 532.0,117.7 534.0,117.8" class="ln thick"/>
+<line x1="286.0" y1="118.0" x2="538.0" y2="118.0" class="ln"/>
+<text x="412.0" y="16.0" text-anchor="middle" class="sm b t3">left-tailed</text>
+<text x="412.0" y="32.0" text-anchor="middle" class="sm b">H₁: μ < μ₀</text>
+<text x="412.0" y="138.0" text-anchor="middle" class="sm">P-value = P(Z < z₀)</text>
+<polygon points="754.3,118.0 754.3,107.2 755.6,107.9 756.9,108.6 758.2,109.3 759.5,109.9 760.8,110.5 762.1,111.1 763.4,111.6 764.7,112.1 766.0,112.5 767.2,113.0 768.5,113.4 769.8,113.8 771.1,114.1 772.4,114.4 773.7,114.7 775.0,115.0 776.3,115.3 777.6,115.5 778.9,115.8 780.2,116.0 781.5,116.1 782.7,116.3 784.0,116.5 785.3,116.6 786.6,116.8 787.9,116.9 789.2,117.0 790.5,117.1 791.8,117.2 793.1,117.3 794.4,117.3 795.7,117.4 797.0,117.5 798.2,117.5 799.5,117.6 800.8,117.6 802.1,117.7 803.4,117.7 804.7,117.7 806.0,117.8 806.0,118.0" class="f3"/>
+<polygon points="562.0,118.0 562.0,117.8 563.3,117.7 564.6,117.7 565.9,117.7 567.2,117.6 568.5,117.6 569.8,117.5 571.0,117.5 572.3,117.4 573.6,117.3 574.9,117.3 576.2,117.2 577.5,117.1 578.8,117.0 580.1,116.9 581.4,116.8 582.7,116.6 584.0,116.5 585.3,116.3 586.5,116.1 587.8,116.0 589.1,115.8 590.4,115.5 591.7,115.3 593.0,115.0 594.3,114.7 595.6,114.4 596.9,114.1 598.2,113.8 599.5,113.4 600.8,113.0 602.0,112.5 603.3,112.1 604.6,111.6 605.9,111.1 607.2,110.5 608.5,109.9 609.8,109.3 611.1,108.6 612.4,107.9 613.7,107.2 613.7,118.0" class="f3"/>
+<polyline points="562.0,117.8 564.0,117.7 566.1,117.7 568.1,117.6 570.1,117.5 572.2,117.4 574.2,117.3 576.2,117.2 578.3,117.0 580.3,116.9 582.3,116.7 584.4,116.4 586.4,116.2 588.4,115.9 590.5,115.5 592.5,115.1 594.5,114.7 596.6,114.2 598.6,113.6 600.6,113.0 602.7,112.3 604.7,111.6 606.7,110.7 608.8,109.8 610.8,108.8 612.8,107.6 614.9,106.4 616.9,105.1 618.9,103.7 621.0,102.2 623.0,100.6 625.0,98.8 627.1,97.0 629.1,95.0 631.1,93.0 633.2,90.9 635.2,88.7 637.2,86.4 639.3,84.0 641.3,81.5 643.3,79.1 645.4,76.6 647.4,74.0 649.4,71.5 651.5,68.9 653.5,66.4 655.5,64.0 657.6,61.6 659.6,59.3 661.6,57.1 663.7,55.0 665.7,53.0 667.7,51.2 669.8,49.6 671.8,48.2 673.8,46.9 675.9,45.9 677.9,45.1 679.9,44.5 682.0,44.1 684.0,44.0 686.0,44.1 688.1,44.5 690.1,45.1 692.1,45.9 694.2,46.9 696.2,48.2 698.2,49.6 700.3,51.2 702.3,53.0 704.3,55.0 706.4,57.1 708.4,59.3 710.4,61.6 712.5,64.0 714.5,66.4 716.5,68.9 718.6,71.5 720.6,74.0 722.6,76.6 724.7,79.1 726.7,81.5 728.7,84.0 730.8,86.4 732.8,88.7 734.8,90.9 736.9,93.0 738.9,95.0 740.9,97.0 743.0,98.8 745.0,100.6 747.0,102.2 749.1,103.7 751.1,105.1 753.1,106.4 755.2,107.6 757.2,108.8 759.2,109.8 761.3,110.7 763.3,111.6 765.3,112.3 767.4,113.0 769.4,113.6 771.4,114.2 773.5,114.7 775.5,115.1 777.5,115.5 779.6,115.9 781.6,116.2 783.6,116.4 785.7,116.7 787.7,116.9 789.7,117.0 791.8,117.2 793.8,117.3 795.8,117.4 797.9,117.5 799.9,117.6 801.9,117.7 804.0,117.7 806.0,117.8" class="ln thick"/>
+<line x1="558.0" y1="118.0" x2="810.0" y2="118.0" class="ln"/>
+<text x="684.0" y="16.0" text-anchor="middle" class="sm b t3">two-tailed</text>
+<text x="684.0" y="32.0" text-anchor="middle" class="sm b">H₁: μ ≠ μ₀</text>
+<text x="684.0" y="138.0" text-anchor="middle" class="sm">P-value = 2·P(Z > |z₀|)</text>
+</svg><figcaption>H₁ points to the rejection region: > right, < left, ≠ both tails (α/2 each). The P-value is the area beyond the test value in the same direction; two-tailed doubles it.<span class="ar">الفرضية البديلة H₁ تشير إلى منطقة الرفض: > يمين، < يسار، ≠ الطرفين (α/2 لكل طرف). والقيمة الاحتمالية هي المساحة بعد قيمة الاختبار في نفس الاتجاه، وفي الطرفين نضاعفها.</span></figcaption></figure>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Method I (traditional)</div>
+      <p>1. H₀, H₁, claim · 2. critical value(s) · 3. test value · 4. reject if the test value is in the critical region · 5. summarise.</p>
+      <p class="fx">z: one tail 0.10 → 1.28 · 0.05 → 1.65 · 0.01 → 2.33</p>
+      <p class="fx">z: two tails 0.10 → ±1.65 · 0.05 → ±1.96 · 0.01 → ±2.58</p>
+      <p class="fx">t: Table F, d.f. = n − 1, "one tail" or "two tails" row</p></div>
+    <div class="formula" style="margin:0"><div class="label">Method II (P-value)</div>
+      <p>1. H₀, H₁, claim · 2. test value · 3. P-value · 4. reject if P-value ≤ α · 5. summarise.</p>
+      <p class="fx">z: P-value from Table E (×2 for two tails)</p>
+      <p class="fx">t: bracket it in Table F's row</p>
+      <p>Ex 8-15: t = 2.983, d.f. 5, two-tailed: between 2.571 and 3.365 → <span class="ans">0.02 &lt; P &lt; 0.05</span>. At α = 0.05 reject; at α = 0.01 do not.</p></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <caption>Every Chapter 8 slide example in one table</caption>
+    <thead><tr><th>Example</th><th>Test</th><th>Test value</th><th>Critical / P</th><th>Decision</th><th>Conclusion</th></tr></thead><tbody>
+    <tr><td>8-5 rehabilitation cost</td><td>z, two-tailed, α 0.01</td><td class="fx">3.04</td><td class="fx">±2.58</td><td>reject</td><td>enough evidence to support "different"</td></tr>
+    <tr><td>8-6 tuition</td><td>z, right, α 0.05</td><td class="fx">2.28</td><td class="fx">P = 0.0113</td><td>reject</td><td>enough evidence to support "&gt; $5700"</td></tr>
+    <tr><td>8-12 infections</td><td>t, two-tailed, d.f. 9</td><td class="fx">2.460</td><td class="fx">±2.262</td><td>reject</td><td>enough evidence to reject the claim <span class="g">μ</span> = 16.3</td></tr>
+    <tr><td>8-16 joggers</td><td>t, right, d.f. 14</td><td class="fx">2.517</td><td class="fx">0.01 &lt; P &lt; 0.025</td><td>reject</td><td>enough evidence to support "&gt; 36.7"</td></tr>
+    <tr><td>8-19 $1 coins</td><td>z proportion, left, α 0.01</td><td class="fx">−1.75</td><td class="fx">−2.33</td><td>do not reject</td><td>not enough evidence to reject "at least 77%"</td></tr>
+    <tr><td>8-20 lawyers</td><td>z proportion, right, α 0.05</td><td class="fx">2.12</td><td class="fx">P = 0.0170</td><td>reject</td><td>enough evidence to support "more than 25%"</td></tr>
+    <tr><td>board: n 15, x̄ 11.2, <span class="g">σ</span> 2, α 0.10</td><td>z, left (<span class="g">μ</span> &lt; 12.4 claim)</td><td class="fx">−2.32</td><td class="fx">−1.28</td><td>reject</td><td>enough evidence to support the claim</td></tr>
+    <tr><td>board: n 24, x̄ 42.1, s 5.3, α 0.01</td><td>t, two-tailed, d.f. 23 (<span class="g">μ</span> ≠ 36 claim)</td><td class="fx">5.64</td><td class="fx">±2.807</td><td>reject</td><td>enough evidence to support the claim <span class="g">μ</span> ≠ 36</td></tr>
+    <tr><td>board: 26 of 50, α 0.05</td><td>z proportion, left (p &lt; 0.6 claim)</td><td class="fx">−1.15</td><td class="fx">−1.64</td><td>do not reject</td><td>not enough evidence to support the claim</td></tr>
+  </tbody></table></div>
+  <p class="note"><strong>Board slips to know.</strong> (1) t example (n 24, x̄ 42.1, s 5.3): the board writes t = 3.64; the correct value is (42.1 − 36)/(5.3/√24) = 5.64. The decision (reject) is the same, but since the claim is H₁: <span class="g">μ</span> ≠ 36, the conclusion is "enough evidence to <strong>support</strong> the claim", not "to reject the claim". (2) Left-tailed z example: the board writes H₀: <span class="g">μ</span> &gt; 12.4 (should be ≥ or =), z = 1.28 (should be −1.28), and "non rejected" under z₀ = −2.32; in fact −2.32 &lt; −1.28, so H₀ is rejected, which matches the board's own final sentence.</p>
+  <div class="ar-note"><span class="lbl">الخطوة الخامسة: الجملة النهائية</span>الجملة الأخيرة تكون دائمًا عن <b>الادعاء</b>، وليس عن H₀. إذا كان الادعاء في H₁: رفض H₀ ← «يوجد دليل كافٍ لدعم الادعاء»، وعدم الرفض ← «لا يوجد دليل كافٍ لدعم الادعاء». وإذا كان الادعاء في H₀: رفض ← «يوجد دليل كافٍ لرفض الادعاء»، وعدم الرفض ← «لا يوجد دليل كافٍ لرفض الادعاء».</div>
+
+  <h3>5 · Side-by-side summary</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>Ch 6 probability</th><th>Ch 7 interval</th><th>Ch 8 test</th></tr></thead><tbody>
+    <tr><td>what is known</td><td><span class="g">μ</span>, <span class="g">σ</span> of the population</td><td>sample x̄ (s), or p̂</td><td>sample + a claimed <span class="g">μ</span>₀ or p₀</td></tr>
+    <tr><td>centre of the curve</td><td><span class="g">μ</span></td><td>x̄ or p̂</td><td><span class="g">μ</span>₀ or p₀</td></tr>
+    <tr><td>you look up</td><td>an area from z</td><td>z (or t) from the confidence level</td><td>critical value from α, or P-value</td></tr>
+    <tr><td>you write at the end</td><td>"the probability that … is …"</td><td>"we are 95% confident that <span class="g">μ</span> is between … and …"</td><td>"there is (not) enough evidence to support / reject the claim …"</td></tr>
+    <tr><td>typical slip</td><td><span class="g">σ</span> instead of <span class="g">σ</span>/√n</td><td>z when only s is given</td><td>tail from the claim instead of H₁</td></tr>
+  </tbody></table></div>
+
+  <h3>6 · Drill: name the chapter and the formula (answers below)</h3>
+  <p>Bags of rice are normally distributed with <span class="g">μ</span> = 500 g, <span class="g">σ</span> = 8 g unless stated. Cover the answers; for each, say the chapter, the formula, then solve.</p>
+  <div class="tbl-wrap"><table class="drill"><tbody>
+    <tr><td>1</td><td>What percentage of bags weigh less than 490 g?</td></tr>
+    <tr><td>2</td><td>16 bags are chosen. Find the probability their mean is below 497 g.</td></tr>
+    <tr><td>3</td><td>A sample of 40 bags has mean 498 g (<span class="g">σ</span> = 8). Find a 95% confidence interval for <span class="g">μ</span>.</td></tr>
+    <tr><td>4</td><td>A sample of 12 bags has mean 497 g and s = 6. At α = 0.05, is the mean less than 500 g?</td></tr>
+    <tr><td>5</td><td>How many bags are needed to estimate <span class="g">μ</span> within 2 g with 99% confidence?</td></tr>
+    <tr><td>6</td><td>In a sample of 200 customers, 46 complained. Find a 90% confidence interval for the proportion who complain.</td></tr>
+    <tr><td>7</td><td>The company claims at most 20% complain. Test at α = 0.05 using the sample in 6.</td></tr>
+    <tr><td>8</td><td>If 20% complain, find the probability that more than 50 of 200 customers complain.</td></tr>
+    <tr><td>9</td><td>Find the weight that cuts off the heaviest 2.5% of bags.</td></tr>
+    <tr><td>10</td><td>10% of bags are underweight. 8 bags are chosen; find the probability exactly one is underweight.</td></tr>
+  </tbody></table></div>
+  <div class="tbl-wrap"><table class="drill">
+    <caption>Answers</caption><tbody>
+    <tr><td>1</td><td><strong>Ch 6-1</strong>, z = (X − <span class="g">μ</span>)/<span class="g">σ</span> = −1.25 → 0.1056 → <span class="ans">10.56%</span></td></tr>
+    <tr><td>2</td><td><strong>Ch 6-3</strong>, <span class="g">σ</span>ₓ̄ = 8/4 = 2, z = −1.50 → <span class="ans">0.0668</span></td></tr>
+    <tr><td>3</td><td><strong>Ch 7-1</strong>, 498 ± 1.96(8/√40) = 498 ± 2.48 → <span class="ans">495.52 &lt; <span class="g">μ</span> &lt; 500.48</span></td></tr>
+    <tr><td>4</td><td><strong>Ch 8-3</strong> (s only), H₁: <span class="g">μ</span> &lt; 500 (claim), t = (497 − 500)/(6/√12) = −1.73, C.V. −1.796 (d.f. 11) → <span class="ans">do not reject</span>: not enough evidence that the mean is below 500 g</td></tr>
+    <tr><td>5</td><td><strong>Ch 7 sample size</strong>, n = (2.58 × 8/2)² = 106.5 → <span class="ans">107</span> (round up)</td></tr>
+    <tr><td>6</td><td><strong>Ch 7-3</strong>, p̂ = 0.23, E = 1.65√(0.23 × 0.77/200) = 0.049 → <span class="ans">0.181 &lt; p &lt; 0.279</span></td></tr>
+    <tr><td>7</td><td><strong>Ch 8-4</strong>, H₀: p = 0.20 (claim, ≤), H₁: p &gt; 0.20, z = (0.23 − 0.20)/√(0.2 × 0.8/200) = 1.06 &lt; 1.65 → <span class="ans">do not reject</span>: not enough evidence to reject the claim</td></tr>
+    <tr><td>8</td><td><strong>Ch 6-4</strong>, np = 40, nq = 160 ≥ 5, <span class="g">σ</span> = 5.66, P(X &gt; 50.5), z = 1.86 → <span class="ans">0.0314</span></td></tr>
+    <tr><td>9</td><td><strong>Ch 6 inverse</strong>, area 0.975 → z = 1.96 → 500 + 1.96(8) = <span class="ans">515.68 g</span></td></tr>
+    <tr><td>10</td><td><strong>Ch 5 binomial</strong> (np = 0.8 &lt; 5, no normal approximation), ₈C₁(0.1)(0.9)⁷ = <span class="ans">0.383</span></td></tr>
+  </tbody></table></div>
+  <div class="ar-note"><span class="lbl">كيف تذاكر هذا الملف</span>حل التمرين الأخير مرتين: مرة تسمي فقط الفصل والقانون لكل سؤال خلال دقيقة واحدة، ومرة تحل بالكامل. إذا استطعت تسمية الفصل والقانون للعشرة بدون تردد فقد أتقنت أهم مهارة في النهائي: <b>اختيار الأداة الصحيحة</b>.</div>
+</section>
+
+<footer>
+  <p><strong>STAT 2101 final review: 4 files.</strong> Built from the doctors' lecture slides (Ch 1–8, 10) and the chapter study sets. Every number was computed by code from the stated data; normal areas match Table E (z to two decimals).</p>
+  <p>01 · Master sheet · 02 · Formula map · 03 · Probability playbook · <strong style="color:var(--accent)">04 · Ch 6–7–8 decision guide</strong></p>
+</footer>
+</div>

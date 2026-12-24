@@ -1,0 +1,143 @@
+<section style="--sec:var(--accent);--wash:var(--accent-wash)">
+  <div class="sec-head"><span class="sec-num">04</span>
+    <h2>Chapters 6, 7 and 8: how to tell them apart and answer each one
+      <span class="ar">الفصول 6 و 7 و 8: كيف تفرّق بينها، وكيف تتعامل مع كل سؤال</span></h2></div>
+  <p>These three chapters use the <strong>same curve, the same z and t tables and the same standard error</strong>. That is why students mix them up. The difference is never in the data; it is in <strong>what the question asks for</strong>. This file gives the decision rule, then takes one story and asks it as a Chapter 6, 7 and 8 question so you can see the difference side by side.</p>
+  <div class="big3">
+    <div class="c1"><h4>Ch 6 · PROBABILITY</h4><p>μ and σ are <strong>known</strong>. You find an <strong>area</strong> (or a value from an area).</p><p class="fx">answer: a number between 0 and 1</p></div>
+    <div class="c2"><h4>Ch 7 · ESTIMATION</h4><p>μ (or p) is <strong>unknown</strong>. Sample data give an <strong>interval</strong> for it.</p><p class="fx">answer: lower &lt; μ &lt; upper</p></div>
+    <div class="c3"><h4>Ch 8 · TESTING</h4><p>Someone <strong>claims</strong> a value for μ (or p). Data decide whether to <strong>reject</strong> it.</p><p class="fx">answer: reject / do not reject + sentence</p></div>
+  </div>
+  <ar t="الفرق في جملة واحدة">الفصل 6: المجتمع معروف (μ و σ) ونسأل عن <b>احتمال</b>. الفصل 7: المجتمع مجهول ونستخدم العينة لنعطي <b>فترة</b> لـ μ. الفصل 8: يوجد <b>ادعاء</b> عن μ ونستخدم العينة لنقرر رفضه أو عدم رفضه. البيانات قد تكون نفسها؛ الذي يتغير هو المطلوب.</ar>
+
+  <h3>1 · The decision in 10 seconds</h3>
+  <fig id="six78"/>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:28%">Clue in the question</th><th style="width:14%">Chapter</th><th>What it tells you</th></tr></thead><tbody>
+    <tr><td>"find the probability", "what percent", "how many of the 100"</td><td>6</td><td>an area under the normal curve</td></tr>
+    <tr><td>"a randomly selected …" (one item)</td><td>6-1/6-2</td><td>z = (X − μ)/σ</td></tr>
+    <tr><td>"a sample of n … the <strong>mean</strong> …" with μ given</td><td>6-3</td><td>z = (x̄ − μ)/(σ/√n)</td></tr>
+    <tr><td>"top 5%", "minimum score", "cut-off"</td><td>6 (inverse)</td><td>X = μ + zσ</td></tr>
+    <tr><td>binomial words with a large n (200, 400 people)</td><td>6-4</td><td>np, √npq, ±0.5</td></tr>
+    <tr><td>"is the data approximately normal?", "Pearson coefficient"</td><td>6-2</td><td>PC = 3(x̄ − median)/s</td></tr>
+    <tr><td>"estimate", "find the 95% confidence interval", "true mean is between"</td><td>7</td><td>estimate ± E</td></tr>
+    <tr><td>"how large a sample", "within E of the true mean"</td><td>7</td><td>n = (zσ/E)², round up</td></tr>
+    <tr><td>"claim", "test", "at α = …", "is there enough evidence", "P-value"</td><td>8</td><td>five steps, a decision</td></tr>
+    <tr><td>μ is unknown and no claim is made</td><td>7</td><td>you cannot test without a claim</td></tr>
+  </tbody></table></div>
+
+  <h3>2 · One story, asked four ways</h3>
+  <p><strong>Story.</strong> Daily time SQU students spend on Moodle is normally distributed with μ = 52 minutes and σ = 10. A sample of n = 25 students gives x̄ = 55 minutes.</p>
+  <fig id="three"/>
+  <div class="ex"><div class="q"><span class="tag">Ch 6-1 · one student</span><p>Find the probability that a randomly selected student spends more than 60 minutes.</p></div>
+    <div class="a"><p class="fx">z = (60 − 52)/10 = 0.80 → P(X &gt; 60) = 1 − 0.7881 = ⦃0.2119⦄</p><p>About 21% of students spend more than an hour on Moodle.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Ch 6-3 · the mean of 25</span><p>Find the probability that the mean of a sample of 25 students is more than 55 minutes.</p></div>
+    <div class="a"><p class="fx">σₓ̄ = 10/√25 = 2 → z = (55 − 52)/2 = 1.50 → P(x̄ &gt; 55) = 1 − 0.9332 = ⦃0.0668⦄</p><p>Same μ and σ, but the mean of 25 varies 5 times less than one value, so 55 is far rarer for a mean.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Ch 7-1 · estimate μ</span><p>Now suppose μ is unknown. Use the sample (n = 25, x̄ = 55, σ = 10) to find a 95% confidence interval for the mean time.</p></div>
+    <div class="a"><p class="fx">E = 1.96 × 10/√25 = 3.92 → 55 ± 3.92 → ⦃51.08 &lt; μ &lt; 58.92⦄</p><p>We are 95% confident that the mean daily Moodle time of all SQU students is between 51.08 and 58.92 minutes. For E = 3 you would need n = (1.96 × 10/3)² = 42.7 → ⦃43⦄ students.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Ch 8-2 · test a claim</span><p>A lecturer claims students now spend <strong>more than</strong> 52 minutes. At α = 0.05, test the claim with the sample.</p></div>
+    <div class="a"><p>Step 1: H₀: μ = 52, H₁: μ &gt; 52 (claim). Step 2: right tail, α = 0.05 → C.V. = 1.65. Step 3: z = (55 − 52)/(10/√25) = 1.50.</p>
+      <p>Step 4: 1.50 &lt; 1.65 → ⦃do not reject H₀⦄. P-value = 0.0668 &gt; 0.05 agrees. Step 5: There is not enough evidence to support the claim that the mean is more than 52 minutes.</p></div></div>
+  <div class="callout tip"><span class="ct">What changed and what did not</span>
+    <p>All four use the curve; three use the same SE = 2. Ch 6-3 centres on the <strong>known μ</strong> and finds an area. Ch 7 centres on <strong>x̄</strong> and builds an interval. Ch 8 centres on the <strong>claimed μ₀</strong> and asks if x̄ is too far away. Note the link: the interval 51.08–58.92 contains 52, and a two-tailed test at α = 0.05 would not reject μ = 52 either.</p></div>
+  <ar t="لاحظ الربط">نفس الخطأ المعياري {{σ/√n = 2}} في ثلاثة أسئلة. في الفصل 6 المركز هو μ المعروف، وفي الفصل 7 المركز هو {{x̄}}، وفي الفصل 8 المركز هو القيمة المدعاة μ₀. وإذا كانت فترة الثقة 95% تحتوي μ₀ فإن اختبار الطرفين عند 0.05 لا يرفض H₀.</ar>
+
+  <h3>3 · The same story when σ is unknown, and for a proportion</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:18%">Version</th><th>Ch 6 (probability)</th><th>Ch 7 (interval)</th><th>Ch 8 (test)</th></tr></thead><tbody>
+    <tr><td><strong>σ known</strong><br>σ = 10</td><td>z = (x̄ − μ)/(σ/√n)<br>P(x̄ &gt; 55) = 0.0668</td><td>x̄ ± 1.96·σ/√n<br>51.08 to 58.92</td><td>z = 1.50 vs 1.65<br>do not reject</td></tr>
+    <tr><td><strong>σ unknown</strong><br>sample s = 10</td><td>(not asked in Ch 6: probability needs a known population)</td><td>t = 2.064 (d.f. 24)<br>55 ± 4.13 → 50.87 to 59.13</td><td>t = 1.50 vs 1.711 (d.f. 24)<br>do not reject</td></tr>
+    <tr><td><strong>proportion</strong><br>14 of 40 use Moodle &gt; 1 h</td><td>if p = 0.5: P(X ≤ 14), μ 20, σ 3.16 → z = −1.74 → 0.0409</td><td>p̂ = 0.35 ± 1.96√(0.35·0.65/40)<br>0.202 to 0.498</td><td>claim p &lt; 0.5: z = (0.35 − 0.5)/√(0.25/40) = −1.90 &lt; −1.65<br>reject → support the claim</td></tr>
+  </tbody></table></div>
+  <div class="cols2">
+    <div class="callout trap" style="margin:0"><span class="ct">z or t? Only one question decides</span>
+      <p>Is the <strong>population</strong> standard deviation σ given? Yes → z. No, only the sample s (or raw data) → t with d.f. = n − 1.</p>
+      <p>It does <strong>not</strong> depend on n. A large n with s still uses t (Table F's last row is close to z).</p>
+      <p>Words for σ: "population SD", "known to be", "from previous studies". Words for s: "sample SD", "the sample had a standard deviation of".</p></div>
+    <div class="callout trap" style="margin:0"><span class="ct">Proportion: three different roots</span>
+      <p>6-4 (a count X): σ = √(npq) with the population p.</p>
+      <p>7-3 (interval): √(p̂q̂/n) with the <strong>sample</strong> p̂.</p>
+      <p>8-4 (test): √(p₀q₀/n) with the <strong>claimed</strong> p₀.</p>
+      <p>"36%" → p̂ = 0.36 in a CI; "the claim is 36%" → p₀ = 0.36 in a test.</p></div>
+  </div>
+
+  <h3>4 · Chapter 8 in depth: the part that loses most marks</h3>
+  <div class="tbl-wrap"><table>
+    <caption>Writing H₀ and H₁ from the words of the claim</caption>
+    <thead><tr><th>The claim says μ (or p) …</th><th>Symbol</th><th>H₀</th><th>H₁</th><th>Claim is</th><th>Tail</th></tr></thead><tbody>
+    <tr><td>is, equals, is still</td><td>=</td><td class="fx">μ = k</td><td class="fx">μ ≠ k</td><td>H₀</td><td>two</td></tr>
+    <tr><td>is different from, has changed</td><td>≠</td><td class="fx">μ = k</td><td class="fx">μ ≠ k</td><td>H₁</td><td>two</td></tr>
+    <tr><td>is more than, exceeds, is greater</td><td>&gt;</td><td class="fx">μ = k (≤)</td><td class="fx">μ &gt; k</td><td>H₁</td><td>right</td></tr>
+    <tr><td>is at least, no less than</td><td>≥</td><td class="fx">μ = k (≥)</td><td class="fx">μ &lt; k</td><td>H₀</td><td>left</td></tr>
+    <tr><td>is less than, below, lower</td><td>&lt;</td><td class="fx">μ = k (≥)</td><td class="fx">μ &lt; k</td><td>H₁</td><td>left</td></tr>
+    <tr><td>is at most, no more than</td><td>≤</td><td class="fx">μ = k (≤)</td><td class="fx">μ &gt; k</td><td>H₀</td><td>right</td></tr>
+  </tbody></table></div>
+  <p>The tail always follows <strong>H₁</strong>, never the claim. Slide 8-19: "at least 77% oppose" → H₀: p = 0.77 (claim), H₁: p &lt; 0.77 → left tail.</p>
+  <fig id="tails"/>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Method I (traditional)</div>
+      <p>1. H₀, H₁, claim · 2. critical value(s) · 3. test value · 4. reject if the test value is in the critical region · 5. summarise.</p>
+      <p class="fx">z: one tail 0.10 → 1.28 · 0.05 → 1.65 · 0.01 → 2.33</p>
+      <p class="fx">z: two tails 0.10 → ±1.65 · 0.05 → ±1.96 · 0.01 → ±2.58</p>
+      <p class="fx">t: Table F, d.f. = n − 1, "one tail" or "two tails" row</p></div>
+    <div class="formula" style="margin:0"><div class="label">Method II (P-value)</div>
+      <p>1. H₀, H₁, claim · 2. test value · 3. P-value · 4. reject if P-value ≤ α · 5. summarise.</p>
+      <p class="fx">z: P-value from Table E (×2 for two tails)</p>
+      <p class="fx">t: bracket it in Table F's row</p>
+      <p>Ex 8-15: t = 2.983, d.f. 5, two-tailed: between 2.571 and 3.365 → ⦃0.02 &lt; P &lt; 0.05⦄. At α = 0.05 reject; at α = 0.01 do not.</p></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <caption>Every Chapter 8 slide example in one table</caption>
+    <thead><tr><th>Example</th><th>Test</th><th>Test value</th><th>Critical / P</th><th>Decision</th><th>Conclusion</th></tr></thead><tbody>
+    <tr><td>8-5 rehabilitation cost</td><td>z, two-tailed, α 0.01</td><td class="fx">3.04</td><td class="fx">±2.58</td><td>reject</td><td>enough evidence to support "different"</td></tr>
+    <tr><td>8-6 tuition</td><td>z, right, α 0.05</td><td class="fx">2.28</td><td class="fx">P = 0.0113</td><td>reject</td><td>enough evidence to support "&gt; $5700"</td></tr>
+    <tr><td>8-12 infections</td><td>t, two-tailed, d.f. 9</td><td class="fx">2.460</td><td class="fx">±2.262</td><td>reject</td><td>enough evidence to reject the claim μ = 16.3</td></tr>
+    <tr><td>8-16 joggers</td><td>t, right, d.f. 14</td><td class="fx">2.517</td><td class="fx">0.01 &lt; P &lt; 0.025</td><td>reject</td><td>enough evidence to support "&gt; 36.7"</td></tr>
+    <tr><td>8-19 $1 coins</td><td>z proportion, left, α 0.01</td><td class="fx">−1.75</td><td class="fx">−2.33</td><td>do not reject</td><td>not enough evidence to reject "at least 77%"</td></tr>
+    <tr><td>8-20 lawyers</td><td>z proportion, right, α 0.05</td><td class="fx">2.12</td><td class="fx">P = 0.0170</td><td>reject</td><td>enough evidence to support "more than 25%"</td></tr>
+    <tr><td>board: n 15, x̄ 11.2, σ 2, α 0.10</td><td>z, left (μ &lt; 12.4 claim)</td><td class="fx">−2.32</td><td class="fx">−1.28</td><td>reject</td><td>enough evidence to support the claim</td></tr>
+    <tr><td>board: n 24, x̄ 42.1, s 5.3, α 0.01</td><td>t, two-tailed, d.f. 23 (μ ≠ 36 claim)</td><td class="fx">5.64</td><td class="fx">±2.807</td><td>reject</td><td>enough evidence to support the claim μ ≠ 36</td></tr>
+    <tr><td>board: 26 of 50, α 0.05</td><td>z proportion, left (p &lt; 0.6 claim)</td><td class="fx">−1.15</td><td class="fx">−1.64</td><td>do not reject</td><td>not enough evidence to support the claim</td></tr>
+  </tbody></table></div>
+  <p class="note"><strong>Board slips to know.</strong> (1) t example (n 24, x̄ 42.1, s 5.3): the board writes t = 3.64; the correct value is (42.1 − 36)/(5.3/√24) = 5.64. The decision (reject) is the same, but since the claim is H₁: μ ≠ 36, the conclusion is "enough evidence to <strong>support</strong> the claim", not "to reject the claim". (2) Left-tailed z example: the board writes H₀: μ &gt; 12.4 (should be ≥ or =), z = 1.28 (should be −1.28), and "non rejected" under z₀ = −2.32; in fact −2.32 &lt; −1.28, so H₀ is rejected, which matches the board's own final sentence.</p>
+  <ar t="الخطوة الخامسة: الجملة النهائية">الجملة الأخيرة تكون دائمًا عن <b>الادعاء</b>، وليس عن H₀. إذا كان الادعاء في H₁: رفض H₀ ← «يوجد دليل كافٍ لدعم الادعاء»، وعدم الرفض ← «لا يوجد دليل كافٍ لدعم الادعاء». وإذا كان الادعاء في H₀: رفض ← «يوجد دليل كافٍ لرفض الادعاء»، وعدم الرفض ← «لا يوجد دليل كافٍ لرفض الادعاء».</ar>
+
+  <h3>5 · Side-by-side summary</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>Ch 6 probability</th><th>Ch 7 interval</th><th>Ch 8 test</th></tr></thead><tbody>
+    <tr><td>what is known</td><td>μ, σ of the population</td><td>sample x̄ (s), or p̂</td><td>sample + a claimed μ₀ or p₀</td></tr>
+    <tr><td>centre of the curve</td><td>μ</td><td>x̄ or p̂</td><td>μ₀ or p₀</td></tr>
+    <tr><td>you look up</td><td>an area from z</td><td>z (or t) from the confidence level</td><td>critical value from α, or P-value</td></tr>
+    <tr><td>you write at the end</td><td>"the probability that … is …"</td><td>"we are 95% confident that μ is between … and …"</td><td>"there is (not) enough evidence to support / reject the claim …"</td></tr>
+    <tr><td>typical slip</td><td>σ instead of σ/√n</td><td>z when only s is given</td><td>tail from the claim instead of H₁</td></tr>
+  </tbody></table></div>
+
+  <h3>6 · Drill: name the chapter and the formula (answers below)</h3>
+  <p>Bags of rice are normally distributed with μ = 500 g, σ = 8 g unless stated. Cover the answers; for each, say the chapter, the formula, then solve.</p>
+  <div class="tbl-wrap"><table class="drill"><tbody>
+    <tr><td>1</td><td>What percentage of bags weigh less than 490 g?</td></tr>
+    <tr><td>2</td><td>16 bags are chosen. Find the probability their mean is below 497 g.</td></tr>
+    <tr><td>3</td><td>A sample of 40 bags has mean 498 g (σ = 8). Find a 95% confidence interval for μ.</td></tr>
+    <tr><td>4</td><td>A sample of 12 bags has mean 497 g and s = 6. At α = 0.05, is the mean less than 500 g?</td></tr>
+    <tr><td>5</td><td>How many bags are needed to estimate μ within 2 g with 99% confidence?</td></tr>
+    <tr><td>6</td><td>In a sample of 200 customers, 46 complained. Find a 90% confidence interval for the proportion who complain.</td></tr>
+    <tr><td>7</td><td>The company claims at most 20% complain. Test at α = 0.05 using the sample in 6.</td></tr>
+    <tr><td>8</td><td>If 20% complain, find the probability that more than 50 of 200 customers complain.</td></tr>
+    <tr><td>9</td><td>Find the weight that cuts off the heaviest 2.5% of bags.</td></tr>
+    <tr><td>10</td><td>10% of bags are underweight. 8 bags are chosen; find the probability exactly one is underweight.</td></tr>
+  </tbody></table></div>
+  <div class="tbl-wrap"><table class="drill">
+    <caption>Answers</caption><tbody>
+    <tr><td>1</td><td><strong>Ch 6-1</strong>, z = (X − μ)/σ = −1.25 → 0.1056 → ⦃10.56%⦄</td></tr>
+    <tr><td>2</td><td><strong>Ch 6-3</strong>, σₓ̄ = 8/4 = 2, z = −1.50 → ⦃0.0668⦄</td></tr>
+    <tr><td>3</td><td><strong>Ch 7-1</strong>, 498 ± 1.96(8/√40) = 498 ± 2.48 → ⦃495.52 &lt; μ &lt; 500.48⦄</td></tr>
+    <tr><td>4</td><td><strong>Ch 8-3</strong> (s only), H₁: μ &lt; 500 (claim), t = (497 − 500)/(6/√12) = −1.73, C.V. −1.796 (d.f. 11) → ⦃do not reject⦄: not enough evidence that the mean is below 500 g</td></tr>
+    <tr><td>5</td><td><strong>Ch 7 sample size</strong>, n = (2.58 × 8/2)² = 106.5 → ⦃107⦄ (round up)</td></tr>
+    <tr><td>6</td><td><strong>Ch 7-3</strong>, p̂ = 0.23, E = 1.65√(0.23 × 0.77/200) = 0.049 → ⦃0.181 &lt; p &lt; 0.279⦄</td></tr>
+    <tr><td>7</td><td><strong>Ch 8-4</strong>, H₀: p = 0.20 (claim, ≤), H₁: p &gt; 0.20, z = (0.23 − 0.20)/√(0.2 × 0.8/200) = 1.06 &lt; 1.65 → ⦃do not reject⦄: not enough evidence to reject the claim</td></tr>
+    <tr><td>8</td><td><strong>Ch 6-4</strong>, np = 40, nq = 160 ≥ 5, σ = 5.66, P(X &gt; 50.5), z = 1.86 → ⦃0.0314⦄</td></tr>
+    <tr><td>9</td><td><strong>Ch 6 inverse</strong>, area 0.975 → z = 1.96 → 500 + 1.96(8) = ⦃515.68 g⦄</td></tr>
+    <tr><td>10</td><td><strong>Ch 5 binomial</strong> (np = 0.8 &lt; 5, no normal approximation), ₈C₁(0.1)(0.9)⁷ = ⦃0.383⦄</td></tr>
+  </tbody></table></div>
+  <ar t="كيف تذاكر هذا الملف">حل التمرين الأخير مرتين: مرة تسمي فقط الفصل والقانون لكل سؤال خلال دقيقة واحدة، ومرة تحل بالكامل. إذا استطعت تسمية الفصل والقانون للعشرة بدون تردد فقد أتقنت أهم مهارة في النهائي: <b>اختيار الأداة الصحيحة</b>.</ar>
+</section>

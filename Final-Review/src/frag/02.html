@@ -1,0 +1,133 @@
+<section style="--sec:var(--accent);--wash:var(--accent-wash)">
+  <div class="sec-head"><span class="sec-num">02</span>
+    <h2>Formula map: every formula, and how they connect
+      <span class="ar">كل القوانين مع الربط بينها: احفظ أقل، وافهم أكثر</span></h2></div>
+  <p>The course has about 60 formulas, but they come from only a few ideas. This file groups them by idea, shows where each one is reused in a later chapter, and lists which formulas you can <strong>rebuild</strong> from another instead of memorising. Learn the families first, then the full table in §3.</p>
+  <ar t="الفكرة الذكية">بدل حفظ 60 قانونًا منفصلًا، احفظ <b>أربع عائلات</b>. كل قانون في الفصول 6 و 7 و 8 و 10 هو نسخة من قانون رأيته في الفصول 3 و 4 و 5. إذا عرفت الأصل تستطيع كتابة الفرع حتى لو نسيته.</ar>
+
+  <h3>1 · The four families</h3>
+  <fig id="fam"/>
+  <div class="cols2">
+    <div class="callout note" style="margin:0"><span class="ct">One sentence per family</span>
+      <p><strong>z family</strong>: how many standard deviations a value is from its centre: (value − centre) ÷ spread.</p>
+      <p><strong>t family</strong>: the same as z, when the population σ is unknown and s replaces it. Costs degrees of freedom.</p>
+      <p><strong>Proportion family</strong>: counts of successes. Mean np, spread √(npq); divide by n to talk about p̂.</p>
+      <p><strong>Variance family</strong>: average squared distance from the mean; its square root is the SD; divided by n it becomes the standard error.</p></div>
+    <div class="callout tip" style="margin:0"><span class="ct">Two skeletons cover Ch 6, 7 and 8</span>
+      <p class="fx">standardise:  (estimate − centre) ÷ SE</p>
+      <p class="fx">interval:  estimate ± critical value × SE</p>
+      <p>Ch 6 and Ch 8 use the first skeleton (Ch 8 puts the H₀ value as the centre). Ch 7 uses the second. The <strong>SE is the same</strong> in all three: σ/√n, s/√n or the proportion root.</p></div>
+  </div>
+
+  <h3>2 · The standard error decides everything</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>You are talking about…</th><th>centre</th><th>spread (SE)</th><th>used in</th></tr></thead><tbody>
+    <tr><td>one value X of a normal population</td><td class="fx">μ</td><td class="fx">σ</td><td>6-1, 6-2</td></tr>
+    <tr><td>the mean x̄ of a sample of n (σ known)</td><td class="fx">μ</td><td class="fx">σ/√n</td><td>6-3, 7-1, 8-2</td></tr>
+    <tr><td>the mean x̄ of a sample of n (σ unknown)</td><td class="fx">μ</td><td class="fx">s/√n  (t, d.f. n − 1)</td><td>7-2, 8-3</td></tr>
+    <tr><td>a count X of successes (binomial)</td><td class="fx">np</td><td class="fx">√(npq)</td><td>5-3, 6-4</td></tr>
+    <tr><td>a sample proportion p̂ = X/n, <strong>interval</strong></td><td class="fx">p̂</td><td class="fx">√(p̂q̂/n)</td><td>7-3</td></tr>
+    <tr><td>a sample proportion p̂, <strong>test</strong></td><td class="fx">p₀</td><td class="fx">√(p₀q₀/n)</td><td>8-4</td></tr>
+    <tr><td>a correlation r, test of ρ = 0</td><td class="fx">0</td><td class="fx">√[(1 − r²)/(n − 2)]</td><td>10-1</td></tr>
+  </tbody></table></div>
+  <p>Read the last row with the skeleton: t = (r − 0) ÷ √[(1 − r²)/(n − 2)] = r√[(n − 2)/(1 − r²)]. The Ch 10 test is the same idea as every other test.</p>
+  <ar t="لماذا هذا الجدول أهم جدول؟">أكثر خطأ مكلف في النهائي هو استخدام σ بدل σ/√n عندما يكون السؤال عن <b>متوسط عينة</b>. اسأل نفسك دائمًا: هل أتكلم عن قيمة واحدة أم عن متوسط n قيم أم عن نسبة؟ الجواب يحدد المقام. وفي النسبة: في الفترة نستخدم {{p̂}} وفي الاختبار نستخدم {{p₀}}.</ar>
+
+  <h3>3 · The complete formula table, chapter by chapter</h3>
+  <div class="tbl-wrap"><table class="kv">
+    <thead><tr><th style="width:21%">Formula</th><th style="width:34%">Expression</th><th>Use when / link</th></tr></thead><tbody>
+    <tr><td colspan="3"><strong>Chapter 2 · tables and graphs</strong></td></tr>
+    <tr><td>class width</td><td class="fx">(H − L)/k, round UP</td><td>a whole number stays: 4 → 5</td></tr>
+    <tr><td>boundaries, midpoint</td><td class="fx">limit ± 0.5 · (LCL + UCL)/2</td><td>histogram uses boundaries, polygon midpoints, ogive upper boundaries</td></tr>
+    <tr><td>relative / cumulative</td><td class="fx">RF = f/n · CF = running Σf</td><td>RF is an empirical probability (→ Ch 4)</td></tr>
+    <tr><td colspan="3"><strong>Chapter 3 · data description</strong></td></tr>
+    <tr><td>mean</td><td class="fx">x̄ = ΣX/n · μ = ΣX/N · grouped Σf·Xₘ/n</td><td>→ Ch 5 μ = ΣX·P(X) is the same weighted average</td></tr>
+    <tr><td>weighted mean</td><td class="fx">ΣwX / Σw</td><td>→ Ch 5: the weights become probabilities</td></tr>
+    <tr><td>median, midrange</td><td class="fx">position (n + 1)/2 · (L + H)/2</td><td>order the data first</td></tr>
+    <tr><td>variance (sample)</td><td class="fx">Σ(X − x̄)²/(n − 1) = [nΣX² − (ΣX)²]/[n(n − 1)]</td><td>population divides by N; → Ch 5 shortcut ΣX²P − μ²</td></tr>
+    <tr><td>coefficient of variation</td><td class="fx">CVar = s/x̄ × 100%</td><td>compare spread across different units or means</td></tr>
+    <tr><td>Chebyshev / empirical</td><td class="fx">≥ 1 − 1/k² · 68–95–99.7%</td><td>any shape / bell-shaped; → Ch 6 exact areas from Table E</td></tr>
+    <tr><td>z-score</td><td class="fx">z = (X − x̄)/s</td><td>→ Ch 6 z = (X − μ)/σ</td></tr>
+    <tr><td>percentile, quartiles</td><td class="fx">rank = (below + 0.5)/n × 100 · c = np/100</td><td>IQR = Q₃ − Q₁; fences Q₁ − 1.5·IQR, Q₃ + 1.5·IQR</td></tr>
+    <tr><td colspan="3"><strong>Chapter 4 · probability and counting</strong></td></tr>
+    <tr><td>classical / empirical</td><td class="fx">n(E)/n(S) · f/n</td><td>empirical = relative frequency from Ch 2</td></tr>
+    <tr><td>complement</td><td class="fx">P(Ē) = 1 − P(E)</td><td>"at least one" = 1 − P(none); → Ch 5 binomial complement</td></tr>
+    <tr><td>addition</td><td class="fx">P(A) + P(B) − P(A and B)</td><td>drop the last term only if mutually exclusive</td></tr>
+    <tr><td>multiplication</td><td class="fx">P(A)·P(B|A) (independent: P(A)·P(B))</td><td>→ Ch 5: the binomial pˣqⁿ⁻ˣ is this rule repeated n times</td></tr>
+    <tr><td>conditional</td><td class="fx">P(B|A) = P(A and B)/P(A)</td><td>two-way table: divide by the "given" total</td></tr>
+    <tr><td>counting</td><td class="fx">nʳ · n! · nPr = n!/(n − r)! · nCr = n!/[(n − r)! r!]</td><td>→ Ch 5: nCx counts the orders in the binomial formula</td></tr>
+    <tr><td colspan="3"><strong>Chapter 5 · discrete distributions</strong></td></tr>
+    <tr><td>requirements</td><td class="fx">ΣP(X) = 1, 0 ≤ P(X) ≤ 1</td><td>the probability axioms of Ch 4</td></tr>
+    <tr><td>mean, variance</td><td class="fx">μ = ΣX·P(X) · σ² = ΣX²·P(X) − μ²</td><td>Ch 3 grouped formulas with f/n replaced by P(X)</td></tr>
+    <tr><td>expected value</td><td class="fx">E(X) = ΣX·P(X)</td><td>gain = prize − cost; fair: E = 0</td></tr>
+    <tr><td>binomial</td><td class="fx">P(X) = nCx · pˣ · qⁿ⁻ˣ</td><td>counting (nCx) × multiplication rule (pˣqⁿ⁻ˣ)</td></tr>
+    <tr><td>binomial μ, σ</td><td class="fx">np · √(npq)</td><td>→ 6-4 normal approximation, → 7-3 / 8-4 after ÷ n</td></tr>
+    <tr><td colspan="3"><strong>Chapter 6 · normal distribution</strong></td></tr>
+    <tr><td>standardise / inverse</td><td class="fx">z = (X − μ)/σ · X = μ + zσ</td><td>the inverse is the same equation solved for X</td></tr>
+    <tr><td>Pearson coefficient</td><td class="fx">PC = 3(x̄ − median)/s</td><td>|PC| ≥ 1 → significantly skewed (6-2)</td></tr>
+    <tr><td>CLT</td><td class="fx">μₓ̄ = μ, σₓ̄ = σ/√n, z = (x̄ − μ)/(σ/√n)</td><td>X normal or n ≥ 30; → 7-1 and 8-2 use the same SE</td></tr>
+    <tr><td>normal approx.</td><td class="fx">μ = np, σ = √(npq), ±0.5</td><td>only if np ≥ 5 and nq ≥ 5</td></tr>
+    <tr><td colspan="3"><strong>Chapter 7 · confidence intervals</strong></td></tr>
+    <tr><td>mean, σ known</td><td class="fx">x̄ ± z<sub>α/2</sub>·σ/√n</td><td>E = z·σ/√n; solve for n ↓</td></tr>
+    <tr><td>sample size (mean)</td><td class="fx">n = (z·σ/E)², round UP</td><td>it is the E formula solved for n</td></tr>
+    <tr><td>mean, σ unknown</td><td class="fx">x̄ ± t<sub>α/2</sub>·s/√n, d.f. = n − 1</td><td>Table F; → 8-3</td></tr>
+    <tr><td>proportion</td><td class="fx">p̂ ± z√(p̂q̂/n), p̂ = X/n</td><td>→ 8-4 uses p₀ in the root</td></tr>
+    <tr><td>sample size (proportion)</td><td class="fx">n = p̂q̂(z/E)², p̂ = 0.5 if unknown</td><td>the E formula solved for n</td></tr>
+    <tr><td colspan="3"><strong>Chapter 8 · hypothesis testing</strong></td></tr>
+    <tr><td>z test, mean</td><td class="fx">(x̄ − μ₀)/(σ/√n)</td><td>the 6-3 z with μ = μ₀ (H₀ assumed true)</td></tr>
+    <tr><td>t test, mean</td><td class="fx">(x̄ − μ₀)/(s/√n), d.f. = n − 1</td><td>σ unknown, population approximately normal</td></tr>
+    <tr><td>z test, proportion</td><td class="fx">(p̂ − p₀)/√(p₀q₀/n)</td><td>needs np₀ ≥ 5 and nq₀ ≥ 5</td></tr>
+    <tr><td>decision</td><td class="fx">in region · P-value ≤ α → reject H₀</td><td>P-value = tail area beyond the test value</td></tr>
+    <tr><td colspan="3"><strong>Chapter 10 · correlation and regression</strong></td></tr>
+    <tr><td>correlation</td><td class="fx">r = [nΣxy − ΣxΣy]/√{[nΣx² − (Σx)²][nΣy² − (Σy)²]}</td><td>the brackets are n(n − 1) times sₓ², s_y² from Ch 3</td></tr>
+    <tr><td>slope, intercept</td><td class="fx">b = [nΣxy − ΣxΣy]/[nΣx² − (Σx)²] · a = ȳ − b·x̄</td><td>same numerator as r, so b and r have the same sign</td></tr>
+    <tr><td>prediction, residual</td><td class="fx">y′ = a + bx · e = y − y′</td><td>e &lt; 0 → the model over-predicts</td></tr>
+    <tr><td>determination</td><td class="fx">r² = explained/total variation</td><td>1 − r² = not explained</td></tr>
+    <tr><td>test of ρ</td><td class="fx">t = r√[(n − 2)/(1 − r²)], d.f. = n − 2</td><td>H₀: ρ = 0 (no linear relation)</td></tr>
+  </tbody></table></div>
+
+  <h3>4 · Smart links: one fact, several marks</h3>
+  <div class="cols2">
+    <div class="callout tip" style="margin:0"><span class="ct">Critical values you already know</span>
+      <p>The same z number serves three uses:</p>
+      <p class="fx">1.65 → 90% CI · one-tailed α = 0.05</p>
+      <p class="fx">1.96 → 95% CI · two-tailed α = 0.05 · top 2.5%</p>
+      <p class="fx">2.33 → 98% CI · one-tailed α = 0.01</p>
+      <p class="fx">2.58 → 99% CI · two-tailed α = 0.01</p>
+      <p class="fx">1.28 → 80% CI · one-tailed α = 0.10 · top 10%</p>
+      <p>A 95% CI and a two-tailed test at α = 0.05 agree: μ₀ outside the interval ⇔ reject H₀ (for a mean).</p></div>
+    <div class="callout tip" style="margin:0"><span class="ct">Formulas you can rebuild, not memorise</span>
+      <p>• <strong>X = μ + zσ</strong>: z = (X − μ)/σ solved for X.</p>
+      <p>• <strong>n = (zσ/E)²</strong>: E = zσ/√n solved for n.</p>
+      <p>• <strong>nCr = nPr/r!</strong>: remove the r! orders.</p>
+      <p>• <strong>binomial σ² = npq</strong>: ΣX²P − μ² on the binomial table gives the same number (Ex 5-22).</p>
+      <p>• <strong>P(A and B) = P(A)·P(B|A)</strong>: the conditional formula times P(A).</p>
+      <p>• <strong>a = ȳ − b·x̄</strong>: the line always passes through (x̄, ȳ).</p>
+      <p>• <strong>R² = r²</strong> with one x variable.</p></div>
+  </div>
+  <div class="cols2">
+    <div class="callout note" style="margin:0"><span class="ct">Three levels of "how much is within k SD"</span>
+      <p><strong>Chebyshev</strong> (any shape): at least 75% within 2 SD.</p>
+      <p><strong>Empirical rule</strong> (bell-shaped): about 95% within 2 SD.</p>
+      <p><strong>Table E</strong> (normal): exactly 0.9544 within 2 SD.</p>
+      <p>The more you know about the shape, the more precise the answer.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Population vs sample symbols</span>
+      <div class="tbl-wrap" style="margin:0"><table><thead><tr><th></th><th>population (parameter)</th><th>sample (statistic)</th></tr></thead><tbody>
+      <tr><td>size</td><td>N</td><td>n</td></tr><tr><td>mean</td><td>μ</td><td>x̄</td></tr><tr><td>SD</td><td>σ</td><td>s</td></tr>
+      <tr><td>proportion</td><td>p</td><td>p̂</td></tr><tr><td>correlation</td><td>ρ</td><td>r</td></tr></tbody></table></div>
+      <p>Hypotheses are always about the left column; data give the right column.</p></div>
+  </div>
+  <ar t="ربط ذكي للحفظ">رقم 1.96 وحده يحل ثلاثة أنواع أسئلة: فترة ثقة 95%، واختبار طرفين عند 0.05، وأعلى 2.5%. وقانون حجم العينة ليس قانونًا جديدًا: هو قانون هامش الخطأ E بعد حل المعادلة لـ n. وكذلك {{X = μ + zσ}} هو قانون z معكوسًا.</ar>
+
+  <h3>5 · Rounding and calculator rules</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Quantity</th><th>Rule</th></tr></thead><tbody>
+    <tr><td>mean, SD, variance (Ch 3, 5)</td><td>one more decimal than the data; round only at the end</td></tr>
+    <tr><td>z values</td><td>two decimals (to use Table E)</td></tr>
+    <tr><td>probabilities</td><td>four decimals from Table E, three from Table B</td></tr>
+    <tr><td>class width, sample size n</td><td>always round <strong>up</strong></td></tr>
+    <tr><td>systematic sampling k</td><td>round <strong>down</strong></td></tr>
+    <tr><td>CI limits</td><td>same decimals as x̄ (or one more)</td></tr>
+    <tr><td>"how many" from a probability</td><td>n × P, then round to a whole number (6-8: 9.18 → 9)</td></tr>
+  </tbody></table></div>
+</section>
