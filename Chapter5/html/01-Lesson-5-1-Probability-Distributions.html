@@ -1,0 +1,826 @@
+<title>Lesson 5-1 Probability Distributions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+span.g{text-transform:none}
+pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink-4);border-radius:3px;padding:7px 10px;margin:6px 0 8px;white-space:pre-wrap;break-inside:avoid;color:var(--fg)}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 5: Discrete Probability Distributions</p>
+  <div class="meta-strip"><span class="chip"><strong>Slides</strong> + Textbook</span><span class="chip"><strong>File</strong> 2 / 7</span></div>
+</header>
+<section id="s51" style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head">
+    <span class="sec-num">5-1</span>
+    <h2>Probability Distributions
+      <span class="ar">المتغير العشوائي والتوزيع الاحتمالي وشرطاه</span>
+    </h2>
+  </div>
+
+  <h3>1 · Random variables <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>A <strong>random variable</strong> is a variable whose values are determined by chance. It turns each outcome of an experiment into a number, for example X = the number of heads in three tosses.</p>
+      <p>The slides build it from the tree of three tosses: 8 outcomes, each with probability 1/8, are grouped by their number of heads.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Discrete or continuous? <span class="src">Textbook</span></span>
+      <p><strong>Discrete</strong>: a finite or countable number of values, found by <strong>counting</strong> (heads, children, cars sold, defective items). Chapter 5.</p>
+      <p><strong>Continuous</strong>: any value in an interval, found by <strong>measuring</strong> (height, time, temperature). Chapter 6.</p></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 780 270" style="max-width:780px" role="img" aria-label="Tree diagram of three coin tosses giving eight outcomes; dashed lines send each outcome to its number of heads X = 0, 1, 2 or 3" xmlns="http://www.w3.org/2000/svg">
+<circle cx="40.0" cy="135.0" r="6" class="fA"/>
+<line x1="49.0" y1="135.0" x2="120.0" y2="75.0" class="ln-soft"/>
+<rect x="120.0" y="64.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="133.0" y="80.0" text-anchor="middle" class="b">T</text>
+<line x1="146.0" y1="75.0" x2="210.0" y2="45.0" class="ln-soft"/>
+<rect x="210.0" y="34.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="223.0" y="50.0" text-anchor="middle" class="b">T</text>
+<line x1="236.0" y1="45.0" x2="300.0" y2="30.0" class="ln-soft"/>
+<rect x="300.0" y="19.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="313.0" y="35.0" text-anchor="middle" class="b">T</text>
+<text x="370.0" y="35.0" text-anchor="middle" class="m b">TTT</text>
+<text x="420.0" y="35.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="30.0" x2="520.0" y2="45.0" class="ln-soft dash"/>
+<line x1="236.0" y1="45.0" x2="300.0" y2="60.0" class="ln-soft"/>
+<rect x="300.0" y="49.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="313.0" y="65.0" text-anchor="middle" class="b">H</text>
+<text x="370.0" y="65.0" text-anchor="middle" class="m b">TTH</text>
+<text x="420.0" y="65.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="60.0" x2="520.0" y2="105.0" class="ln-soft dash"/>
+<line x1="146.0" y1="75.0" x2="210.0" y2="105.0" class="ln-soft"/>
+<rect x="210.0" y="94.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="223.0" y="110.0" text-anchor="middle" class="b">H</text>
+<line x1="236.0" y1="105.0" x2="300.0" y2="90.0" class="ln-soft"/>
+<rect x="300.0" y="79.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="313.0" y="95.0" text-anchor="middle" class="b">T</text>
+<text x="370.0" y="95.0" text-anchor="middle" class="m b">THT</text>
+<text x="420.0" y="95.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="90.0" x2="520.0" y2="105.0" class="ln-soft dash"/>
+<line x1="236.0" y1="105.0" x2="300.0" y2="120.0" class="ln-soft"/>
+<rect x="300.0" y="109.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="313.0" y="125.0" text-anchor="middle" class="b">H</text>
+<text x="370.0" y="125.0" text-anchor="middle" class="m b">THH</text>
+<text x="420.0" y="125.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="120.0" x2="520.0" y2="165.0" class="ln-soft dash"/>
+<line x1="49.0" y1="135.0" x2="120.0" y2="195.0" class="ln-soft"/>
+<rect x="120.0" y="184.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="133.0" y="200.0" text-anchor="middle" class="b">H</text>
+<line x1="146.0" y1="195.0" x2="210.0" y2="165.0" class="ln-soft"/>
+<rect x="210.0" y="154.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="223.0" y="170.0" text-anchor="middle" class="b">T</text>
+<line x1="236.0" y1="165.0" x2="300.0" y2="150.0" class="ln-soft"/>
+<rect x="300.0" y="139.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="313.0" y="155.0" text-anchor="middle" class="b">T</text>
+<text x="370.0" y="155.0" text-anchor="middle" class="m b">HTT</text>
+<text x="420.0" y="155.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="150.0" x2="520.0" y2="105.0" class="ln-soft dash"/>
+<line x1="236.0" y1="165.0" x2="300.0" y2="180.0" class="ln-soft"/>
+<rect x="300.0" y="169.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="313.0" y="185.0" text-anchor="middle" class="b">H</text>
+<text x="370.0" y="185.0" text-anchor="middle" class="m b">HTH</text>
+<text x="420.0" y="185.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="180.0" x2="520.0" y2="165.0" class="ln-soft dash"/>
+<line x1="146.0" y1="195.0" x2="210.0" y2="225.0" class="ln-soft"/>
+<rect x="210.0" y="214.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="223.0" y="230.0" text-anchor="middle" class="b">H</text>
+<line x1="236.0" y1="225.0" x2="300.0" y2="210.0" class="ln-soft"/>
+<rect x="300.0" y="199.0" width="26.0" height="22.0" rx="3" class="wash1 ln s1"/>
+<text x="313.0" y="215.0" text-anchor="middle" class="b">T</text>
+<text x="370.0" y="215.0" text-anchor="middle" class="m b">HHT</text>
+<text x="420.0" y="215.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="210.0" x2="520.0" y2="165.0" class="ln-soft dash"/>
+<line x1="236.0" y1="225.0" x2="300.0" y2="240.0" class="ln-soft"/>
+<rect x="300.0" y="229.0" width="26.0" height="22.0" rx="3" class="wash2 ln s2"/>
+<text x="313.0" y="245.0" text-anchor="middle" class="b">H</text>
+<text x="370.0" y="245.0" text-anchor="middle" class="m b">HHH</text>
+<text x="420.0" y="245.0" text-anchor="middle" class="sm soft">1/8</text>
+<line x1="445.0" y1="240.0" x2="520.0" y2="225.0" class="ln-soft dash"/>
+<rect x="520.0" y="31.0" width="56.0" height="28.0" rx="4" class="washA ln sA"/>
+<text x="548.0" y="50.0" text-anchor="middle" class="m b tA">X = 0</text>
+<text x="640.0" y="50.0" text-anchor="middle" class="m b">P = 1/8</text>
+<text x="700.0" y="50.0" text-anchor="start" class="sm soft">(1 path)</text>
+<rect x="520.0" y="91.0" width="56.0" height="28.0" rx="4" class="washA ln sA"/>
+<text x="548.0" y="110.0" text-anchor="middle" class="m b tA">X = 1</text>
+<text x="640.0" y="110.0" text-anchor="middle" class="m b">P = 3/8</text>
+<text x="700.0" y="110.0" text-anchor="start" class="sm soft">(3 paths)</text>
+<rect x="520.0" y="151.0" width="56.0" height="28.0" rx="4" class="washA ln sA"/>
+<text x="548.0" y="170.0" text-anchor="middle" class="m b tA">X = 2</text>
+<text x="640.0" y="170.0" text-anchor="middle" class="m b">P = 3/8</text>
+<text x="700.0" y="170.0" text-anchor="start" class="sm soft">(3 paths)</text>
+<rect x="520.0" y="211.0" width="56.0" height="28.0" rx="4" class="washA ln sA"/>
+<text x="548.0" y="230.0" text-anchor="middle" class="m b tA">X = 3</text>
+<text x="640.0" y="230.0" text-anchor="middle" class="m b">P = 1/8</text>
+<text x="700.0" y="230.0" text-anchor="start" class="sm soft">(1 path)</text>
+<text x="370.0" y="16.0" text-anchor="middle" class="sm b soft">outcome</text>
+<text x="548.0" y="16.0" text-anchor="middle" class="sm b tA">random variable</text>
+<text x="640.0" y="16.0" text-anchor="middle" class="sm b soft">probability</text>
+</svg><figcaption>Slides 5-1. Three tosses give 8 equally likely outcomes (1/8 each). The random variable X = number of heads <strong>groups</strong> them: 1 outcome gives X = 0, 3 give X = 1, 3 give X = 2, 1 gives X = 3. Adding the 1/8's in each group gives the probability distribution.<span class="ar">شرائح <span dir="ltr" style="white-space:nowrap">5-1</span>: رمي العملة 3 مرات يعطي 8 نواتج متساوية الاحتمال <span dir="ltr" style="white-space:nowrap">(1/8</span> لكل منها). المتغير العشوائي X = عدد الصور يجمعها في مجموعات: ناتج واحد يعطي <span dir="ltr" style="white-space:nowrap">X = 0</span>، وثلاثة تعطي <span dir="ltr" style="white-space:nowrap">X = 1</span>، وثلاثة تعطي <span dir="ltr" style="white-space:nowrap">X = 2</span>، وواحد يعطي <span dir="ltr" style="white-space:nowrap">X = 3</span>. بجمع الاحتمالات داخل كل مجموعة نحصل على التوزيع الاحتمالي.</span></figcaption></figure>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: ما هو المتغير العشوائي؟</span>المتغير العشوائي يحوّل كل ناتج من نواتج التجربة إلى <b>رقم</b> تحدده الصدفة. عند رمي عملة 3 مرات توجد 8 نواتج، ولو عرّفنا X = عدد الصور فإن الناتج <span class="v" dir="ltr">TTT</span> يعطي <span class="v" dir="ltr">X = 0</span>، والنواتج <span class="v" dir="ltr">TTH</span> و <span class="v" dir="ltr">THT</span> و <span class="v" dir="ltr">HTT</span> تعطي <span class="v" dir="ltr">X = 1</span>، وهكذا. المتغير <b>المنفصل</b> قيمه تُعَدّ (0، 1، 2، …)، والمتغير <b>المتصل</b> قيمه تُقاس (طول، وزن، زمن) وهو موضوع الفصل السادس.</div>
+
+  <h3>2 · Probability distributions <span class="src">Slides</span></h3>
+  <p>A <strong>discrete probability distribution</strong> consists of the values a random variable can assume and the corresponding probabilities of the values. It is shown as a table, a formula or a graph (X on the horizontal axis, P(X) on the vertical axis).</p>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-1 · Rolling a die <span class="src">Slides</span></span><p>Construct a probability distribution for rolling a single die.</p></div>
+      <div class="a"><p>The sample space is 1, 2, 3, 4, 5, 6, each with probability 1/6.</p>
+        <div class="tbl-wrap" style="margin:4px 0 0"><table><tbody><tr><td><strong>X</strong></td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr>
+        <tr><td><strong>P(X)</strong></td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td></tr></tbody></table></div></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-2 · Tossing coins <span class="src">Slides</span></span><p>Represent graphically the probability distribution for the sample space for tossing three coins.</p></div>
+      <div class="a"><div class="tbl-wrap" style="margin:0"><table><tbody><tr><td><strong>Number of heads X</strong></td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td></tr>
+        <tr><td><strong>P(X)</strong></td><td class="num">1/8</td><td class="num">3/8</td><td class="num">3/8</td><td class="num">1/8</td></tr></tbody></table></div>
+        <p>Values of X on the x axis, P(X) on the y axis (graph below).</p></div></div>
+  </div>
+  <figure class="dg"><svg viewBox="0 0 660 262" style="max-width:660px" role="img" aria-label="Bar graph with bars of height 1/8, 3/8, 3/8, 1/8 above X = 0, 1, 2, 3" xmlns="http://www.w3.org/2000/svg">
+<line x1="80.0" y1="210.0" x2="620.0" y2="210.0" class="ln"/>
+<line x1="165.9" y1="210.0" x2="165.9" y2="215.0" class="ln"/>
+<text x="165.9" y="228.0" text-anchor="middle" class="m b">0</text>
+<line x1="288.6" y1="210.0" x2="288.6" y2="215.0" class="ln"/>
+<text x="288.6" y="228.0" text-anchor="middle" class="m b">1</text>
+<line x1="411.4" y1="210.0" x2="411.4" y2="215.0" class="ln"/>
+<text x="411.4" y="228.0" text-anchor="middle" class="m b">2</text>
+<line x1="534.1" y1="210.0" x2="534.1" y2="215.0" class="ln"/>
+<text x="534.1" y="228.0" text-anchor="middle" class="m b">3</text>
+<line x1="74.0" y1="155.0" x2="620.0" y2="155.0" class="ln-soft dash"/>
+<text x="66.0" y="159.0" text-anchor="end" class="sm soft">1/8</text>
+<line x1="74.0" y1="100.0" x2="620.0" y2="100.0" class="ln-soft dash"/>
+<text x="66.0" y="104.0" text-anchor="end" class="sm soft">2/8</text>
+<line x1="74.0" y1="45.0" x2="620.0" y2="45.0" class="ln-soft dash"/>
+<text x="66.0" y="49.0" text-anchor="end" class="sm soft">3/8</text>
+<line x1="80.0" y1="30.0" x2="80.0" y2="210.0" class="ln"/>
+<rect x="104.5" y="155.0" width="122.7" height="55.0" rx="0" class="wash1 ln s1"/>
+<rect x="227.3" y="45.0" width="122.7" height="165.0" rx="0" class="wash1 ln s1"/>
+<rect x="350.0" y="45.0" width="122.7" height="165.0" rx="0" class="wash1 ln s1"/>
+<rect x="472.7" y="155.0" width="122.7" height="55.0" rx="0" class="wash1 ln s1"/>
+<text x="350.0" y="248.0" text-anchor="middle" class="m b">X = number of heads</text>
+<text x="30.0" y="120.0" text-anchor="middle" class="m b"transform="rotate(-90 30 120)">P(X)</text>
+<text x="350.0" y="24.0" text-anchor="middle" class="sm b t1">sum of the bars = 1/8 + 3/8 + 3/8 + 1/8 = 1</text>
+</svg><figcaption>Example 5-2. A probability distribution is graphed with the values of X on the horizontal axis and P(X) on the vertical axis. The bar heights add to 1.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">5-2</span>: نرسم التوزيع الاحتمالي بوضع قيم X على المحور الأفقي و <span dir="ltr" style="white-space:nowrap">P(X)</span> على المحور الرأسي. مجموع ارتفاعات الأعمدة يساوي 1.</span></figcaption></figure>
+  <div class="ex"><div class="q"><span class="tag">Example 5-3 · Battery packages <span class="src">Slides</span></span><p>A convenience store sells AA batteries in 2, 4, 6 and 8 per package. The store sells 5 two-packs, 10 four-packs, 8 six-packs and 2 eight-packs over the weekend. Construct a probability distribution and draw a graph for the variable.</p></div>
+    <div class="a"><p><strong>Step 1</strong> Frequency distribution: outcomes 2, 4, 6, 8 with frequencies 5, 10, 8, 2 (total 25).</p>
+      <p><strong>Step 2</strong> Divide each frequency by the total: 5/25 = 0.20, 10/25 = 0.40, 8/25 = 0.32, 2/25 = 0.08.</p>
+      <div class="tbl-wrap" style="margin:4px 0"><table><tbody><tr><td><strong>Outcome X</strong></td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
+      <tr><td><strong>P(X)</strong></td><td class="num">0.20</td><td class="num">0.40</td><td class="num">0.32</td><td class="num">0.08</td></tr></tbody></table></div>
+      <p><strong>Step 3</strong> Graph: bars at 2, 4, 6, 8 with these heights (drawn in Lesson 5-2, where its mean is found). The probabilities come from <strong>relative frequencies</strong>: an empirical distribution.</p></div></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: بناء التوزيع الاحتمالي</span>التوزيع الاحتمالي جدول فيه <b>كل</b> قيم X ومقابلها احتمال كل قيمة. نحصل على الاحتمالات إما من فضاء العينة (النرد: كل وجه 1/6)، أو من التكرارات بقسمة كل تكرار على المجموع (البطاريات: <span class="v" dir="ltr">5/25 = 0.20</span>). وعند الرسم نضع X أفقيًا و <span class="v" dir="ltr">P(X)</span> رأسيًا.</div>
+
+  <h3>3 · The two requirements <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Two requirements for a probability distribution</div>
+    <p>(1) The sum of the probabilities of all the events in the sample space must equal 1: <span class="v"><span class="g">Σ</span>P(X) = 1</span>.</p>
+    <p>(2) The probability of each event must be between or equal to 0 and 1: <span class="v">0 ≤ P(X) ≤ 1</span>.</p></div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-4 · Probability distributions <span class="src">Slides</span></span><p>Determine whether each distribution is a probability distribution.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th>Case</th><th>X</th><th>P(X)</th><th class="num"><span class="g">Σ</span>P(X)</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>a</td><td>2, 4, 6, 8, 10</td><td>0.3, 0.4, 0.1, 0.2, 0.1</td><td class="num">1.1</td><td><span class="ans">No</span>: the sum is not 1</td></tr>
+      <tr><td>b</td><td>♠ ♦ ♥ ♣</td><td>1/4, 1/2, 1/8, 1/8</td><td class="num">1</td><td><span class="ans">Yes</span></td></tr>
+      <tr><td>c</td><td>BB, BG, GB, GG</td><td>1/4 each</td><td class="num">1</td><td><span class="ans">Yes</span></td></tr>
+      <tr><td>d</td><td>3, 7, 10, 12</td><td>−0.6, 0.3, 0.3, 0.2</td><td class="num">0.2</td><td><span class="ans">No</span>: a probability cannot be negative</td></tr>
+    </tbody></table></div>
+    <p>Note (b): X is not a number (card suits). The table is still a probability distribution; you just cannot compute a mean from it.</p></div></div>
+
+  <div class="ex"><div class="q"><span class="tag">Exercises 7–11 · page 263 <span class="src">Slides</span></span><p>Determine whether the distribution represents a probability distribution. If it does not, state why.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th>#</th><th>X</th><th>P(X)</th><th class="num"><span class="g">Σ</span>P(X)</th><th>Verdict and reason</th></tr></thead><tbody>
+      <tr><td>7</td><td>15, 16, 20, 25</td><td>0.2, 0.5, 0.7, −0.8</td><td class="num">0.6</td><td><span class="ans">No</span>: −0.8 &lt; 0 (and the sum is 0.6)</td></tr>
+      <tr><td>8</td><td>5, 7, 9</td><td>0.6, 0.8, −0.4</td><td class="num">1.0</td><td><span class="ans">No</span>: the sum is 1 but −0.4 is negative. <strong>Both</strong> rules must hold.</td></tr>
+      <tr><td>9</td><td>−5, −3, 0, 2, 4</td><td>0.1, 0.3, 0.2, 0.3, 0.1</td><td class="num">1.0</td><td><span class="ans">Yes</span>: negative <strong>X</strong> values are allowed; only P(X) must be ≥ 0</td></tr>
+      <tr><td>10</td><td>20, 30, 40, 50</td><td>0.05, 0.35, 0.4, 0.2</td><td class="num">1.0</td><td><span class="ans">Yes</span></td></tr>
+      <tr><td>11</td><td>3, 6, 9, 1</td><td>0.3, 0.4, 0.3, 0.1</td><td class="num">1.1</td><td><span class="ans">No</span>: the sum is 1.1</td></tr>
+    </tbody></table></div></div></div>
+  <div class="callout trap"><span class="ct">Traps in "is it a distribution?"</span>
+    <p>• Check <strong>both</strong> rules, every time: Exercise 8 sums to 1 and still fails.</p>
+    <p>• Negative <strong>values of X</strong> are fine (a loss of $5, a temperature of −3); negative <strong>probabilities</strong> are not.</p>
+    <p>• "Find the missing probability k": set <span class="g">Σ</span>P(X) = 1, solve, then check 0 ≤ k ≤ 1.</p></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: الشرطان</span>لكي يكون الجدول توزيعًا احتماليًا يجب أن يتحقق <b>الشرطان معًا</b>: مجموع الاحتمالات = 1، وكل احتمال بين 0 و 1. انتبه: في تمرين 8 المجموع = 1 لكن يوجد احتمال سالب، إذن ليس توزيعًا. أما القيم السالبة لـ <b>X</b> نفسها (مثل خسارة مالية) فمسموحة. وإذا طُلب احتمال مجهول k فاجعل المجموع = 1 وحُلّ المعادلة.</div>
+</section>
+
+<footer>
+  <p><strong>Chapter 5 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 5 lecture deck (including the handwritten board work). Textbook: Bluman, <em>Elementary Statistics</em>. Section 5-4 is not on the slides and is left out. Every number was computed by code from the question data; binomial values match Table B.</p>
+  <p>00 · Exam brief · <strong style="color:var(--accent)">01 · Lesson 5-1: random variables and distributions</strong> · 02 · Lesson 5-2: <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span> and E(X) · 03 · Lesson 5-3: the binomial distribution · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
+</footer>
+</div>

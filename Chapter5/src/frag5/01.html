@@ -1,0 +1,69 @@
+<section id="s51" style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head">
+    <span class="sec-num">5-1</span>
+    <h2>Probability Distributions
+      <span class="ar">المتغير العشوائي والتوزيع الاحتمالي وشرطاه</span>
+    </h2>
+  </div>
+
+  <h3>1 · Random variables <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div><p>A <strong>random variable</strong> is a variable whose values are determined by chance. It turns each outcome of an experiment into a number, for example X = the number of heads in three tosses.</p>
+      <p>The slides build it from the tree of three tosses: 8 outcomes, each with probability 1/8, are grouped by their number of heads.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Discrete or continuous? <span class="src">Textbook</span></span>
+      <p><strong>Discrete</strong>: a finite or countable number of values, found by <strong>counting</strong> (heads, children, cars sold, defective items). Chapter 5.</p>
+      <p><strong>Continuous</strong>: any value in an interval, found by <strong>measuring</strong> (height, time, temperature). Chapter 6.</p></div>
+  </div>
+  <fig id="tree3"/>
+  <ar t="الشرح بالعربي: ما هو المتغير العشوائي؟">المتغير العشوائي يحوّل كل ناتج من نواتج التجربة إلى <b>رقم</b> تحدده الصدفة. عند رمي عملة 3 مرات توجد 8 نواتج، ولو عرّفنا X = عدد الصور فإن الناتج {{TTT}} يعطي {{X = 0}}، والنواتج {{TTH}} و {{THT}} و {{HTT}} تعطي {{X = 1}}، وهكذا. المتغير <b>المنفصل</b> قيمه تُعَدّ (0، 1، 2، …)، والمتغير <b>المتصل</b> قيمه تُقاس (طول، وزن، زمن) وهو موضوع الفصل السادس.</ar>
+
+  <h3>2 · Probability distributions <span class="src">Slides</span></h3>
+  <p>A <strong>discrete probability distribution</strong> consists of the values a random variable can assume and the corresponding probabilities of the values. It is shown as a table, a formula or a graph (X on the horizontal axis, P(X) on the vertical axis).</p>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-1 · Rolling a die <span class="src">Slides</span></span><p>Construct a probability distribution for rolling a single die.</p></div>
+      <div class="a"><p>The sample space is 1, 2, 3, 4, 5, 6, each with probability 1/6.</p>
+        <div class="tbl-wrap" style="margin:4px 0 0"><table><tbody><tr><td><strong>X</strong></td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td></tr>
+        <tr><td><strong>P(X)</strong></td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td><td class="num">1/6</td></tr></tbody></table></div></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-2 · Tossing coins <span class="src">Slides</span></span><p>Represent graphically the probability distribution for the sample space for tossing three coins.</p></div>
+      <div class="a"><div class="tbl-wrap" style="margin:0"><table><tbody><tr><td><strong>Number of heads X</strong></td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td></tr>
+        <tr><td><strong>P(X)</strong></td><td class="num">1/8</td><td class="num">3/8</td><td class="num">3/8</td><td class="num">1/8</td></tr></tbody></table></div>
+        <p>Values of X on the x axis, P(X) on the y axis (graph below).</p></div></div>
+  </div>
+  <fig id="dist_coin"/>
+  <div class="ex"><div class="q"><span class="tag">Example 5-3 · Battery packages <span class="src">Slides</span></span><p>A convenience store sells AA batteries in 2, 4, 6 and 8 per package. The store sells 5 two-packs, 10 four-packs, 8 six-packs and 2 eight-packs over the weekend. Construct a probability distribution and draw a graph for the variable.</p></div>
+    <div class="a"><p><strong>Step 1</strong> Frequency distribution: outcomes 2, 4, 6, 8 with frequencies 5, 10, 8, 2 (total 25).</p>
+      <p><strong>Step 2</strong> Divide each frequency by the total: 5/25 = 0.20, 10/25 = 0.40, 8/25 = 0.32, 2/25 = 0.08.</p>
+      <div class="tbl-wrap" style="margin:4px 0"><table><tbody><tr><td><strong>Outcome X</strong></td><td class="num">2</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
+      <tr><td><strong>P(X)</strong></td><td class="num">0.20</td><td class="num">0.40</td><td class="num">0.32</td><td class="num">0.08</td></tr></tbody></table></div>
+      <p><strong>Step 3</strong> Graph: bars at 2, 4, 6, 8 with these heights (drawn in Lesson 5-2, where its mean is found). The probabilities come from <strong>relative frequencies</strong>: an empirical distribution.</p></div></div>
+  <ar t="الشرح بالعربي: بناء التوزيع الاحتمالي">التوزيع الاحتمالي جدول فيه <b>كل</b> قيم X ومقابلها احتمال كل قيمة. نحصل على الاحتمالات إما من فضاء العينة (النرد: كل وجه 1/6)، أو من التكرارات بقسمة كل تكرار على المجموع (البطاريات: {{5/25 = 0.20}}). وعند الرسم نضع X أفقيًا و {{P(X)}} رأسيًا.</ar>
+
+  <h3>3 · The two requirements <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Two requirements for a probability distribution</div>
+    <p>(1) The sum of the probabilities of all the events in the sample space must equal 1: <span class="v">ΣP(X) = 1</span>.</p>
+    <p>(2) The probability of each event must be between or equal to 0 and 1: <span class="v">0 ≤ P(X) ≤ 1</span>.</p></div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-4 · Probability distributions <span class="src">Slides</span></span><p>Determine whether each distribution is a probability distribution.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th>Case</th><th>X</th><th>P(X)</th><th class="num">ΣP(X)</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>a</td><td>2, 4, 6, 8, 10</td><td>0.3, 0.4, 0.1, 0.2, 0.1</td><td class="num">1.1</td><td>⦃No⦄: the sum is not 1</td></tr>
+      <tr><td>b</td><td>♠ ♦ ♥ ♣</td><td>1/4, 1/2, 1/8, 1/8</td><td class="num">1</td><td>⦃Yes⦄</td></tr>
+      <tr><td>c</td><td>BB, BG, GB, GG</td><td>1/4 each</td><td class="num">1</td><td>⦃Yes⦄</td></tr>
+      <tr><td>d</td><td>3, 7, 10, 12</td><td>−0.6, 0.3, 0.3, 0.2</td><td class="num">0.2</td><td>⦃No⦄: a probability cannot be negative</td></tr>
+    </tbody></table></div>
+    <p>Note (b): X is not a number (card suits). The table is still a probability distribution; you just cannot compute a mean from it.</p></div></div>
+
+  <div class="ex"><div class="q"><span class="tag">Exercises 7–11 · page 263 <span class="src">Slides</span></span><p>Determine whether the distribution represents a probability distribution. If it does not, state why.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th>#</th><th>X</th><th>P(X)</th><th class="num">ΣP(X)</th><th>Verdict and reason</th></tr></thead><tbody>
+      <tr><td>7</td><td>15, 16, 20, 25</td><td>0.2, 0.5, 0.7, −0.8</td><td class="num">0.6</td><td>⦃No⦄: −0.8 &lt; 0 (and the sum is 0.6)</td></tr>
+      <tr><td>8</td><td>5, 7, 9</td><td>0.6, 0.8, −0.4</td><td class="num">1.0</td><td>⦃No⦄: the sum is 1 but −0.4 is negative. <strong>Both</strong> rules must hold.</td></tr>
+      <tr><td>9</td><td>−5, −3, 0, 2, 4</td><td>0.1, 0.3, 0.2, 0.3, 0.1</td><td class="num">1.0</td><td>⦃Yes⦄: negative <strong>X</strong> values are allowed; only P(X) must be ≥ 0</td></tr>
+      <tr><td>10</td><td>20, 30, 40, 50</td><td>0.05, 0.35, 0.4, 0.2</td><td class="num">1.0</td><td>⦃Yes⦄</td></tr>
+      <tr><td>11</td><td>3, 6, 9, 1</td><td>0.3, 0.4, 0.3, 0.1</td><td class="num">1.1</td><td>⦃No⦄: the sum is 1.1</td></tr>
+    </tbody></table></div></div></div>
+  <div class="callout trap"><span class="ct">Traps in "is it a distribution?"</span>
+    <p>• Check <strong>both</strong> rules, every time: Exercise 8 sums to 1 and still fails.</p>
+    <p>• Negative <strong>values of X</strong> are fine (a loss of $5, a temperature of −3); negative <strong>probabilities</strong> are not.</p>
+    <p>• "Find the missing probability k": set ΣP(X) = 1, solve, then check 0 ≤ k ≤ 1.</p></div>
+  <ar t="الشرح بالعربي: الشرطان">لكي يكون الجدول توزيعًا احتماليًا يجب أن يتحقق <b>الشرطان معًا</b>: مجموع الاحتمالات = 1، وكل احتمال بين 0 و 1. انتبه: في تمرين 8 المجموع = 1 لكن يوجد احتمال سالب، إذن ليس توزيعًا. أما القيم السالبة لـ <b>X</b> نفسها (مثل خسارة مالية) فمسموحة. وإذا طُلب احتمال مجهول k فاجعل المجموع = 1 وحُلّ المعادلة.</ar>
+</section>

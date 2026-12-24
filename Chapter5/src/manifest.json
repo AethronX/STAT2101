@@ -1,0 +1,37 @@
+[
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/00-Exam-Brief.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-00-Exam-Brief.pdf",
+  "title": "Chapter 5 Exam Brief"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/01-Lesson-5-1-Probability-Distributions.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-01-Lesson-5-1-Probability-Distributions.pdf",
+  "title": "Lesson 5-1 Probability Distributions"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/02-Lesson-5-2-Mean-Variance-Expectation.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-02-Lesson-5-2-Mean-Variance-Expectation.pdf",
+  "title": "Lesson 5-2 Mean, Variance, Expectation"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/03-Lesson-5-3-Binomial.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-03-Lesson-5-3-Binomial.pdf",
+  "title": "Lesson 5-3 Binomial Distribution"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/04-Revision-Pack.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-04-Revision-Pack.pdf",
+  "title": "Chapter 5 Revision Pack"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/05-Questions.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-05-Questions.pdf",
+  "title": "Chapter 5 Exam Questions"
+ },
+ {
+  "src": "/home/user/STAT2101/Chapter5/html/06-Answers.html",
+  "out": "/home/user/STAT2101/Chapter5/STAT2101-Ch5-06-Answers.pdf",
+  "title": "Chapter 5 Full Answers"
+ }
+]

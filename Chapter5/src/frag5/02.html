@@ -1,0 +1,73 @@
+<section id="s52" style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head">
+    <span class="sec-num">5-2</span>
+    <h2>Mean, Variance, Standard Deviation and Expectation
+      <span class="ar">المتوسط والتباين والانحراف المعياري والقيمة المتوقعة لمتغير منفصل</span>
+    </h2>
+  </div>
+
+  <h3>1 · The mean of a random variable <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Mean</div>
+      <p class="fx">μ = X₁·P(X₁) + X₂·P(X₂) + … + Xₙ·P(Xₙ) = ΣX·P(X)</p>
+      <p class="note">Multiply each value by its probability and add. No division by n: the probabilities already do the weighting.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Rounding rule <span class="src">Textbook</span></span>
+      <p>Round μ, σ² and σ to <strong>one more decimal place</strong> than the outcome X. Integer outcomes → one decimal (e.g. 3.5, 4.6). Round only the final answer.</p></div>
+  </div>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-5 · Rolling a die <span class="src">Slides</span></span><p>Find the mean of the number of spots that appear when a die is tossed.</p></div>
+      <div class="a"><p class="fx">μ = 1·⟪1‖6⟫ + 2·⟪1‖6⟫ + 3·⟪1‖6⟫ + 4·⟪1‖6⟫ + 5·⟪1‖6⟫ + 6·⟪1‖6⟫ = ⟪21‖6⟫ = ⦃3.5⦄</p>
+        <p>3.5 can never appear on a die: a mean need not be a possible value. It is the long-run average.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-6 · Children in a family <span class="src">Slides</span></span><p>In families with four children, find the mean number of children who will be girls.</p></div>
+      <div class="a"><p>16 equally likely outcomes (BBBB … GGGG). Counting girls: X = 0, 1, 2, 3, 4 with P = 1/16, 4/16, 6/16, 4/16, 1/16.</p>
+        <p class="fx">μ = 0·⟪1‖16⟫ + 1·⟪4‖16⟫ + 2·⟪6‖16⟫ + 3·⟪4‖16⟫ + 4·⟪1‖16⟫ = ⟪32‖16⟫ = ⦃2⦄</p></div></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-8 · Battery packages <span class="src">Slides</span></span><p>Find the mean of the number of batteries sold over the weekend at a convenience store (Example 5-3).</p></div>
+    <div class="a"><p class="fx">μ = 2(0.20) + 4(0.40) + 6(0.32) + 8(0.08) = 0.40 + 1.60 + 1.92 + 0.64 = ⦃4.56 ≈ 4.6 batteries⦄</p>
+      <p>Extra (not on the slide, for practice): ΣX²P(X) = 0.8 + 6.4 + 11.52 + 5.12 = 23.84, so σ² = 23.84 − 4.56² = 3.0464 and σ ≈ 1.75.</p></div></div>
+  <fig id="batt"/>
+  <ar t="الشرح بالعربي: المتوسط">متوسط المتغير العشوائي {{μ = ΣX·P(X)}}: نضرب كل قيمة في احتمالها ثم نجمع، <b>بدون قسمة على n</b> لأن الاحتمالات هي الأوزان. المتوسط هو نقطة اتزان الرسم، وقد لا يكون من القيم الممكنة (3.5 في رمي النرد). نقرّب الإجابة النهائية لخانة عشرية واحدة أكثر من قيم X.</ar>
+
+  <h3>2 · Variance and standard deviation <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Variance and standard deviation (computational form)</div>
+      <p class="fx">σ² = Σ[X²·P(X)] − μ² &nbsp;&nbsp; σ = √σ²</p>
+      <p class="note">Square X first, then multiply by P(X), add, and subtract μ² once.</p></div>
+    <div class="callout trap" style="margin:0"><span class="ct">Three ways to lose the mark</span>
+      <p>• Using (ΣX·P(X))² in place of ΣX²·P(X).</p><p>• Forgetting to subtract μ², or subtracting μ (not μ²).</p><p>• Reporting σ² when σ was asked (or the reverse).</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-10 · Selecting numbered balls <span class="src">Slides</span></span><p>A box contains 5 balls. Two are numbered 3, one is numbered 4, and two are numbered 5. The balls are mixed and one is selected at random. After a ball is selected, its number is recorded. Then it is replaced. If the experiment is repeated many times, find the variance and standard deviation of the numbers on the balls.</p></div>
+    <div class="a"><p>X = 3, 4, 5 with P(X) = 2/5, 1/5, 2/5 = 0.4, 0.2, 0.4.</p>
+      <p class="fx">μ = 1.2 + 0.8 + 2.0 = 4.0 &nbsp; ΣX²P(X) = 3.6 + 3.2 + 10 = 16.8</p>
+      <p class="fx">σ² = 16.8 − 4.0² = ⦃0.8⦄ &nbsp;&nbsp; σ = √0.8 = ⦃0.894 ≈ 0.9⦄</p></div></div>
+  <fig id="var_cols"/>
+  <div class="ex"><div class="q"><span class="tag">Exercise 2 · Suit sales <span class="src">Slides</span></span><p>The number of suits sold per day at a retail store is shown in the table, with the corresponding probabilities. Find the mean, variance, and standard deviation of the distribution.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th class="num">X</th><th class="num">P(X)</th><th class="num">X·P(X)</th><th class="num">X²·P(X)</th></tr></thead><tbody>
+      SUITROWS
+    </tbody></table></div>
+      <p class="fx">μ = ⦃20.8⦄ &nbsp; σ² = 434.2 − 20.8² = 434.2 − 432.64 = ⦃1.56⦄ &nbsp; σ = √1.56 = ⦃1.249 ≈ 1.2⦄</p>
+      <p>The manager can expect about 20.8 suits per day, give or take about 1.2.</p></div></div>
+  <ar t="الشرح بالعربي: التباين بطريقة الأعمدة">اعمل جدولًا من أربعة أعمدة: X، {{P(X)}}، {{X·P(X)}}، {{X²·P(X)}}. مجموع العمود الثالث هو μ، ومجموع العمود الرابع نطرح منه {{μ²}} <b>مرة واحدة</b> فنحصل على التباين {{σ²}}، ثم الجذر يعطي الانحراف المعياري σ. في مثال الكرات: {{16.8 − 16 = 0.8}} و {{σ = 0.894}}.</ar>
+
+  <h3>3 · Expected value <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Expected value</div>
+    <p>The <strong>expected value</strong> of a discrete random variable of a probability distribution is the theoretical average of the variable: <span class="v">μ = E(X) = ΣX·P(X)</span>. The symbol E(X) is used for the expected value.</p></div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-12 · Winning tickets <span class="src">Slides</span></span><p>One thousand tickets are sold at $1 each for a smart television valued at $750. What is the expected value of the gain if you purchase one ticket?</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table><thead><tr><th></th><th class="num">Win</th><th class="num">Lose</th></tr></thead><tbody>
+      <tr><td>Gain X</td><td class="num">$749</td><td class="num">−$1</td></tr><tr><td>P(X)</td><td class="num">1/1000</td><td class="num">999/1000</td></tr></tbody></table></div>
+      <p>For a win the net gain is $749, since you do not get the cost of the ticket back. For a loss the gain is −$1.</p>
+      <p class="fx">E(X) = 749·⟪1‖1000⟫ + (−1)·⟪999‖1000⟫ = ⦃−$0.25⦄</p>
+      <p>A person would lose, on average, $0.25 on each ticket purchased. A game is <strong>fair</strong> when E(X) = 0 <span class="src">Textbook</span>.</p></div></div>
+  <fig id="ev"/>
+  <ar t="الشرح بالعربي: القيمة المتوقعة">القيمة المتوقعة {{E(X)}} هي نفسها المتوسط μ: متوسط الربح على المدى الطويل. في أسئلة اليانصيب انتبه: الربح الصافي عند الفوز = قيمة الجائزة − ثمن التذكرة ({{750 − 1 = 749}})، وعند الخسارة الربح = −ثمن التذكرة. النتيجة السالبة تعني خسارة في المتوسط، والصفر يعني لعبة عادلة.</ar>
+
+  <h3>4 · One table for three kinds of variable <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table>
+    <caption>The slide's summary table, filled in (Chapter 3 → Chapter 5)</caption>
+    <thead><tr><th>Type of variable</th><th>Mean</th><th>Variance</th><th>Standard deviation</th></tr></thead><tbody>
+    <tr><td>Quantitative data (sample, Ch 3)</td><td class="fx">x̄ = ΣX / n</td><td class="fx">s² = Σ(X − x̄)² / (n − 1)</td><td class="fx">s = √s²</td></tr>
+    <tr><td>Random variable (5-2)</td><td class="fx">μ = ΣX·P(X)</td><td class="fx">σ² = ΣX²·P(X) − μ²</td><td class="fx">σ = √σ²</td></tr>
+    <tr><td>Binomial distribution (5-3)</td><td class="fx">μ = n·p</td><td class="fx">σ² = n·p·q</td><td class="fx">σ = √(n·p·q)</td></tr>
+  </tbody></table></div>
+</section>

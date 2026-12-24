@@ -1,0 +1,97 @@
+<section id="s53" style="--sec:var(--ink-3);--wash:var(--ink-3-wash)">
+  <div class="sec-head">
+    <span class="sec-num">5-3</span>
+    <h2>The Binomial Distribution
+      <span class="ar">توزيع ذي الحدين: الشروط والقانون والجدول B والمتوسط والتباين</span>
+    </h2>
+  </div>
+
+  <h3>1 · When is an experiment binomial? <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">A binomial experiment satisfies four requirements</div>
+    <p>(1) There must be a <strong>fixed number of trials</strong> n. (2) Each trial can have only <strong>two outcomes</strong>, or outcomes that can be reduced to two: success or failure. (3) The outcomes of each trial must be <strong>independent</strong> of one another. (4) The probability of a success must <strong>remain the same</strong> for each trial.</p></div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-15 <span class="src">Slides</span></span><p>Decide whether each experiment is a binomial experiment. If not, state the reason why. (a) Selecting 20 university students and recording their class rank. (b) Selecting 20 students from a university and recording their gender. (c) Drawing five cards from a deck without replacement and recording whether they are red or black cards. (d) Selecting five students from a large school and asking them if they are on the dean's list. (e) Recording the number of children in 50 randomly selected families.</p></div>
+    <div class="a"><p>(a) ⦃No⦄: five possible outcomes (freshman, sophomore, junior, senior, graduate). (b) ⦃Yes⦄: all four requirements are met. (c) ⦃No⦄: the cards are not replaced, so the events are not independent. (d) ⦃Yes⦄: all four are met. (e) ⦃No⦄: more than two categories for the answers.</p></div></div>
+  <fig id="binom_req"/>
+  <ar t="الشرح بالعربي: متى تكون التجربة ذات حدين؟">أربعة شروط معًا: (1) عدد محاولات <b>ثابت</b> n، (2) لكل محاولة <b>ناتجان فقط</b> نجاح أو فشل (ويمكن اختصار النواتج إلى اثنين)، (3) المحاولات <b>مستقلة</b>، (4) احتمال النجاح p <b>ثابت</b> في كل محاولة. السحب بدون إرجاع من مجموعة صغيرة يكسر الاستقلال، أما من مجتمع كبير جدًا (طلاب مدرسة كبيرة) فنعتبره مستقلًا تقريبًا.</ar>
+
+  <h3>2 · The binomial formula <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Binomial probability formula</div>
+      <p>The outcomes of a binomial experiment and the corresponding probabilities of these outcomes are called a <strong>binomial distribution</strong>. In a binomial experiment, the probability of <strong>exactly X</strong> successes in n trials is</p>
+      <p class="fx">P(X) = ⟪n!‖(n − X)! X!⟫ · p<sup>X</sup> · q<sup>n−X</sup></p></div>
+    <div class="tbl-wrap" style="margin:0"><table><caption>Notation for the binomial distribution</caption><tbody>
+      <tr><td>P(S), P(F)</td><td>symbols for the probability of success, of failure</td></tr>
+      <tr><td>p</td><td>numerical probability of a success: P(S) = p</td></tr>
+      <tr><td>q</td><td>numerical probability of a failure: P(F) = 1 − p = q</td></tr>
+      <tr><td>n</td><td>number of trials</td></tr>
+      <tr><td>X</td><td>number of successes in n trials; 0 ≤ X ≤ n, X = 0, 1, 2, …, n</td></tr></tbody></table></div>
+  </div>
+  <fig id="anatomy"/>
+  <p>The slides' four-step chain: <strong>n</strong> (number of trials) → <strong>X</strong> (successes) → <strong>p</strong> (probability of success) → <strong>P(X = ?)</strong>. Write the four values before you touch the formula.</p>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-16 · Tossing coins <span class="src">Slides</span></span><p>A coin is tossed 3 times. Find the probability of getting exactly two heads.</p></div>
+      <div class="a"><p><strong>By the sample space:</strong> three ways (HHT, HTH, THH) out of 8: <span class="ans">3/8 = 0.375</span>.</p>
+        <p><strong>By the formula:</strong> n = 3, X = 2, p = q = 1/2:</p>
+        <p class="fx">P(2) = ⟪3!‖1! 2!⟫ (½)²(½)¹ = 3 · ⟪1‖8⟫ = ⦃0.375⦄</p>
+        <p><strong>By Table B:</strong> n = 3, X = 2, p = 0.5 → 0.375 (figure below).</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-17 · Survey on doctor visits <span class="src">Slides</span></span><p>A survey found that one out of five Americans says he or she has visited a doctor in any given month. If 10 people are selected at random, find the probability that exactly 3 will have visited a doctor last month.</p></div>
+      <div class="a"><p>n = 10, X = 3, p = 1/5, q = 4/5.</p>
+        <p class="fx">P(3) = ⟪10!‖7! 3!⟫ (⅕)³(⅘)⁷ = 120 × 0.008 × 0.2097 ≈ ⦃0.201⦄</p>
+        <p>There is a 0.201 probability that in a random sample of 10 people, exactly 3 of them visited a doctor in the last month.</p></div></div>
+  </div>
+  <fig id="tableb"/>
+  <ar t="الشرح بالعربي: القانون خطوة بخطوة">اكتب أولًا الأربعة: n عدد المحاولات، X عدد النجاحات المطلوب، p احتمال النجاح، و {{q = 1 − p}}. ثم {{P(X) = nCX · pˣ · qⁿ⁻ˣ}}. الجزء {{n!/((n−X)!X!)}} هو عدد الترتيبات (يمكن حسابه بزر {{nCr}} في الآلة الحاسبة). تأكد أن مجموع الأسّين = n. وإذا كانت p من قيم الجدول B فاقرأ الجواب مباشرة منه.</ar>
+
+  <h3>3 · "At least", "at most", "between": adding probabilities <span class="src">Slides</span></h3>
+  <fig id="words"/>
+  <div class="ex"><div class="q"><span class="tag">Example 5-18 · Survey on employment <span class="src">Slides</span></span><p>A survey from Teenage Research Unlimited found that 30% of teenage consumers receive their spending money from part-time jobs. If 5 teenagers are selected at random, find the probability that at least 3 of them will have part-time jobs.</p></div>
+    <div class="a"><p>n = 5, p = 0.3, q = 0.7, "at least 3" = 3, 4 or 5.</p>
+      <p class="fx">P(3) = ⟪5!‖2! 3!⟫(0.3)³(0.7)² ≈ 0.132 &nbsp; P(4) = ⟪5!‖1! 4!⟫(0.3)⁴(0.7)¹ ≈ 0.028 &nbsp; P(5) = ⟪5!‖0! 5!⟫(0.3)⁵(0.7)⁰ ≈ 0.002</p>
+      <p class="fx">P(at least three teenagers have part-time jobs) = 0.132 + 0.028 + 0.002 = ⦃0.162⦄</p>
+      <p class="note">Unrounded the sum is 0.1631; the slide adds the rounded pieces. Either is accepted when the method is shown.</p></div></div>
+  <fig id="ex518"/>
+  <div class="ex"><div class="q"><span class="tag">Example 5-21 · Driving while intoxicated <span class="src">Slides</span></span><p>A report from the Secretary of Health and Human Services stated that 70% of single-vehicle traffic fatalities that occur at night on weekends involve an intoxicated driver. If a sample of 15 single-vehicle traffic fatalities that occur on a weekend night is selected, find the probability that between 10 and 15, inclusive, accidents involved drivers who were intoxicated.</p></div>
+    <div class="a"><p>n = 15, p = 0.70, X = 10, 11, 12, 13, 14 or 15. From Table B:</p>
+      <p class="fx">P(10) = 0.206 &nbsp; P(11) = 0.219 &nbsp; P(12) = 0.170 &nbsp; P(13) = 0.092 &nbsp; P(14) = 0.031 &nbsp; P(15) = 0.005</p>
+      <p class="fx">P(10 ≤ X ≤ 15) = 0.206 + 0.219 + 0.170 + 0.092 + 0.031 + 0.005 = ⦃0.723⦄</p>
+      <p>Hence, the probability that between 10 and 15 drivers, inclusive, were intoxicated is 0.723.</p></div></div>
+  <fig id="ex521"/>
+  <div class="callout tip"><span class="ct">The complement saves time</span>
+    <p>"At least 1" = 1 − P(0). "At least 2" = 1 − [P(0) + P(1)]. Use it when the direct list is longer than the complement list (Exercise 7a below).</p></div>
+  <ar t="الشرح بالعربي: على الأقل وعلى الأكثر">«على الأقل 3» تعني 3 أو أكثر: نجمع {{P(3) + P(4) + … + P(n)}}. «على الأكثر 3» تعني 3 أو أقل: {{P(0) + … + P(3)}}. «أكثر من 3» لا تشمل 3. و«بين 10 و 15 شاملًا» تشمل الطرفين. إذا كانت القائمة طويلة نستخدم المكمّل: {{P(X ≥ 2) = 1 − P(0) − P(1)}}.</ar>
+
+  <h3>4 · Mean, variance and standard deviation of a binomial <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Shortcut formulas for the binomial distribution</div>
+    <p class="fx">Mean: μ = n·p &nbsp;&nbsp; Variance: σ² = n·p·q &nbsp;&nbsp; Standard deviation: σ = √(n·p·q)</p></div>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-22 · Tossing a coin <span class="src">Slides</span></span><p>A coin is tossed 4 times. Find the mean, variance, and standard deviation of the number of heads that will be obtained.</p></div>
+      <div class="a"><p class="fx">μ = 4 · ½ = ⦃2⦄ &nbsp; σ² = 4 · ½ · ½ = ⦃1⦄ &nbsp; σ = √1 = ⦃1⦄</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-23 · Rolling a die <span class="src">Slides</span></span><p>An 8-sided die (with the numbers 1 through 8 on the faces) is rolled 560 times. Find the mean, variance, and standard deviation of the number of 7s that will be rolled.</p></div>
+      <div class="a"><p>n = 560, p = 1/8, q = 7/8.</p><p class="fx">μ = 560/8 = ⦃70⦄ &nbsp; σ² = 560 · ⅛ · ⅞ = ⦃61.25⦄ &nbsp; σ = √61.25 = ⦃7.83⦄</p></div></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-24 · Intoxicated drivers <span class="src">Slides</span></span><p>The Sourcebook of Criminal Justice Statistics states that 65% of Americans favor sentencing drunk drivers to jail even if they have not caused an accident. If a random number of 1000 individuals is selected, find the mean, variance, and standard deviation of the people who feel this way.</p></div>
+    <div class="a"><p>n = 1000, p = 0.65, q = 0.35.</p>
+      <p class="fx">μ = 1000 × 0.65 = ⦃650⦄ &nbsp; σ² = 1000 × 0.65 × 0.35 = ⦃227.5⦄ &nbsp; σ = √227.5 = ⦃15.08⦄</p>
+      <p class="note"><strong>Watch the slide:</strong> the handwritten line reads σ² = 1000 × 0.65 × 0.<strong>75</strong>. It must be q = 0.<strong>35</strong> (q = 1 − 0.65). With 0.75 you would get 487.5, which is wrong.</p></div></div>
+  <fig id="shapes"/>
+  <ar t="الشرح بالعربي: المتوسط والتباين لذي الحدين">لا تحتاج جدولًا: {{μ = np}} و {{σ² = npq}} و {{σ = √(npq)}}. احسب q دائمًا من {{q = 1 − p}} (في مثال 5-24: {{q = 0.35}} وليس 0.75 كما كُتب باليد على الشريحة). المتوسط np هو عدد النجاحات «المتوقع»، والتوزيع ملتوٍ لليمين إذا كانت p صغيرة، ومتماثل عند {{p = 0.5}}.</ar>
+
+  <h3>5 · The textbook exercises on the slides <span class="src">Slides</span></h3>
+  <div class="ex"><div class="q"><span class="tag">Exercise 7 · page 283 · Belief in UFOs <span class="src">Slides</span></span><p>A survey found that 10% of Americans believe that they have seen a UFO. For a sample of 10 people, find each probability: (a) that at least 2 people believe that they have seen a UFO; (b) that 2 or 3 people believe that they have seen a UFO; (c) that exactly 1 person believes that he or she has seen a UFO.</p></div>
+    <div class="a"><p>n = 10, p = 0.1. Table B: P(0) = 0.349, P(1) = 0.387, P(2) = 0.194, P(3) = 0.057.</p>
+      <p>(a) P(X ≥ 2) = 1 − [P(0) + P(1)] = 1 − (0.349 + 0.387) = ⦃0.264⦄ (complement: 2 terms instead of 9).</p>
+      <p>(b) P(2) + P(3) = 0.194 + 0.057 = ⦃0.251⦄. &nbsp; (c) P(1) = ⦃0.387⦄.</p></div></div>
+  <div class="ex"><div class="q"><span class="tag">Exercise 17 · page 284 <span class="src">Slides</span></span><p>Find the mean, variance, and standard deviation for each of the values of n and p when the conditions for the binomial distribution are met. (a) n = 100, p = 0.75; (b) n = 300, p = 0.3; (c) n = 20, p = 0.5; (d) n = 10, p = 0.8.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table><thead><tr><th></th><th class="num">n</th><th class="num">p</th><th class="num">μ = np</th><th class="num">σ² = npq</th><th class="num">σ</th></tr></thead><tbody>EX17ROWS</tbody></table></div></div></div>
+  <div class="ex"><div class="q"><span class="tag">Board work on the slides <span class="src">Slides · handwritten</span></span><p>The handwritten exercises next to Exercise 17: (i) n = 200, p = 0.32: mean, variance and standard deviation; (ii) n = 7, p = 0.14: P(2 or 3); (iii) n = 3, p = 0.6: P(0) and P(3).</p></div>
+    <div class="a"><p>(i) μ = 200 × 0.32 = ⦃64⦄, σ² = 200 × 0.32 × 0.68 = ⦃43.52⦄, σ = ⦃6.6⦄.</p>
+      <p>(ii) P(2) = ₇C₂(0.14)²(0.86)⁵ = 0.194, P(3) = ₇C₃(0.14)³(0.86)⁴ = 0.053, so P(2 or 3) ≈ ⦃0.24⦄ (board: 0.19 + 0.05).</p>
+      <p>(iii) P(0) = ₃C₀ p⁰q³ = 0.4³ = ⦃0.064⦄; P(3) = p³ = 0.6³ = ⦃0.216⦄. Run backwards: if P(3) = 0.216 then p = ∛0.216 = 0.6.</p></div></div>
+
+  <h3>6 · Binomial in R (Lab 7: Binomial &amp; Normal Probability) <span class="src">Outline</span></h3>
+  <pre class="rout">ROUT_BINOM</pre>
+    <div><p><strong>dbinom(x, size = n, prob = p)</strong> = P(X = x), exactly.</p>
+      <p><strong>pbinom(x, n, p)</strong> = P(X ≤ x), at most. So "at least 3" is <span class="v">1 − pbinom(2, 5, 0.3)</span>.</p>
+      <p>R uses exact values (0.1631), the slides add Table B values (0.162).</p>
+      <ar t="R بالعربي">{{dbinom}} يعطي احتمال «بالضبط»، و {{pbinom}} يعطي «على الأكثر». لـ«على الأقل 3» نكتب {{1 - pbinom(2, 5, 0.3)}}.</ar></div>
+</section>

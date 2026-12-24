@@ -1,0 +1,815 @@
+<title>Lesson 5-2 Mean, Variance, Expectation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+span.g{text-transform:none}
+pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--ink-4);border-radius:3px;padding:7px 10px;margin:6px 0 8px;white-space:pre-wrap;break-inside:avoid;color:var(--fg)}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 5: Discrete Probability Distributions</p>
+  <div class="meta-strip"><span class="chip"><strong>Slides</strong> + Textbook</span><span class="chip"><strong>File</strong> 3 / 7</span></div>
+</header>
+<section id="s52" style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head">
+    <span class="sec-num">5-2</span>
+    <h2>Mean, Variance, Standard Deviation and Expectation
+      <span class="ar">المتوسط والتباين والانحراف المعياري والقيمة المتوقعة لمتغير منفصل</span>
+    </h2>
+  </div>
+
+  <h3>1 · The mean of a random variable <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Mean</div>
+      <p class="fx"><span class="g">μ</span> = X₁·P(X₁) + X₂·P(X₂) + … + Xₙ·P(Xₙ) = <span class="g">Σ</span>X·P(X)</p>
+      <p class="note">Multiply each value by its probability and add. No division by n: the probabilities already do the weighting.</p></div>
+    <div class="callout note" style="margin:0"><span class="ct">Rounding rule <span class="src">Textbook</span></span>
+      <p>Round <span class="g">μ</span>, <span class="g">σ²</span> and <span class="g">σ</span> to <strong>one more decimal place</strong> than the outcome X. Integer outcomes → one decimal (e.g. 3.5, 4.6). Round only the final answer.</p></div>
+  </div>
+  <div class="cols2">
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-5 · Rolling a die <span class="src">Slides</span></span><p>Find the mean of the number of spots that appear when a die is tossed.</p></div>
+      <div class="a"><p class="fx"><span class="g">μ</span> = 1·<span class="frac"><span class="num">1</span><span class="den">6</span></span> + 2·<span class="frac"><span class="num">1</span><span class="den">6</span></span> + 3·<span class="frac"><span class="num">1</span><span class="den">6</span></span> + 4·<span class="frac"><span class="num">1</span><span class="den">6</span></span> + 5·<span class="frac"><span class="num">1</span><span class="den">6</span></span> + 6·<span class="frac"><span class="num">1</span><span class="den">6</span></span> = <span class="frac"><span class="num">21</span><span class="den">6</span></span> = <span class="ans">3.5</span></p>
+        <p>3.5 can never appear on a die: a mean need not be a possible value. It is the long-run average.</p></div></div>
+    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-6 · Children in a family <span class="src">Slides</span></span><p>In families with four children, find the mean number of children who will be girls.</p></div>
+      <div class="a"><p>16 equally likely outcomes (BBBB … GGGG). Counting girls: X = 0, 1, 2, 3, 4 with P = 1/16, 4/16, 6/16, 4/16, 1/16.</p>
+        <p class="fx"><span class="g">μ</span> = 0·<span class="frac"><span class="num">1</span><span class="den">16</span></span> + 1·<span class="frac"><span class="num">4</span><span class="den">16</span></span> + 2·<span class="frac"><span class="num">6</span><span class="den">16</span></span> + 3·<span class="frac"><span class="num">4</span><span class="den">16</span></span> + 4·<span class="frac"><span class="num">1</span><span class="den">16</span></span> = <span class="frac"><span class="num">32</span><span class="den">16</span></span> = <span class="ans">2</span></p></div></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-8 · Battery packages <span class="src">Slides</span></span><p>Find the mean of the number of batteries sold over the weekend at a convenience store (Example 5-3).</p></div>
+    <div class="a"><p class="fx"><span class="g">μ</span> = 2(0.20) + 4(0.40) + 6(0.32) + 8(0.08) = 0.40 + 1.60 + 1.92 + 0.64 = <span class="ans">4.56 ≈ 4.6 batteries</span></p>
+      <p>Extra (not on the slide, for practice): <span class="g">Σ</span>X²P(X) = 0.8 + 6.4 + 11.52 + 5.12 = 23.84, so <span class="g">σ²</span> = 23.84 − 4.56² = 3.0464 and <span class="g">σ</span> ≈ 1.75.</p></div></div>
+  <figure class="dg"><svg viewBox="0 0 680 302" style="max-width:680px" role="img" aria-label="Bars at 2, 4, 6, 8 with heights 0.20, 0.40, 0.32, 0.08; a triangle under 4.56 marks the mean as the balance point, and a bar shows one standard deviation either side" xmlns="http://www.w3.org/2000/svg">
+<line x1="70.0" y1="200.0" x2="630.0" y2="200.0" class="ln"/>
+<line x1="101.1" y1="200.0" x2="101.1" y2="205.0" class="ln"/>
+<text x="101.1" y="218.0" text-anchor="middle" class="m soft">1</text>
+<line x1="163.3" y1="200.0" x2="163.3" y2="205.0" class="ln"/>
+<text x="163.3" y="218.0" text-anchor="middle" class="m soft">2</text>
+<line x1="225.6" y1="200.0" x2="225.6" y2="205.0" class="ln"/>
+<text x="225.6" y="218.0" text-anchor="middle" class="m soft">3</text>
+<line x1="287.8" y1="200.0" x2="287.8" y2="205.0" class="ln"/>
+<text x="287.8" y="218.0" text-anchor="middle" class="m soft">4</text>
+<line x1="350.0" y1="200.0" x2="350.0" y2="205.0" class="ln"/>
+<text x="350.0" y="218.0" text-anchor="middle" class="m soft">5</text>
+<line x1="412.2" y1="200.0" x2="412.2" y2="205.0" class="ln"/>
+<text x="412.2" y="218.0" text-anchor="middle" class="m soft">6</text>
+<line x1="474.4" y1="200.0" x2="474.4" y2="205.0" class="ln"/>
+<text x="474.4" y="218.0" text-anchor="middle" class="m soft">7</text>
+<line x1="536.7" y1="200.0" x2="536.7" y2="205.0" class="ln"/>
+<text x="536.7" y="218.0" text-anchor="middle" class="m soft">8</text>
+<line x1="598.9" y1="200.0" x2="598.9" y2="205.0" class="ln"/>
+<text x="598.9" y="218.0" text-anchor="middle" class="m soft">9</text>
+<line x1="70.0" y1="30.0" x2="70.0" y2="200.0" class="ln"/>
+<text x="62.0" y="164.0" text-anchor="end" class="sm soft">0.1</text>
+<line x1="66.0" y1="160.0" x2="70.0" y2="160.0" class="ln"/>
+<text x="62.0" y="124.0" text-anchor="end" class="sm soft">0.2</text>
+<line x1="66.0" y1="120.0" x2="70.0" y2="120.0" class="ln"/>
+<text x="62.0" y="84.0" text-anchor="end" class="sm soft">0.3</text>
+<line x1="66.0" y1="80.0" x2="70.0" y2="80.0" class="ln"/>
+<text x="62.0" y="44.0" text-anchor="end" class="sm soft">0.4</text>
+<line x1="66.0" y1="40.0" x2="70.0" y2="40.0" class="ln"/>
+<rect x="126.0" y="120.0" width="74.7" height="80.0" rx="0" class="wash3 ln s3"/>
+<rect x="250.4" y="40.0" width="74.7" height="160.0" rx="0" class="wash3 ln s3"/>
+<rect x="374.9" y="72.0" width="74.7" height="128.0" rx="0" class="wash3 ln s3"/>
+<rect x="499.3" y="168.0" width="74.7" height="32.0" rx="0" class="wash3 ln s3"/>
+<text x="163.3" y="114.0" text-anchor="middle" class="sm b">0.20</text>
+<text x="287.8" y="34.0" text-anchor="middle" class="sm b">0.40</text>
+<text x="412.2" y="66.0" text-anchor="middle" class="sm b">0.32</text>
+<text x="536.7" y="162.0" text-anchor="middle" class="sm b">0.08</text>
+<polygon points="322.6,202.0 311.6,222.0 333.6,222.0" class="fA ln sA"/>
+<text x="322.6" y="240.0" text-anchor="middle" class="m b tA">μ = ΣX·P(X) = 4.56 (balance point)</text>
+<line x1="214.0" y1="262.0" x2="431.2" y2="262.0" class="ln sA thick"/>
+<line x1="214.0" y1="256.0" x2="214.0" y2="268.0" class="ln sA"/>
+<line x1="431.2" y1="256.0" x2="431.2" y2="268.0" class="ln sA"/>
+<text x="441.2" y="266.0" text-anchor="start" class="sm b tA">μ ± σ, σ = 1.75</text>
+<text x="350.0" y="292.0" text-anchor="middle" class="m b">X = number of batteries in a package</text>
+</svg><figcaption>Examples 5-3 and 5-8. Frequencies 5, 10, 8, 2 out of 25 packs become probabilities 0.20, 0.40, 0.32, 0.08. The mean <span class="g">μ</span> = 4.56 is where the graph would balance; it is <strong>not</strong> one of the values of X, which is fine.<span class="ar">المثالان <span dir="ltr" style="white-space:nowrap">5-3</span> و <span dir="ltr" style="white-space:nowrap">5-8</span>: التكرارات 5 و <span dir="ltr" style="white-space:nowrap">10</span> و 8 و 2 من <span dir="ltr" style="white-space:nowrap">25</span> عبوة تتحول إلى احتمالات <span dir="ltr" style="white-space:nowrap">0.20</span> و <span dir="ltr" style="white-space:nowrap">0.40</span> و <span dir="ltr" style="white-space:nowrap">0.32</span> و <span dir="ltr" style="white-space:nowrap">0.08</span>. المتوسط <span dir="ltr" style="white-space:nowrap"><span class="g">μ</span> = 4.56</span> هو نقطة اتزان الرسم، وليس من الضروري أن يكون إحدى قيم X.</span></figcaption></figure>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: المتوسط</span>متوسط المتغير العشوائي <span class="v" dir="ltr"><span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</span>: نضرب كل قيمة في احتمالها ثم نجمع، <b>بدون قسمة على n</b> لأن الاحتمالات هي الأوزان. المتوسط هو نقطة اتزان الرسم، وقد لا يكون من القيم الممكنة (3.5 في رمي النرد). نقرّب الإجابة النهائية لخانة عشرية واحدة أكثر من قيم X.</div>
+
+  <h3>2 · Variance and standard deviation <span class="src">Slides</span></h3>
+  <div class="cols2">
+    <div class="formula" style="margin:0"><div class="label">Variance and standard deviation (computational form)</div>
+      <p class="fx"><span class="g">σ²</span> = <span class="g">Σ</span>[X²·P(X)] − <span class="g">μ</span>² &nbsp;&nbsp; <span class="g">σ</span> = √<span class="g">σ²</span></p>
+      <p class="note">Square X first, then multiply by P(X), add, and subtract <span class="g">μ</span>² once.</p></div>
+    <div class="callout trap" style="margin:0"><span class="ct">Three ways to lose the mark</span>
+      <p>• Using (<span class="g">Σ</span>X·P(X))² in place of <span class="g">Σ</span>X²·P(X).</p><p>• Forgetting to subtract <span class="g">μ</span>², or subtracting <span class="g">μ</span> (not <span class="g">μ</span>²).</p><p>• Reporting <span class="g">σ²</span> when <span class="g">σ</span> was asked (or the reverse).</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-10 · Selecting numbered balls <span class="src">Slides</span></span><p>A box contains 5 balls. Two are numbered 3, one is numbered 4, and two are numbered 5. The balls are mixed and one is selected at random. After a ball is selected, its number is recorded. Then it is replaced. If the experiment is repeated many times, find the variance and standard deviation of the numbers on the balls.</p></div>
+    <div class="a"><p>X = 3, 4, 5 with P(X) = 2/5, 1/5, 2/5 = 0.4, 0.2, 0.4.</p>
+      <p class="fx"><span class="g">μ</span> = 1.2 + 0.8 + 2.0 = 4.0 &nbsp; <span class="g">Σ</span>X²P(X) = 3.6 + 3.2 + 10 = 16.8</p>
+      <p class="fx"><span class="g">σ²</span> = 16.8 − 4.0² = <span class="ans">0.8</span> &nbsp;&nbsp; <span class="g">σ</span> = √0.8 = <span class="ans">0.894 ≈ 0.9</span></p></div></div>
+  <figure class="dg"><svg viewBox="0 0 740 176" style="max-width:740px" role="img" aria-label="Four-column table X, P(X), X·P(X), X²·P(X) for the balls example with column totals 4.0 and 16.8, then the variance 0.8 and standard deviation 0.894" xmlns="http://www.w3.org/2000/svg"><defs><marker id="v1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect x="20.0" y="14.0" width="100.0" height="28.0" rx="3" class="wash1 ln s1"/>
+<text x="70.0" y="33.0" text-anchor="middle" class="m b t1">X</text>
+<rect x="120.0" y="14.0" width="100.0" height="28.0" rx="3" class="wash1 ln s1"/>
+<text x="170.0" y="33.0" text-anchor="middle" class="m b t1">P(X)</text>
+<rect x="240.0" y="14.0" width="100.0" height="28.0" rx="3" class="wash1 ln s1"/>
+<text x="290.0" y="33.0" text-anchor="middle" class="m b t1">X · P(X)</text>
+<rect x="370.0" y="14.0" width="100.0" height="28.0" rx="3" class="wash1 ln s1"/>
+<text x="420.0" y="33.0" text-anchor="middle" class="m b t1">X² · P(X)</text>
+<text x="70.0" y="66.0" text-anchor="middle" class="m">3</text>
+<text x="170.0" y="66.0" text-anchor="middle" class="m">0.4</text>
+<text x="290.0" y="66.0" text-anchor="middle" class="m">1.2</text>
+<text x="420.0" y="66.0" text-anchor="middle" class="m">3.6</text>
+<text x="70.0" y="94.0" text-anchor="middle" class="m">4</text>
+<text x="170.0" y="94.0" text-anchor="middle" class="m">0.2</text>
+<text x="290.0" y="94.0" text-anchor="middle" class="m">0.8</text>
+<text x="420.0" y="94.0" text-anchor="middle" class="m">3.2</text>
+<text x="70.0" y="122.0" text-anchor="middle" class="m">5</text>
+<text x="170.0" y="122.0" text-anchor="middle" class="m">0.4</text>
+<text x="290.0" y="122.0" text-anchor="middle" class="m">2.0</text>
+<text x="420.0" y="122.0" text-anchor="middle" class="m">10.0</text>
+<line x1="240.0" y1="136.0" x2="340.0" y2="136.0" class="ln"/>
+<line x1="370.0" y1="136.0" x2="470.0" y2="136.0" class="ln"/>
+<text x="290.0" y="156.0" text-anchor="middle" class="m b tA">μ = 4.0</text>
+<text x="420.0" y="156.0" text-anchor="middle" class="m b tA">Σ = 16.8</text>
+<rect x="515.0" y="40.0" width="210.0" height="118.0" rx="5" class="washA ln sA"/>
+<text x="620.0" y="64.0" text-anchor="middle" class="m b">σ² = ΣX²·P(X) − μ²</text>
+<text x="620.0" y="90.0" text-anchor="middle" class="m">= 16.8 − 4² = 0.8</text>
+<text x="620.0" y="120.0" text-anchor="middle" class="m b tA">σ = √0.8 = 0.894</text>
+<text x="620.0" y="146.0" text-anchor="middle" class="sm soft">subtract μ² once, at the end</text>
+<line x1="470.0" y1="156.0" x2="512.0" y2="100.0" class="ln sA" marker-end="url(#v1-arr)"/>
+</svg><figcaption>Example 5-10, the column method. Sum the X·P(X) column for <span class="g">μ</span> and the X²·P(X) column for <span class="g">Σ</span>X²P(X); then subtract <span class="g">μ</span>² <strong>once</strong>. Squaring the sum, or subtracting <span class="g">μ</span>² in every row, are the classic errors.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">5-10</span> بطريقة الأعمدة: مجموع عمود <span dir="ltr" style="white-space:nowrap">X·P(X)</span> هو <span class="g">μ</span>، ومجموع عمود <span dir="ltr" style="white-space:nowrap">X²·P(X)</span> نطرح منه <span dir="ltr" style="white-space:nowrap"><span class="g">μ</span>²</span> مرة واحدة فقط في النهاية. الأخطاء المشهورة: تربيع المجموع، أو طرح <span dir="ltr" style="white-space:nowrap"><span class="g">μ</span>²</span> في كل صف.</span></figcaption></figure>
+  <div class="ex"><div class="q"><span class="tag">Exercise 2 · Suit sales <span class="src">Slides</span></span><p>The number of suits sold per day at a retail store is shown in the table, with the corresponding probabilities. Find the mean, variance, and standard deviation of the distribution.</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table>
+      <thead><tr><th class="num">X</th><th class="num">P(X)</th><th class="num">X·P(X)</th><th class="num">X²·P(X)</th></tr></thead><tbody>
+      <tr><td class="num">19</td><td class="num">0.2</td><td class="num">3.8</td><td class="num">72.2</td></tr><tr><td class="num">20</td><td class="num">0.2</td><td class="num">4.0</td><td class="num">80.0</td></tr><tr><td class="num">21</td><td class="num">0.3</td><td class="num">6.3</td><td class="num">132.3</td></tr><tr><td class="num">22</td><td class="num">0.2</td><td class="num">4.4</td><td class="num">96.8</td></tr><tr><td class="num">23</td><td class="num">0.1</td><td class="num">2.3</td><td class="num">52.9</td></tr><tr><td></td><td class="num">1.0</td><td class="num"><strong>20.8</strong></td><td class="num"><strong>434.2</strong></td></tr>
+    </tbody></table></div>
+      <p class="fx"><span class="g">μ</span> = <span class="ans">20.8</span> &nbsp; <span class="g">σ²</span> = 434.2 − 20.8² = 434.2 − 432.64 = <span class="ans">1.56</span> &nbsp; <span class="g">σ</span> = √1.56 = <span class="ans">1.249 ≈ 1.2</span></p>
+      <p>The manager can expect about 20.8 suits per day, give or take about 1.2.</p></div></div>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: التباين بطريقة الأعمدة</span>اعمل جدولًا من أربعة أعمدة: X، <span class="v" dir="ltr">P(X)</span>، <span class="v" dir="ltr">X·P(X)</span>، <span class="v" dir="ltr">X²·P(X)</span>. مجموع العمود الثالث هو <span class="g">μ</span>، ومجموع العمود الرابع نطرح منه <span class="v" dir="ltr"><span class="g">μ</span>²</span> <b>مرة واحدة</b> فنحصل على التباين <span class="v" dir="ltr"><span class="g">σ²</span></span>، ثم الجذر يعطي الانحراف المعياري <span class="g">σ</span>. في مثال الكرات: <span class="v" dir="ltr">16.8 − 16 = 0.8</span> و <span class="v" dir="ltr"><span class="g">σ</span> = 0.894</span>.</div>
+
+  <h3>3 · Expected value <span class="src">Slides</span></h3>
+  <div class="formula"><div class="label">Expected value</div>
+    <p>The <strong>expected value</strong> of a discrete random variable of a probability distribution is the theoretical average of the variable: <span class="v"><span class="g">μ</span> = E(X) = <span class="g">Σ</span>X·P(X)</span>. The symbol E(X) is used for the expected value.</p></div>
+  <div class="ex"><div class="q"><span class="tag">Example 5-12 · Winning tickets <span class="src">Slides</span></span><p>One thousand tickets are sold at $1 each for a smart television valued at $750. What is the expected value of the gain if you purchase one ticket?</p></div>
+    <div class="a"><div class="tbl-wrap" style="margin:0"><table><thead><tr><th></th><th class="num">Win</th><th class="num">Lose</th></tr></thead><tbody>
+      <tr><td>Gain X</td><td class="num">$749</td><td class="num">−$1</td></tr><tr><td>P(X)</td><td class="num">1/1000</td><td class="num">999/1000</td></tr></tbody></table></div>
+      <p>For a win the net gain is $749, since you do not get the cost of the ticket back. For a loss the gain is −$1.</p>
+      <p class="fx">E(X) = 749·<span class="frac"><span class="num">1</span><span class="den">1000</span></span> + (−1)·<span class="frac"><span class="num">999</span><span class="den">1000</span></span> = <span class="ans">−$0.25</span></p>
+      <p>A person would lose, on average, $0.25 on each ticket purchased. A game is <strong>fair</strong> when E(X) = 0 <span class="src">Textbook</span>.</p></div></div>
+  <figure class="dg"><svg viewBox="0 0 740 180" style="max-width:740px" role="img" aria-label="Number line with a heavy dot at minus one dollar (probability 999/1000) and a small dot at 749 dollars (probability 1/1000); the expected value marker sits just below zero at minus 25 cents" xmlns="http://www.w3.org/2000/svg">
+<line x1="40.0" y1="90.0" x2="700.0" y2="90.0" class="ln"/>
+<line x1="86.0" y1="90.0" x2="86.0" y2="95.0" class="ln"/>
+<text x="86.0" y="110.0" text-anchor="middle" class="sm soft">$0</text>
+<line x1="239.5" y1="90.0" x2="239.5" y2="95.0" class="ln"/>
+<text x="239.5" y="110.0" text-anchor="middle" class="sm soft">$200</text>
+<line x1="393.0" y1="90.0" x2="393.0" y2="95.0" class="ln"/>
+<text x="393.0" y="110.0" text-anchor="middle" class="sm soft">$400</text>
+<line x1="546.5" y1="90.0" x2="546.5" y2="95.0" class="ln"/>
+<text x="546.5" y="110.0" text-anchor="middle" class="sm soft">$600</text>
+<line x1="700.0" y1="90.0" x2="700.0" y2="95.0" class="ln"/>
+<text x="700.0" y="110.0" text-anchor="middle" class="sm soft">$800</text>
+<circle cx="85.3" cy="90.0" r="8" class="f2 ln s2"/>
+<text x="85.3" y="62.0" text-anchor="middle" class="m b t2">lose: −$1</text>
+<text x="85.3" y="44.0" text-anchor="middle" class="sm t2">P = 999/1000</text>
+<circle cx="660.9" cy="90.0" r="3" class="fA"/>
+<text x="660.9" y="62.0" text-anchor="middle" class="m b tA">win: +$749</text>
+<text x="660.9" y="44.0" text-anchor="middle" class="sm tA">P = 1/1000</text>
+<polygon points="85.9,124.0 76.9,140.0 94.9,140.0" class="fA"/>
+<text x="101.9" y="138.0" text-anchor="start" class="m b tA">E(X) = 749(1/1000) + (−1)(999/1000) = −$0.25</text>
+<text x="370.0" y="168.0" text-anchor="middle" class="sm soft">net gain on a win is $749, not $750: the $1 ticket is not returned</text>
+</svg><figcaption>Example 5-12. The expected value is the long-run average gain per ticket. Almost all the probability sits at −$1, so E(X) = −$0.25: on average you lose 25 cents per ticket.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">5-12</span>: القيمة المتوقعة هي متوسط الربح على المدى الطويل لكل تذكرة. معظم الاحتمال عند خسارة 1 دولار، لذلك <span dir="ltr" style="white-space:nowrap">E(X) = −0.25</span>: تخسر في المتوسط <span dir="ltr" style="white-space:nowrap">25</span> سنتًا عن كل تذكرة.</span></figcaption></figure>
+  <div class="ar-note"><span class="lbl">الشرح بالعربي: القيمة المتوقعة</span>القيمة المتوقعة <span class="v" dir="ltr">E(X)</span> هي نفسها المتوسط <span class="g">μ</span>: متوسط الربح على المدى الطويل. في أسئلة اليانصيب انتبه: الربح الصافي عند الفوز = قيمة الجائزة − ثمن التذكرة (<span class="v" dir="ltr">750 − 1 = 749</span>)، وعند الخسارة الربح = −ثمن التذكرة. النتيجة السالبة تعني خسارة في المتوسط، والصفر يعني لعبة عادلة.</div>
+
+  <h3>4 · One table for three kinds of variable <span class="src">Slides</span></h3>
+  <div class="tbl-wrap"><table>
+    <caption>The slide's summary table, filled in (Chapter 3 → Chapter 5)</caption>
+    <thead><tr><th>Type of variable</th><th>Mean</th><th>Variance</th><th>Standard deviation</th></tr></thead><tbody>
+    <tr><td>Quantitative data (sample, Ch 3)</td><td class="fx">x̄ = <span class="g">Σ</span>X / n</td><td class="fx">s² = <span class="g">Σ</span>(X − x̄)² / (n − 1)</td><td class="fx">s = √s²</td></tr>
+    <tr><td>Random variable (5-2)</td><td class="fx"><span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</td><td class="fx"><span class="g">σ²</span> = <span class="g">Σ</span>X²·P(X) − <span class="g">μ</span>²</td><td class="fx"><span class="g">σ</span> = √<span class="g">σ²</span></td></tr>
+    <tr><td>Binomial distribution (5-3)</td><td class="fx"><span class="g">μ</span> = n·p</td><td class="fx"><span class="g">σ²</span> = n·p·q</td><td class="fx"><span class="g">σ</span> = √(n·p·q)</td></tr>
+  </tbody></table></div>
+</section>
+
+<footer>
+  <p><strong>Chapter 5 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 5 lecture deck (including the handwritten board work). Textbook: Bluman, <em>Elementary Statistics</em>. Section 5-4 is not on the slides and is left out. Every number was computed by code from the question data; binomial values match Table B.</p>
+  <p>00 · Exam brief · 01 · Lesson 5-1: random variables and distributions · <strong style="color:var(--accent)">02 · Lesson 5-2: <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span> and E(X)</strong> · 03 · Lesson 5-3: the binomial distribution · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
+</footer>
+</div>

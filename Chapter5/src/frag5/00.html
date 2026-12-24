@@ -1,0 +1,50 @@
+<section id="brief" style="--sec:var(--accent);--wash:var(--accent-wash)">
+  <div class="sec-head">
+    <span class="sec-num">00</span>
+    <h2>Chapter 5 exam brief
+      <span class="ar">الفصل الخامس: التوزيعات الاحتمالية المنفصلة. اقرأ هذا أولًا</span>
+    </h2>
+  </div>
+
+  <p>This set rebuilds <strong>Dr. Yasir's 2026 Chapter 5 deck</strong> (48 slides, including the handwritten board work) into three lesson files, a revision pack, an exam-style question file, a separate answer file and a one-page sheet. Every slide example and exercise appears once, solved. Points taken from the textbook rather than the slides (discrete vs continuous, the rounding rule, a fair game) are tagged <span class="src">Textbook</span>.</p>
+
+  <div class="tbl-wrap"><table>
+    <caption>What the slides cover, and what they leave out</caption>
+    <thead><tr><th>Textbook section</th><th>On the slides</th><th>In this set</th></tr></thead>
+    <tbody>
+      <tr><td><strong>5-1</strong> Probability Distributions</td><td>random variable, the 3-coin tree, Examples 5-1 to 5-4, Exercises 7–11 (p. 263)</td><td>Lesson 5-1</td></tr>
+      <tr><td><strong>5-2</strong> Mean, Variance, Standard Deviation, and Expectation</td><td>Examples 5-5, 5-6, 5-8, 5-10, 5-12, Exercise 2 (suits), the summary table</td><td>Lesson 5-2</td></tr>
+      <tr><td><strong>5-3</strong> The Binomial Distribution</td><td>Examples 5-15 to 5-18, 5-21 to 5-24, Table B, Exercises 7 (p. 283) and 17 (p. 284), board work</td><td>Lesson 5-3</td></tr>
+      <tr><td>5-4 Other Types of Distributions (multinomial, Poisson, hypergeometric, geometric)</td><td><strong>not on the slides</strong></td><td>excluded</td></tr>
+      <tr><td>R</td><td>Lab 7: Binomial &amp; Normal Probability</td><td>Lesson 5-3 §6, Revision pack, Part E</td></tr>
+      <tr><td>Final exam</td><td colspan="2">Comprehensive written exam, <strong>45%</strong> · 29/12/2026 · 8:00–11:00 am</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout trap"><span class="ct">How Chapter 5 is actually examined</span>
+    <p>Three question families cover almost every mark: (1) <strong>is it a probability distribution?</strong> (both rules) and find a missing probability; (2) from a table, find <strong>μ, σ², σ or E(X)</strong> with the column method; (3) <strong>binomial</strong>: check the four requirements, translate the words (at least / at most / between) into values of X, compute with the formula or Table B, and use μ = np, σ² = npq. Exams also run things backwards: given μ find a missing value, given σ² and n find p, given a fair game find the price.</p></div>
+
+  <ar t="الخلاصة بالعربي">الفصل الخامس عن <b>المتغير العشوائي المنفصل</b>: قيم تُعَدّ، ولكل قيمة احتمال. ثلاثة أنواع أسئلة: (1) هل الجدول توزيع احتمالي؟ (المجموع = 1 وكل احتمال بين 0 و 1). (2) من الجدول احسب المتوسط {{μ = ΣX·P(X)}} والتباين {{σ² = ΣX²·P(X) − μ²}} والقيمة المتوقعة. (3) <b>ذو الحدين</b>: تحقق من الشروط الأربعة، ترجم الكلمات إلى قيم X، احسب بالقانون أو الجدول B، و {{μ = np}} و {{σ² = npq}}. الدرس 5-4 غير موجود في شرائح الدكتور فهو خارج المطلوب.</ar>
+
+  <h3>The decision you make first in every question</h3>
+  <fig id="flow"/>
+
+  <h3>Six checks before you write any formula</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:4%">#</th><th>Check</th><th style="width:36%">Why it costs marks</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Is X discrete (counted)? Write what X stands for in words.</td><td>Defines what a "success" is in a binomial.</td></tr>
+      <tr><td>2</td><td>For a table: ΣP(X) = 1 <strong>and</strong> 0 ≤ P(X) ≤ 1?</td><td>Both rules: Exercise 8 sums to 1 and still fails.</td></tr>
+      <tr><td>3</td><td>Variance: four columns, subtract μ² once.</td><td>(ΣXP)² ≠ ΣX²P.</td></tr>
+      <tr><td>4</td><td>Binomial: n fixed, two outcomes, independent, same p.</td><td>"Without replacement" from a small set fails independence.</td></tr>
+      <tr><td>5</td><td>Translate the words into a list of X values before adding.</td><td>"More than 3" does not include 3; "at least 3" does.</td></tr>
+      <tr><td>6</td><td>q = 1 − p, always recomputed.</td><td>Slide 5-24's board line used 0.75 in place of 0.35.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Points to watch in the slides</h3>
+  <div class="callout note"><span class="ct">Slide notes</span>
+    <p>• <strong>Example 5-24</strong>: the handwritten variance line multiplies by 0.75; the correct q is 0.35, so σ² = 227.5 and σ = 15.08.</p>
+    <p>• <strong>Example 5-18</strong>: the slide adds the rounded pieces (0.162); the exact sum is 0.1631. <strong>Example 5-21</strong>: Table B gives 0.723; exact 0.7216. Both are accepted with the working shown.</p>
+    <p>• The slide's mean/variance pictures of a bell curve are decoration from Chapter 6; Chapter 5 distributions are <strong>bars</strong>, not curves.</p></div>
+</section>
