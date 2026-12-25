@@ -19,9 +19,10 @@ def hm(m):
     return f"{h} h {m:02d} min" if h else f"{m} min"
 
 # ---------- 1 · one complete file per new chapter ----------
+ONLY = ("5", "6", "8", "10")
 def chapter_files():
     for key, title, mode, items in plan.BOOK:
-        if key not in ("6", "8", "10"): continue
+        if key not in ONLY: continue
         w = PdfWriter(); mm = PdfReader(plan.MM)
         w.add_page(mm.pages[plan.MMPAGE[key]]); w.add_outline_item("Mind map", 0)
         for g, label, path, mins, day in items:

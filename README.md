@@ -9,7 +9,7 @@ The complete course for the final (Tue 29/12/2026, 8:00–11:00) in one PDF (459
 - Mock A, Mock B and the Mixed Drill, then their answers, the whole-course sheets and the z, t and binomial tables,
 - bookmarks for every chapter and file. No R or lab material.
 
-New chapters as single files: `Chapter6/STAT2101-Ch6-COMPLETE.pdf`, `Chapter8/STAT2101-Ch8-COMPLETE.pdf`, `Chapter10/STAT2101-Ch10-COMPLETE.pdf`.
+Single-chapter files: `Chapter5/STAT2101-Ch5-COMPLETE.pdf`, `Chapter6/STAT2101-Ch6-COMPLETE.pdf`, `Chapter8/STAT2101-Ch8-COMPLETE.pdf`, `Chapter10/STAT2101-Ch10-COMPLETE.pdf`.
 
 The chapter folders hold the source files the book was assembled from; you do not need to open them.
 
