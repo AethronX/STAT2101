@@ -1,10 +1,10 @@
 # STAT 2101 · Final exam review (29/12/2026)
 
-**Open `STAT2101-FINAL-BOOK.pdf`.** It is the whole course in one file (Ch 1 → 10, then practice, answers, final-night sheets, tables) with the hour-by-hour 4-day plan and a contents table giving pages, time and day for every item. The files below are its parts.
+**Open `STAT2101-FINAL-BOOK.pdf`.** It is the complete course in one file (Ch 1 → 10, each as mind map → full lessons → summary of rules → questions with answers; then mocks, answers, whole-course sheets, tables) with the hour-by-hour 4-day plan and a contents table giving pages, time and day for every item. The files below are its parts.
 
 | File | What it is |
 |---|---|
-| `STAT2101-FINAL-BOOK.pdf` | The merged, timed book (183 pages, bookmarked) |
+| `STAT2101-FINAL-BOOK.pdf` | The complete, timed book (459 pages, bookmarked) |
 | `STAT2101-Final-01-Master-Sheet.pdf` | Every chapter (1–8, 10) in 3 dense pages, exam-room strategy and the 12 costliest traps |
 | `STAT2101-Final-02-Formula-Map.pdf` | Every formula in four families, with the links between chapters |
 | `STAT2101-Final-03-Probability-Playbook.pdf` | Any probability question (Ch 4, 5, 6, and inside 7–8): decision tree, words-to-math dictionary, solved models |

@@ -3,42 +3,90 @@
   "key": "0",
   "title": "The whole course on one page",
   "mode": "Map",
-  "first": 8,
-  "last": 8,
+  "first": 10,
+  "last": 10,
   "mins": 5,
   "items": [
    {
     "label": "Course mind map",
     "page": 0,
-    "first": 8,
-    "last": 8,
+    "first": 10,
+    "last": 10,
     "mins": 5,
-    "day": 0
+    "day": 0,
+    "g": ""
    }
   ]
  },
  {
   "key": "1",
   "title": "Chapter 1 \u00b7 The nature of probability and statistics",
-  "mode": "Review",
-  "first": 9,
-  "last": 12,
-  "mins": 27,
+  "mode": "Review (full lessons)",
+  "first": 11,
+  "last": 41,
+  "mins": 67,
   "items": [
    {
     "label": "MM",
     "page": 1,
-    "first": 9,
-    "last": 9,
+    "first": 11,
+    "last": 11,
     "mins": 2,
+    "day": 3,
+    "g": ""
+   },
+   {
+    "g": "L",
+    "label": "Lesson 1-1 Descriptive and inferential statistics",
+    "page": null,
+    "first": 12,
+    "last": 15,
+    "mins": 10,
     "day": 3
    },
    {
+    "g": "L",
+    "label": "Lesson 1-2 Variables and types of data",
+    "page": null,
+    "first": 16,
+    "last": 20,
+    "mins": 12,
+    "day": 3
+   },
+   {
+    "g": "L",
+    "label": "Lesson 1-3 Data collection and sampling",
+    "page": null,
+    "first": 21,
+    "last": 25,
+    "mins": 13,
+    "day": 3
+   },
+   {
+    "g": "S",
     "label": "Revision Pack 1-1 \u2192 1-3",
     "page": null,
-    "first": 10,
-    "last": 12,
-    "mins": 25,
+    "first": 26,
+    "last": 28,
+    "mins": 10,
+    "day": 3
+   },
+   {
+    "g": "Q",
+    "label": "Questions",
+    "page": null,
+    "first": 29,
+    "last": 36,
+    "mins": 20,
+    "day": 3
+   },
+   {
+    "g": "Q",
+    "label": "Answers",
+    "page": null,
+    "first": 37,
+    "last": 41,
+    "mins": 0,
     "day": 3
    }
   ]
@@ -46,25 +94,72 @@
  {
   "key": "2",
   "title": "Chapter 2 \u00b7 Frequency distributions and graphs",
-  "mode": "Review",
-  "first": 13,
-  "last": 16,
-  "mins": 27,
+  "mode": "Review (full lessons)",
+  "first": 42,
+  "last": 76,
+  "mins": 72,
   "items": [
    {
     "label": "MM",
     "page": 2,
-    "first": 13,
-    "last": 13,
+    "first": 42,
+    "last": 42,
     "mins": 2,
+    "day": 3,
+    "g": ""
+   },
+   {
+    "g": "L",
+    "label": "Lesson 2-1 Organizing data",
+    "page": null,
+    "first": 43,
+    "last": 48,
+    "mins": 15,
     "day": 3
    },
    {
+    "g": "L",
+    "label": "Lesson 2-2 Histograms, polygons, ogives",
+    "page": null,
+    "first": 49,
+    "last": 53,
+    "mins": 15,
+    "day": 3
+   },
+   {
+    "g": "L",
+    "label": "Lesson 2-3 Other graphs",
+    "page": null,
+    "first": 54,
+    "last": 58,
+    "mins": 10,
+    "day": 3
+   },
+   {
+    "g": "S",
     "label": "Revision Pack 2-1 \u2192 2-3",
     "page": null,
-    "first": 14,
-    "last": 16,
-    "mins": 25,
+    "first": 59,
+    "last": 61,
+    "mins": 10,
+    "day": 3
+   },
+   {
+    "g": "Q",
+    "label": "Questions",
+    "page": null,
+    "first": 62,
+    "last": 68,
+    "mins": 20,
+    "day": 3
+   },
+   {
+    "g": "Q",
+    "label": "Answers",
+    "page": null,
+    "first": 69,
+    "last": 76,
+    "mins": 0,
     "day": 3
    }
   ]
@@ -72,25 +167,81 @@
  {
   "key": "3",
   "title": "Chapter 3 \u00b7 Data description",
-  "mode": "Review",
-  "first": 17,
-  "last": 22,
-  "mins": 37,
+  "mode": "Review (full lessons)",
+  "first": 77,
+  "last": 133,
+  "mins": 102,
   "items": [
    {
     "label": "MM",
     "page": 3,
-    "first": 17,
-    "last": 17,
+    "first": 77,
+    "last": 77,
     "mins": 2,
+    "day": 3,
+    "g": ""
+   },
+   {
+    "g": "L",
+    "label": "Lesson 3-1 Measures of central tendency",
+    "page": null,
+    "first": 78,
+    "last": 84,
+    "mins": 15,
     "day": 3
    },
    {
+    "g": "L",
+    "label": "Lesson 3-2 Measures of variation",
+    "page": null,
+    "first": 85,
+    "last": 94,
+    "mins": 20,
+    "day": 3
+   },
+   {
+    "g": "L",
+    "label": "Lesson 3-3 Measures of position",
+    "page": null,
+    "first": 95,
+    "last": 100,
+    "mins": 15,
+    "day": 3
+   },
+   {
+    "g": "L",
+    "label": "Lesson 3-4 Exploratory data analysis",
+    "page": null,
+    "first": 101,
+    "last": 104,
+    "mins": 10,
+    "day": 3
+   },
+   {
+    "g": "S",
     "label": "Revision Pack 3-1 \u2192 3-4",
     "page": null,
-    "first": 18,
-    "last": 22,
-    "mins": 35,
+    "first": 105,
+    "last": 109,
+    "mins": 15,
+    "day": 3
+   },
+   {
+    "g": "Q",
+    "label": "Questions",
+    "page": null,
+    "first": 110,
+    "last": 121,
+    "mins": 25,
+    "day": 3
+   },
+   {
+    "g": "Q",
+    "label": "Answers",
+    "page": null,
+    "first": 122,
+    "last": 133,
+    "mins": 0,
     "day": 3
    }
   ]
@@ -98,76 +249,236 @@
  {
   "key": "4",
   "title": "Chapter 4 \u00b7 Probability and counting rules",
-  "mode": "Review",
-  "first": 23,
-  "last": 37,
-  "mins": 72,
+  "mode": "Review (full lessons)",
+  "first": 134,
+  "last": 243,
+  "mins": 167,
   "items": [
    {
     "label": "MM",
     "page": 4,
-    "first": 23,
-    "last": 23,
+    "first": 134,
+    "last": 134,
     "mins": 2,
-    "day": 3
+    "day": 4,
+    "g": ""
    },
    {
+    "g": "L",
+    "label": "Lesson 4-1 Sample spaces and probability",
+    "page": null,
+    "first": 135,
+    "last": 153,
+    "mins": 30,
+    "day": 4
+   },
+   {
+    "g": "L",
+    "label": "Lesson 4-2 Addition rules",
+    "page": null,
+    "first": 154,
+    "last": 160,
+    "mins": 12,
+    "day": 4
+   },
+   {
+    "g": "L",
+    "label": "Lesson 4-3 Multiplication rules and conditional probability",
+    "page": null,
+    "first": 161,
+    "last": 176,
+    "mins": 25,
+    "day": 4
+   },
+   {
+    "g": "L",
+    "label": "Lesson 4-4 Counting rules",
+    "page": null,
+    "first": 177,
+    "last": 187,
+    "mins": 20,
+    "day": 4
+   },
+   {
+    "g": "L",
+    "label": "Lesson 4-5 Probability and counting rules",
+    "page": null,
+    "first": 188,
+    "last": 194,
+    "mins": 13,
+    "day": 4
+   },
+   {
+    "g": "S",
+    "label": "One-page sheet 4-1 \u00b7 4-2",
+    "page": null,
+    "first": 195,
+    "last": 195,
+    "mins": 5,
+    "day": 4
+   },
+   {
+    "g": "S",
+    "label": "One-page sheet 4-3 \u2192 4-5",
+    "page": null,
+    "first": 196,
+    "last": 196,
+    "mins": 5,
+    "day": 4
+   },
+   {
+    "g": "S",
     "label": "Formula Sheet 4-1 \u2192 4-5",
     "page": null,
-    "first": 24,
-    "last": 28,
-    "mins": 25,
-    "day": 3
+    "first": 197,
+    "last": 201,
+    "mins": 10,
+    "day": 4
    },
    {
+    "g": "S",
     "label": "Which rule to use",
     "page": null,
-    "first": 29,
-    "last": 31,
-    "mins": 15,
-    "day": 3
+    "first": 202,
+    "last": 204,
+    "mins": 5,
+    "day": 4
    },
    {
-    "label": "Probability Playbook (Ch 4 \u00b7 5 \u00b7 6 question types)",
+    "g": "S",
+    "label": "Common traps",
     "page": null,
-    "first": 32,
-    "last": 37,
-    "mins": 30,
-    "day": 3
+    "first": 205,
+    "last": 207,
+    "mins": 5,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Questions 4-1 \u00b7 4-2",
+    "page": null,
+    "first": 208,
+    "last": 215,
+    "mins": 15,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Answers 4-1 \u00b7 4-2",
+    "page": null,
+    "first": 216,
+    "last": 222,
+    "mins": 0,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Questions 4-3 \u2192 4-5",
+    "page": null,
+    "first": 223,
+    "last": 230,
+    "mins": 15,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Answers 4-3 \u2192 4-5",
+    "page": null,
+    "first": 231,
+    "last": 237,
+    "mins": 0,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Review exercises, solved",
+    "page": null,
+    "first": 238,
+    "last": 243,
+    "mins": 5,
+    "day": 4
    }
   ]
  },
  {
   "key": "5",
   "title": "Chapter 5 \u00b7 Discrete probability distributions",
-  "mode": "Review",
-  "first": 38,
-  "last": 42,
-  "mins": 32,
+  "mode": "Review (full lessons)",
+  "first": 244,
+  "last": 280,
+  "mins": 92,
   "items": [
    {
     "label": "MM",
     "page": 5,
-    "first": 38,
-    "last": 38,
+    "first": 244,
+    "last": 244,
     "mins": 2,
-    "day": 3
+    "day": 4,
+    "g": ""
    },
    {
+    "g": "L",
+    "label": "Lesson 5-1 Probability distributions",
+    "page": null,
+    "first": 245,
+    "last": 248,
+    "mins": 12,
+    "day": 4
+   },
+   {
+    "g": "L",
+    "label": "Lesson 5-2 Mean, variance, expectation",
+    "page": null,
+    "first": 249,
+    "last": 253,
+    "mins": 13,
+    "day": 4
+   },
+   {
+    "g": "L",
+    "label": "Lesson 5-3 The binomial distribution",
+    "page": null,
+    "first": 254,
+    "last": 261,
+    "mins": 20,
+    "day": 4
+   },
+   {
+    "g": "S",
     "label": "Revision Pack 5-1 \u2192 5-3",
     "page": null,
-    "first": 39,
-    "last": 41,
-    "mins": 20,
-    "day": 3
+    "first": 262,
+    "last": 264,
+    "mins": 10,
+    "day": 4
    },
    {
-    "label": "One-Page Sheet",
+    "g": "S",
+    "label": "One-page sheet",
     "page": null,
-    "first": 42,
-    "last": 42,
-    "mins": 10,
-    "day": 3
+    "first": 265,
+    "last": 265,
+    "mins": 5,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Questions",
+    "page": null,
+    "first": 266,
+    "last": 272,
+    "mins": 30,
+    "day": 4
+   },
+   {
+    "g": "Q",
+    "label": "Answers",
+    "page": null,
+    "first": 273,
+    "last": 280,
+    "mins": 0,
+    "day": 4
    }
   ]
  },
@@ -175,72 +486,71 @@
   "key": "6",
   "title": "Chapter 6 \u00b7 The normal distribution",
   "mode": "Learn (new)",
-  "first": 43,
-  "last": 69,
-  "mins": 312,
+  "first": 281,
+  "last": 305,
+  "mins": 302,
   "items": [
    {
     "label": "MM",
     "page": 6,
-    "first": 43,
-    "last": 43,
+    "first": 281,
+    "last": 281,
     "mins": 2,
-    "day": 1
+    "day": 1,
+    "g": ""
    },
    {
-    "label": "Exam brief",
+    "g": "L",
+    "label": "Lesson 6-1 \u00b7 6-2 Normal distribution and applications",
     "page": null,
-    "first": 44,
-    "last": 45,
-    "mins": 10,
-    "day": 1
-   },
-   {
-    "label": "Lesson 6-1 \u00b7 6-2 Normal distribution",
-    "page": null,
-    "first": 46,
-    "last": 50,
+    "first": 282,
+    "last": 286,
     "mins": 80,
     "day": 1
    },
    {
-    "label": "Lesson 6-3 Central limit theorem",
+    "g": "L",
+    "label": "Lesson 6-3 The central limit theorem",
     "page": null,
-    "first": 51,
-    "last": 53,
+    "first": 287,
+    "last": 289,
     "mins": 60,
     "day": 1
    },
    {
-    "label": "Lesson 6-4 Normal approximation",
+    "g": "L",
+    "label": "Lesson 6-4 Normal approximation to the binomial",
     "page": null,
-    "first": 54,
-    "last": 56,
+    "first": 290,
+    "last": 292,
     "mins": 60,
     "day": 1
    },
    {
+    "g": "S",
+    "label": "One-page sheet",
+    "page": null,
+    "first": 293,
+    "last": 293,
+    "mins": 10,
+    "day": 1
+   },
+   {
+    "g": "Q",
     "label": "Questions (32)",
     "page": null,
-    "first": 57,
-    "last": 62,
+    "first": 294,
+    "last": 299,
     "mins": 90,
     "day": 1
    },
    {
+    "g": "Q",
     "label": "Answers",
     "page": null,
-    "first": 63,
-    "last": 68,
+    "first": 300,
+    "last": 305,
     "mins": 0,
-    "day": 1
-   },
-   {
-    "label": "One-Page Sheet",
-    "page": null,
-    "first": 69,
-    "last": 69,
-    "mins": 10,
     "day": 1
    }
   ]
@@ -248,34 +558,82 @@
  {
   "key": "7",
   "title": "Chapter 7 \u00b7 Confidence intervals and sample size",
-  "mode": "Review",
-  "first": 70,
-  "last": 75,
-  "mins": 37,
+  "mode": "Review (full lessons)",
+  "first": 306,
+  "last": 349,
+  "mins": 117,
   "items": [
    {
     "label": "MM",
     "page": 7,
-    "first": 70,
-    "last": 70,
+    "first": 306,
+    "last": 306,
     "mins": 2,
-    "day": 4
+    "day": 1,
+    "g": ""
    },
    {
+    "g": "L",
+    "label": "Lesson 7-1 Mean, \u03c3 known",
+    "page": null,
+    "first": 307,
+    "last": 316,
+    "mins": 30,
+    "day": 1
+   },
+   {
+    "g": "L",
+    "label": "Lesson 7-2 Mean, \u03c3 unknown",
+    "page": null,
+    "first": 317,
+    "last": 320,
+    "mins": 15,
+    "day": 1
+   },
+   {
+    "g": "L",
+    "label": "Lesson 7-3 Proportions",
+    "page": null,
+    "first": 321,
+    "last": 325,
+    "mins": 20,
+    "day": 1
+   },
+   {
+    "g": "S",
     "label": "Revision Pack 7-1 \u2192 7-3",
     "page": null,
-    "first": 71,
-    "last": 74,
-    "mins": 25,
-    "day": 4
+    "first": 326,
+    "last": 329,
+    "mins": 15,
+    "day": 1
    },
    {
-    "label": "One-Page Sheet",
+    "g": "S",
+    "label": "One-page sheet",
     "page": null,
-    "first": 75,
-    "last": 75,
-    "mins": 10,
-    "day": 4
+    "first": 330,
+    "last": 330,
+    "mins": 5,
+    "day": 1
+   },
+   {
+    "g": "Q",
+    "label": "Questions",
+    "page": null,
+    "first": 331,
+    "last": 340,
+    "mins": 30,
+    "day": 1
+   },
+   {
+    "g": "Q",
+    "label": "Answers",
+    "page": null,
+    "first": 341,
+    "last": 349,
+    "mins": 0,
+    "day": 1
    }
   ]
  },
@@ -283,88 +641,89 @@
   "key": "8",
   "title": "Chapter 8 \u00b7 Hypothesis testing",
   "mode": "Learn (new)",
-  "first": 76,
-  "last": 109,
-  "mins": 312,
+  "first": 350,
+  "last": 381,
+  "mins": 297,
   "items": [
    {
     "label": "MM",
     "page": 8,
-    "first": 76,
-    "last": 76,
+    "first": 350,
+    "last": 350,
     "mins": 2,
-    "day": 1
+    "day": 2,
+    "g": ""
    },
    {
-    "label": "Exam brief",
-    "page": null,
-    "first": 77,
-    "last": 78,
-    "mins": 10,
-    "day": 1
-   },
-   {
+    "g": "L",
     "label": "Lesson 8-1 Steps in hypothesis testing",
     "page": null,
-    "first": 79,
-    "last": 81,
+    "first": 351,
+    "last": 353,
     "mins": 40,
-    "day": 1
+    "day": 2
    },
    {
+    "g": "L",
     "label": "Lesson 8-2 z test for a mean",
     "page": null,
-    "first": 82,
-    "last": 84,
+    "first": 354,
+    "last": 356,
     "mins": 50,
-    "day": 1
+    "day": 2
    },
    {
+    "g": "L",
     "label": "Lesson 8-3 t test for a mean",
     "page": null,
-    "first": 85,
-    "last": 87,
+    "first": 357,
+    "last": 359,
     "mins": 45,
-    "day": 1
+    "day": 2
    },
    {
+    "g": "L",
     "label": "Lesson 8-4 z test for a proportion",
     "page": null,
-    "first": 88,
-    "last": 89,
+    "first": 360,
+    "last": 361,
     "mins": 35,
     "day": 2
    },
    {
-    "label": "Questions (31)",
+    "g": "S",
+    "label": "One-page sheet",
     "page": null,
-    "first": 90,
-    "last": 95,
-    "mins": 80,
-    "day": 2
-   },
-   {
-    "label": "Answers",
-    "page": null,
-    "first": 96,
-    "last": 100,
-    "mins": 0,
-    "day": 2
-   },
-   {
-    "label": "One-Page Sheet",
-    "page": null,
-    "first": 101,
-    "last": 101,
+    "first": 362,
+    "last": 362,
     "mins": 10,
     "day": 2
    },
    {
-    "label": "Bridge: Ch 6 \u00b7 7 \u00b7 8 decision guide",
+    "g": "S",
+    "label": "Ch 6 \u00b7 7 \u00b7 8 decision guide (which chapter, which test)",
     "page": null,
-    "first": 102,
-    "last": 109,
+    "first": 363,
+    "last": 370,
     "mins": 40,
+    "day": 2
+   },
+   {
+    "g": "Q",
+    "label": "Questions (31)",
+    "page": null,
+    "first": 371,
+    "last": 376,
+    "mins": 75,
+    "day": 2
+   },
+   {
+    "g": "Q",
+    "label": "Answers",
+    "page": null,
+    "first": 377,
+    "last": 381,
+    "mins": 0,
     "day": 2
    }
   ]
@@ -373,64 +732,62 @@
   "key": "10",
   "title": "Chapter 10 \u00b7 Correlation and regression",
   "mode": "Learn (new)",
-  "first": 110,
-  "last": 128,
-  "mins": 217,
+  "first": 382,
+  "last": 398,
+  "mins": 197,
   "items": [
    {
     "label": "MM",
     "page": 9,
-    "first": 110,
-    "last": 110,
+    "first": 382,
+    "last": 382,
     "mins": 2,
-    "day": 2
+    "day": 2,
+    "g": ""
    },
    {
-    "label": "Exam brief",
-    "page": null,
-    "first": 111,
-    "last": 112,
-    "mins": 10,
-    "day": 2
-   },
-   {
+    "g": "L",
     "label": "Lesson 10-1 Correlation",
     "page": null,
-    "first": 113,
-    "last": 115,
+    "first": 383,
+    "last": 385,
     "mins": 55,
     "day": 2
    },
    {
+    "g": "L",
     "label": "Lesson 10-2 \u00b7 10-3 Regression and R\u00b2",
     "page": null,
-    "first": 116,
-    "last": 118,
+    "first": 386,
+    "last": 388,
     "mins": 70,
     "day": 2
    },
    {
+    "g": "S",
+    "label": "One-page sheet",
+    "page": null,
+    "first": 389,
+    "last": 389,
+    "mins": 10,
+    "day": 2
+   },
+   {
+    "g": "Q",
     "label": "Questions (28)",
     "page": null,
-    "first": 119,
-    "last": 123,
-    "mins": 70,
+    "first": 390,
+    "last": 394,
+    "mins": 60,
     "day": 2
    },
    {
+    "g": "Q",
     "label": "Answers",
     "page": null,
-    "first": 124,
-    "last": 127,
+    "first": 395,
+    "last": 398,
     "mins": 0,
-    "day": 2
-   },
-   {
-    "label": "One-Page Sheet",
-    "page": null,
-    "first": 128,
-    "last": 128,
-    "mins": 10,
     "day": 2
    }
   ]
@@ -439,33 +796,36 @@
   "key": "P",
   "title": "Exam practice (no answers here)",
   "mode": "Test",
-  "first": 129,
-  "last": 150,
-  "mins": 420,
+  "first": 399,
+  "last": 420,
+  "mins": 360,
   "items": [
    {
-    "label": "Mixed Drill \u00b7 40 questions, chapters hidden",
-    "page": null,
-    "first": 129,
-    "last": 131,
-    "mins": 60,
-    "day": 2
-   },
-   {
+    "g": "",
     "label": "Mock Final A \u00b7 100 marks \u00b7 3 h",
     "page": null,
-    "first": 132,
-    "last": 141,
+    "first": 399,
+    "last": 408,
     "mins": 180,
     "day": 3
    },
    {
+    "g": "",
     "label": "Mock Final B \u00b7 100 marks \u00b7 3 h",
     "page": null,
-    "first": 142,
-    "last": 150,
+    "first": 409,
+    "last": 417,
     "mins": 180,
     "day": 4
+   },
+   {
+    "g": "",
+    "label": "Mixed Drill \u00b7 40 questions, chapters hidden (optional)",
+    "page": null,
+    "first": 418,
+    "last": 420,
+    "mins": 0,
+    "day": 0
    }
   ]
  },
@@ -473,59 +833,73 @@
   "key": "A",
   "title": "Answers and marking",
   "mode": "Correct",
-  "first": 151,
-  "last": 163,
-  "mins": 155,
+  "first": 421,
+  "last": 433,
+  "mins": 135,
   "items": [
    {
-    "label": "Mixed Drill answers",
-    "page": null,
-    "first": 151,
-    "last": 152,
-    "mins": 20,
-    "day": 2
-   },
-   {
+    "g": "",
     "label": "Mock A answers + error table",
     "page": null,
-    "first": 153,
-    "last": 158,
+    "first": 421,
+    "last": 426,
     "mins": 75,
     "day": 3
    },
    {
+    "g": "",
     "label": "Mock B answers + error table",
     "page": null,
-    "first": 159,
-    "last": 163,
+    "first": 427,
+    "last": 431,
     "mins": 60,
     "day": 4
+   },
+   {
+    "g": "",
+    "label": "Mixed Drill answers",
+    "page": null,
+    "first": 432,
+    "last": 433,
+    "mins": 0,
+    "day": 0
    }
   ]
  },
  {
   "key": "N",
-  "title": "Final night and exam morning",
+  "title": "Whole-course sheets (final night and exam morning)",
   "mode": "Consolidate",
-  "first": 164,
-  "last": 173,
-  "mins": 50,
+  "first": 434,
+  "last": 449,
+  "mins": 20,
   "items": [
    {
-    "label": "Formula Map (every formula, linked)",
+    "g": "",
+    "label": "Master Sheet (whole course)",
     "page": null,
-    "first": 164,
-    "last": 170,
-    "mins": 30,
+    "first": 434,
+    "last": 436,
+    "mins": 20,
     "day": 4
    },
    {
-    "label": "Master Sheet (whole course)",
+    "g": "",
+    "label": "Formula Map (every formula, linked)",
     "page": null,
-    "first": 171,
-    "last": 173,
-    "mins": 20,
-    "day": 4
+    "first": 437,
+    "last": 443,
+    "mins": 0,
+    "day": 0
+   },
+   {
+    "g": "",
+    "label": "Probability Playbook (Ch 4 \u00b7 5 \u00b7 6 question types)",
+    "page": null,
+    "first": 444,
+    "last": 449,
+    "mins": 0,
+    "day": 0
    }
   ]
  },
@@ -533,31 +907,34 @@
   "key": "T",
   "title": "Tables (keep beside you)",
   "mode": "Use",
-  "first": 174,
-  "last": 183,
+  "first": 450,
+  "last": 459,
   "mins": 0,
   "items": [
    {
+    "g": "",
     "label": "Table E \u00b7 z",
     "page": null,
-    "first": 174,
-    "last": 176,
+    "first": 450,
+    "last": 452,
     "mins": 0,
     "day": 0
    },
    {
+    "g": "",
     "label": "Table F \u00b7 t",
     "page": null,
-    "first": 177,
-    "last": 178,
+    "first": 453,
+    "last": 454,
     "mins": 0,
     "day": 0
    },
    {
+    "g": "",
     "label": "Table B \u00b7 binomial",
     "page": null,
-    "first": 179,
-    "last": 183,
+    "first": 455,
+    "last": 459,
     "mins": 0,
     "day": 0
    }

@@ -2,16 +2,16 @@
 
 ## Open this one file: `Final-Review/STAT2101-FINAL-BOOK.pdf`
 
-The whole course for the final (Tue 29/12/2026, 8:00–11:00) in one PDF, ordered Chapter 1 → 10, with:
+The complete course for the final (Tue 29/12/2026, 8:00–11:00) in one PDF (459 pages), ordered Chapter 1 → 10. Every chapter follows the same order: **mind map → full lessons → summary of rules → practice questions with answers**. It also has:
 - an hour-by-hour 4-day plan (Fri 25 → Mon 28) and the exam-morning routine,
 - a contents table with book pages, study time and day for every item,
-- each chapter opened by its mind map with a banner showing its day and time,
-- the Mixed Drill, Mock A and Mock B, then their answers, the final-night sheets and the z, t and binomial tables,
+- a banner on each chapter's mind map showing its day and study time,
+- Mock A, Mock B and the Mixed Drill, then their answers, the whole-course sheets and the z, t and binomial tables,
 - bookmarks for every chapter and file. No R or lab material.
 
 New chapters as single files: `Chapter6/STAT2101-Ch6-COMPLETE.pdf`, `Chapter8/STAT2101-Ch8-COMPLETE.pdf`, `Chapter10/STAT2101-Ch10-COMPLETE.pdf`.
 
-Everything else in the chapter folders is the source material the book was assembled from; you do not need to open it.
+The chapter folders hold the source files the book was assembled from; you do not need to open them.
 
 | Folder | Contents |
 |---|---|
