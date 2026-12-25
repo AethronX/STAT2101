@@ -1,0 +1,129 @@
+/* STAT 2101 "fresh" theme: injected over every study page at render time (common/restyle.js).
+   Fonts: Fraunces (titles) · Inter (text) · Tajawal (Arabic) · JetBrains Mono (numbers). Light, colourful, rounded. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+:root,[data-theme=light]{
+  --display:'Fraunces',Georgia,serif !important;
+  --body:'Inter',system-ui,sans-serif !important;
+  --arabic:'Tajawal','Inter',sans-serif !important;
+  --mono:'JetBrains Mono',ui-monospace,monospace !important;
+  --fg:#2b3140 !important; --fg-soft:#535c6e !important; --fg-faint:#7d8799 !important;
+  --accent:#6d28d9 !important; --accent-wash:#f1ebfd !important;
+  --ink-1:#2f5bd3 !important; --ink-1-wash:#ebf1fe !important;
+  --ink-2:#0f8a72 !important; --ink-2-wash:#e4f6f1 !important;
+  --ink-3:#c26a08 !important; --ink-3-wash:#fdf2e2 !important;
+  --ink-4:#b4318f !important; --ink-4-wash:#fbebf6 !important;
+  --rule:#e6e1d5 !important; --rule-soft:#efebe1 !important;
+  --surface:#fffdf8 !important; --surface-2:#f4f1e9 !important;
+  --shadow:none !important; --paper:#fbf8f1;
+}
+body{font-family:var(--body) !important;color:var(--fg);font-feature-settings:"cv11","ss01";letter-spacing:-.003em}
+p,li,td{line-height:1.6}
+strong,b{font-weight:700;color:#141a29}
+
+/* masthead */
+.masthead{border-bottom:0 !important;position:relative;padding-bottom:22px !important}
+.masthead:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--ink-1),var(--accent),var(--ink-4),var(--ink-3))}
+.eyebrow{font-family:var(--body) !important;font-weight:700 !important;letter-spacing:.16em !important;color:var(--accent) !important}
+.masthead h1{font-family:var(--display) !important;font-weight:800 !important;letter-spacing:-.02em !important;line-height:1.05 !important}
+.chip{font-family:var(--body) !important;border:0 !important;border-radius:999px !important;padding:5px 12px !important;
+  background:var(--accent-wash) !important;color:#3b1d78 !important;font-size:.74rem !important}
+.chip strong{color:var(--accent) !important}
+
+/* section heads */
+.sec-head{border-bottom:0 !important;padding-bottom:12px !important;margin-bottom:22px !important;position:relative;align-items:center !important}
+.sec-head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--sec,var(--accent)) 0%,var(--sec,var(--accent)) 30%,transparent 100%)}
+.sec-num{font-family:var(--display) !important;font-weight:900 !important;font-size:1.05rem !important;letter-spacing:0 !important;
+  border-radius:12px !important;padding:7px 12px !important;min-width:44px;text-align:center;
+  background:linear-gradient(135deg,var(--sec,var(--accent)),color-mix(in srgb,var(--sec,var(--accent)) 60%,#ffffff)) !important;
+  box-shadow:0 6px 14px -8px var(--sec,var(--accent))}
+.sec-head h2,section h2{font-family:var(--display) !important;font-weight:800 !important;letter-spacing:-.015em !important;color:#141a29 !important}
+.sec-head h2 .ar,h2 .ar{font-family:var(--arabic) !important;font-weight:700 !important;color:var(--sec,var(--accent)) !important;letter-spacing:0 !important}
+
+/* sub heads */
+h3{font-family:var(--body) !important;font-weight:800 !important;font-size:1.06rem !important;color:#141a29 !important;
+  padding:6px 12px 6px 14px;border-radius:10px;background:var(--wash,var(--surface-2));position:relative;gap:8px}
+h3:before{background:var(--sec,var(--accent)) !important;border-radius:4px !important}
+h4{font-family:var(--body) !important;font-weight:700 !important;color:var(--sec,var(--accent)) !important;letter-spacing:.1em !important}
+.src{font-family:var(--body) !important;border:0 !important;border-radius:999px !important;background:#ffffff !important;
+  color:var(--sec,var(--accent)) !important;font-weight:700 !important;font-size:.62rem !important;padding:2px 8px !important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sec,var(--accent)) 35%,transparent)}
+
+/* example / question cards */
+.ex{border:0 !important;border-radius:14px !important;box-shadow:var(--shadow) !important;outline:1px solid var(--rule);overflow:hidden}
+.ex .q{background:linear-gradient(135deg,var(--wash,var(--surface-2)),#ffffff 140%) !important;border-bottom:0 !important;position:relative}
+.ex .q:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--sec,var(--accent))}
+.ex .a{background:#ffffff !important}
+.ex .tag,.tag{font-family:var(--body) !important;font-weight:800 !important;letter-spacing:.1em !important;color:var(--sec,var(--accent)) !important}
+.ans{font-family:var(--mono) !important;border-radius:8px !important;padding:3px 10px !important;
+  background:linear-gradient(135deg,var(--sec,var(--accent)),color-mix(in srgb,var(--sec,var(--accent)) 65%,#000)) !important;
+  box-shadow:0 4px 10px -6px var(--sec,var(--accent))}
+
+/* formulas, cards, callouts */
+.formula{border:0 !important;border-radius:14px !important;background:linear-gradient(135deg,var(--wash,var(--surface-2)) 0%,#ffffff 85%) !important;
+  box-shadow:inset 4px 0 0 var(--sec,var(--accent)),var(--shadow) !important}
+.formula .label,.formula .lbl{font-family:var(--body) !important;font-weight:800 !important;color:var(--sec,var(--accent)) !important}
+.fx{font-family:var(--mono) !important;font-weight:600}
+.card{border:0 !important;border-radius:14px !important;box-shadow:var(--shadow) !important;outline:1px solid var(--rule);
+  border-top:0 !important;background:linear-gradient(180deg,var(--wash,var(--surface-2)) 0,#ffffff 46px) !important;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--sec,var(--accent))}
+.callout{border-radius:14px !important;border-width:0 !important;box-shadow:var(--shadow);outline:1px solid var(--rule)}
+.callout .ct{font-family:var(--body) !important;font-weight:800 !important;letter-spacing:.1em !important}
+.callout.note{background:linear-gradient(135deg,#f6f7fb,#ffffff) !important}
+.callout.warn,.callout.trap{background:linear-gradient(135deg,#fff4e6,#ffffff) !important;outline-color:#f6d7ae}
+.callout.tip,.callout.good{background:linear-gradient(135deg,#e8f8f1,#ffffff) !important;outline-color:#bfe8d6}
+
+/* Arabic boxes */
+.ar-note{font-family:var(--arabic) !important;font-size:1.02rem !important;line-height:1.95 !important;border-right:0 !important;
+  border-radius:14px !important;background:linear-gradient(225deg,var(--wash,#f3f0fc) 0%,#ffffff 90%) !important;
+  box-shadow:inset -5px 0 0 var(--sec,var(--accent)),var(--shadow) !important;padding:14px 18px !important}
+.ar-note *,.ar,[dir=rtl]{font-family:var(--arabic) !important}
+.ar-note .lbl,.ar-note strong:first-child{color:var(--sec,var(--accent)) !important}
+
+/* tables */
+table{border-collapse:separate !important;border-spacing:0 !important}
+.tbl-wrap{border-radius:12px !important;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--rule) !important}
+thead th{font-family:var(--body) !important;font-weight:700 !important;letter-spacing:.08em !important;border-bottom:0 !important;
+  background:linear-gradient(135deg,var(--sec,var(--accent)),color-mix(in srgb,var(--sec,var(--accent)) 72%,#000)) !important}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--wash,var(--surface-2)) 55%,#ffffff)}
+td{border-bottom:1px solid var(--rule-soft) !important}
+
+/* figures */
+figure.dg{border:0 !important;border-radius:14px !important;box-shadow:var(--shadow);outline:1px solid var(--rule);
+  background:linear-gradient(180deg,#ffffff,#fafbfe) !important}
+figure.dg figcaption{font-family:var(--body) !important}
+svg text{font-family:var(--body)}
+
+/* lists */
+ul li::marker{color:var(--sec,var(--accent))}
+ol li::marker{color:var(--sec,var(--accent));font-weight:800}
+footer{border-top:0 !important;position:relative}
+footer:before{content:"";display:block;height:3px;border-radius:3px;margin-bottom:12px;
+  background:linear-gradient(90deg,var(--ink-1),var(--accent),var(--ink-4),var(--ink-3))}
+
+/* ---- visual comfort: warm paper, softer contrast, no shadows, flat soft colours ---- */
+html,body{background:var(--paper) !important}
+body{color:var(--fg) !important}
+p,li,td{line-height:1.7 !important}
+strong,b{color:#1f2533 !important}
+*{box-shadow:none !important;text-shadow:none !important}
+.formula{box-shadow:inset 4px 0 0 var(--sec,var(--accent)) !important;background:color-mix(in srgb,var(--wash,var(--surface-2)) 70%,var(--paper)) !important;border:1px solid var(--rule) !important}
+.ar-note{box-shadow:inset -4px 0 0 var(--sec,var(--accent)) !important;background:color-mix(in srgb,var(--wash,#f3f0fc) 75%,var(--paper)) !important;border:1px solid var(--rule) !important}
+.ex,.card,.callout,figure.dg{outline:0 !important;border:1px solid var(--rule) !important;background-color:var(--surface) !important}
+.card{background:var(--surface) !important}
+.ex .q{background:color-mix(in srgb,var(--wash,var(--surface-2)) 80%,var(--paper)) !important}
+.ex .a,figure.dg{background:var(--surface) !important}
+.callout.note,.callout.warn,.callout.trap,.callout.tip,.callout.good{background:var(--surface) !important}
+.callout.warn,.callout.trap{background:#fff6ea !important}
+.callout.tip,.callout.good{background:#f0f8f3 !important}
+h3{background:color-mix(in srgb,var(--wash,var(--surface-2)) 80%,var(--paper)) !important}
+thead th{background:color-mix(in srgb,var(--sec,var(--accent)) 16%,#ffffff) !important;color:color-mix(in srgb,var(--sec,var(--accent)) 80%,#000) !important}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--surface-2) 60%,var(--paper)) !important}
+tbody td{background:var(--surface)}
+.tbl-wrap{box-shadow:none !important}
+.ans{background:color-mix(in srgb,var(--sec,var(--accent)) 14%,#ffffff) !important;color:color-mix(in srgb,var(--sec,var(--accent)) 85%,#000) !important;
+  border:1px solid color-mix(in srgb,var(--sec,var(--accent)) 40%,#ffffff) !important;font-weight:700 !important}
+.sec-num{background:var(--sec,var(--accent)) !important}
+.chip{background:color-mix(in srgb,var(--accent) 10%,var(--paper)) !important}
+.src{background:var(--paper) !important}

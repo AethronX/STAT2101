@@ -6,7 +6,7 @@ Final exam: Tue 29/12/2026, 8:00–11:00.
 
 | # | File | Contents |
 |---|---|---|
-| 00 | Plan (read first) | Hour-by-hour schedule Fri 25 night → Mon 28, contents with pages, time and day |
+| 00 | Plan (read first) | One-page study tracker (tick box per block + express path), hour-by-hour schedule Fri 25 night → Mon 28, contents |
 | 01 | Chapter 10 | Correlation and regression |
 | 02 | Chapters 6 · 7 · 8 | + the decision guide that links them |
 | 03 | Chapters 4 · 5 | + the Probability Playbook that links them |
@@ -16,6 +16,8 @@ Final exam: Tue 29/12/2026, 8:00–11:00.
 | 07 | Answers | Mock A, Mock B, Mixed Drill |
 
 Every file opens with a designed cover (contents, pages, time, day); every chapter opens with a divider page (its four steps with pages and tick boxes), then **mind map → full lessons → summary of rules → practice questions with answers**. No R or lab material.
+
+All study pages use one easy-on-the-eyes theme: warm paper background, soft contrast, Fraunces / Inter / Tajawal fonts, rounded cards (`common/theme.css`, rendered by `common/restyle.py`).
 
 All of it in one file: `Final-Review/STAT2101-FINAL-BOOK.pdf` (bookmarked, plan in front).
 

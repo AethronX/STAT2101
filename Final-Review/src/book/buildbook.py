@@ -201,7 +201,7 @@ def front_html(files, book, total):
     _, _, ms = find(files, "MS", plan.PARTS["MS"][5][0][1]); _, _, mmf = find(files, "MMF", plan.PARTS["MMF"][5][0][1])
     ref_ms = f"p. {pr(ms['first'], ms['last'])}" if book else f"File 05 p. {pr(ms['first'], ms['last'])}"
     ref_mm = f"p. {mmf['first']}" if book else f"File 05 p. {mmf['first']}"
-    intro_ar = ("هذا الكتاب يجمع ملفاتك السبعة بنفس الترتيب، وكل ملف يبدأ بغلاف ملوّن، وكل فصل يبدأ بصفحة فاصلة فيها خطواته الأربع وصفحاتها ووقتها ومربعات تضع عليها علامة عند الإنهاء. رقم الصفحة أعلى اليمين هو رقم الكتاب."
+    intro_ar = ("صفحة «Study tracker» قبل الخطة فيها مربع لكل جلسة ومسار سريع إذا تأخرت. " if True else "") + ("هذا الكتاب يجمع ملفاتك السبعة بنفس الترتيب، وكل ملف يبدأ بغلاف ملوّن، وكل فصل يبدأ بصفحة فاصلة فيها خطواته الأربع وصفحاتها ووقتها ومربعات تضع عليها علامة عند الإنهاء. رقم الصفحة أعلى اليمين هو رقم الكتاب."
                 if book else
                 "سبعة ملفات مرقّمة بنفس تقسيمك. كل ملف يبدأ بغلاف ملوّن فيه محتوياته وصفحاتها ووقتها، وكل فصل يبدأ بصفحة فاصلة فيها خطواته الأربع ومربعات تضع عليها علامة عند الإنهاء. أرقام الصفحات في الخطة هي صفحات كل ملف، ومكتوبة أعلى يمين كل صفحة.")
     body = f"""
@@ -269,7 +269,7 @@ p.order{font-size:.95rem;line-height:1.9;border-radius:8px;border:1px solid var(
 def render(src, out, title):
     man = GEN + "/front.json"; os.makedirs(GEN, exist_ok=True)
     json.dump([dict(src=src, out=out, title=title)], open(man, "w"), indent=1)
-    subprocess.run(["node", R + "common/make-pdf.js", man], check=True, capture_output=True)
+    subprocess.run(["python3", R + "common/restyle.py", man], check=True, capture_output=True)
     return len(PdfReader(out).pages)
 
 # ---------- assembly ----------
@@ -301,12 +301,47 @@ def add_file(w, F, D, label, parent=None):
             for pg in src: add_pdf_page(w, pg, label)
             w.add_outline_item("Mind map" if i["label"] == "MM" else i["label"], s0, parent=pp)
 
+# ---------- study tracker ----------
+def short_ref(files, refs, book):
+    if not refs: return "—"
+    by = {}
+    for k, lab in refs:
+        F, P, i = find(files, k, lab); by.setdefault(F["n"], []).append((i["first"], i["last"]))
+    out = []
+    for n, rs in by.items():
+        a, b = min(r[0] for r in rs), max(r[1] for r in rs)
+        out.append(f"p. {pr(a, b)}" if book else f"F{n:02d}·{pr(a, b)}")
+    return "<br>".join(out)
+
+EXPRESS = ["10", "6", "7", "8", "4", "5", "1", "2", "3"]
+def tracker_pdf(files, book, out):
+    days = []
+    for d in (1, 2, 3, 4):
+        rows = [(b, hm(m).replace(" h ", "h").replace(" min", "m"), short_ref(files, r, book), b.startswith("If time")) for b, m, r in plan.PLAN[d]]
+        mins = sum(m for b, m, _ in plan.PLAN[d] if not b.startswith("If time"))
+        days.append(dict(n=d, title=f"Day {d} · {plan.DAYS[d]}", mins=hm(mins), rows=rows))
+    express = []
+    for k in EXPRESS:
+        P = next(P for F in files for P in F["parts"] if P["key"] == k)
+        its = [i for i in P["items"] if i["g"] in ("S", "Q")]
+        F = next(F for F in files if P in F["parts"])
+        a, b = its[0]["first"], its[-1]["last"]
+        express.append((f"Ch {k}: rules sheet + questions", hm(sum(i["mins"] for i in its)).replace(" h ", "h").replace(" min", "m"),
+                        f"p. {pr(a, b)}" if book else f"F{F['n']:02d}·{pr(a, b)}"))
+    render_pages([([design.tracker(days, express, book)], out)])
+    assert npages_fresh(out) == 1, out
+    return out
+
 def build_files():
     os.makedirs(PLAN_DIR, exist_ok=True)
     for old in os.listdir(PLAN_DIR):
         if old.endswith(".pdf"): os.remove(os.path.join(PLAN_DIR, old))
     files = layout(None)
-    render(front_html(files, False, 0), PLAN_DIR + "/00-Plan-Read-First.pdf", "A+ plan")
+    front = GEN + "/plan-front.pdf"; render(front_html(files, False, 0), front, "A+ plan")
+    w = PdfWriter()
+    for pg in list(PdfReader(tracker_pdf(files, False, GEN + "/tracker-files.pdf")).pages) + list(PdfReader(front).pages): w.add_page(pg)
+    w.add_outline_item("Study tracker", 0); w.add_outline_item("Plan, hour by hour", 1)
+    w.add_metadata({"/Title": "STAT 2101 · 00 · Plan and study tracker"}); w.write(PLAN_DIR + "/00-Plan-Read-First.pdf")
     D = gen_design(files, "file")
     for F in files:
         w = PdfWriter(); n = F["last"]
@@ -319,16 +354,17 @@ def build_files():
 def build_book():
     front = GEN + "/front.pdf"; n = 7
     for _ in range(4):
-        files = layout(n + 1); total = files[-1]["last"]
+        files = layout(n + 2); total = files[-1]["last"]
         m = render(front_html(files, True, total), front, "Final Book · plan and contents")
         if m == n: break
         n = m
-    files = layout(n + 1); total = files[-1]["last"]
-    D = gen_design(files, "book", total)
+    files = layout(n + 2); total = files[-1]["last"]
+    D = gen_design(files, "book", total); trk = tracker_pdf(files, True, GEN + "/tracker-book.pdf")
     w = PdfWriter()
     w.add_page(PdfReader(D[("book", 0)]).pages[0]); w.add_outline_item("Cover", 0)
+    w.add_page(PdfReader(trk).pages[0]); w.add_outline_item("Study tracker", 1)
     for pg in PdfReader(front).pages: w.add_page(pg)
-    w.add_outline_item("00 · Plan and contents", 1)
+    w.add_outline_item("00 · Plan and contents", 2)
     for F in files:
         parent = w.add_outline_item(f"{F['n']:02d} · {F['title']}  ·  {hm(F['mins'])}", F["first"] - 1)
         add_file(w, F, D, lambda p: f"STAT 2101 Final Book  ·  p. {p} / {total}", parent)

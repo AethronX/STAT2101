@@ -97,7 +97,7 @@ table td:first-child{white-space:nowrap}
     open(HTML, "w", encoding="utf-8").write(doc)
     man = os.path.join(os.path.dirname(os.path.abspath(__file__)), "manifest-tips.json")
     json.dump([dict(src=HTML, out=OUT, title="A+ tips")], open(man, "w"))
-    subprocess.run(["node", R + "common/make-pdf.js", man], check=True, capture_output=True)
+    subprocess.run(["python3", R + "common/restyle.py", man], check=True, capture_output=True)
     print(OUT)
 
 if __name__ == "__main__":

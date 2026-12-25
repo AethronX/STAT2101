@@ -38,9 +38,9 @@ AR_TITLE = {1: "الفصل العاشر: الارتباط والانحدار", 2
 CSS = """<style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html,body{margin:0;padding:0;background:#fff}
+html,body{margin:0;padding:0;background:#fbf8f1}
 body{font-family:Inter,system-ui,sans-serif;color:#1f2937}
-.pg{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;background:#fff}
+.pg{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;background:#fbf8f1}
 .ar{font-family:Tajawal,sans-serif;direction:rtl}
 .hero{position:relative;height:122mm;padding:16mm 16mm 0;color:#fff;background:linear-gradient(135deg,var(--a) 0%,var(--b) 100%);overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}
@@ -143,3 +143,53 @@ body{font-family:var(--body)}
 h3{font-family:var(--body)!important;font-weight:700!important}
 thead th{letter-spacing:.06em}
 </style>"""
+
+# ---------- one-page study tracker ----------
+TCSS = """<style>
+.trk{padding:11mm 11mm 0}
+.trk .top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid #6d28d9;padding-bottom:4mm;margin-bottom:5mm}
+.trk h1{font-family:Fraunces,serif;font-weight:800;font-size:25pt;margin:0;color:#1f2533;line-height:1}
+.trk .top .ar{font-size:13pt;font-weight:700;color:#6d28d9}
+.trk .eyebrow{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#6d28d9;margin-bottom:2mm}
+.trk .how{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-bottom:4mm}
+.trk .how div{background:#fffdf8;border:1px solid #e6e1d5;border-radius:3mm;padding:2mm 3mm;font-size:8pt;line-height:1.45;color:#3b4252}
+.trk .how b{display:block;font-family:Fraunces,serif;font-size:11pt;color:#6d28d9;margin-bottom:.6mm}
+.trk .how .ar{display:block;font-size:8.6pt;color:#6b5a8e;margin-top:.8mm;text-align:right}
+.trk .cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}
+.trk .day{border-radius:3.5mm;border:1px solid #e6e1d5;background:#fffdf8;margin-bottom:3.5mm;overflow:hidden}
+.trk .dh{display:flex;justify-content:space-between;align-items:center;padding:1.8mm 3mm;background:var(--w);border-bottom:1px solid #e6e1d5}
+.trk .dh b{font-family:Fraunces,serif;font-size:12pt;color:var(--a)} .trk .dh span{font-size:8pt;font-weight:600;color:var(--a)}
+.trk .r{display:flex;align-items:center;gap:1.8mm;padding:1.15mm 3mm;border-top:1px solid #f0ece2;font-size:7.7pt;color:#2b3140}
+.trk .r:first-of-type{border-top:0}
+.trk .r i{flex:none;width:3.6mm;height:3.6mm;border:1.4px solid var(--a);border-radius:1mm;background:#fff}
+.trk .r .t{flex:1;line-height:1.3}
+.trk .r .m{flex:none;font-family:'JetBrains Mono',monospace;font-size:6.9pt;color:#7d8799;width:9mm;text-align:right}
+.trk .r .p{flex:none;font-family:'JetBrains Mono',monospace;font-size:6.9pt;color:var(--a);font-weight:600;width:19mm;text-align:right}
+.trk .r.opt{color:#8a92a0;font-style:italic}
+.trk .exp .r .p{width:19mm}
+.trk .note{font-size:8pt;color:#3b4252;line-height:1.55;padding:2.4mm 3.4mm;text-align:right}
+.trk .foot{position:absolute;left:13mm;right:13mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:#7d8799}
+</style>"""
+DAYCOL = {1: ("#0f766e", "#e3f3ef"), 2: ("#4338ca", "#ebeafb"), 3: ("#c2410c", "#fbeee2"), 4: ("#be123c", "#fbe9ed")}
+
+def tracker(days, express, book):
+    def day_html(d):
+        a, w = DAYCOL[d["n"]]
+        rows = "".join(f'<div class="r{" opt" if o else ""}"><i></i><span class="t">{b}</span><span class="m">{m}</span><span class="p">{p}</span></div>'
+                       for b, m, p, o in d["rows"])
+        return f'<div class="day" style="--a:{a};--w:{w}"><div class="dh"><b>{d["title"]}</b><span>{d["mins"]}</span></div>{rows}</div>'
+    d = {x["n"]: x for x in days}
+    exp_rows = "".join(f'<div class="r"><i></i><span class="t">{t}</span><span class="m">{m}</span><span class="p">{p}</span></div>' for t, m, p in express)
+    exp = (f'<div class="day exp" style="--a:#6d28d9;--w:#efe9fb"><div class="dh"><b>Express path</b><span>if you fall behind</span></div>{exp_rows}'
+           '<div class="note ar">متأخر عن الخطة؟ لا تقفز فصلًا كاملًا: خذ ورقة القوانين ثم الأسئلة وصحّحها. هذا يغطي أغلب درجات الفصل في ثلث الوقت.</div></div>')
+    where = "book pages" if book else "file · pages"
+    return f"""<div class="pg">{TCSS}<div class="trk">
+ <div class="top"><div><div class="eyebrow">STAT 2101 · Fri 25 → Tue 29 · 8:00</div><h1>Study tracker</h1></div><div class="ar">تتبّع مذاكرتك: علّم كل مربع عند الإنهاء</div></div>
+ <div class="how">
+  <div><b>1 · Try first</b>Cover the solution, solve the example yourself, then compare.<span class="ar">حل أولًا ثم قارن</span></div>
+  <div><b>2 · Mark at once</b>Write the reason for every mistake in your error list.<span class="ar">اكتب سبب كل خطأ</span></div>
+  <div><b>3 · Break</b>10 minutes after every block: stand up, water, no phone.<span class="ar">استراحة 10 دقائق بلا هاتف</span></div>
+ </div>
+ <div class="cols"><div>{day_html(d[1])}{day_html(d[2])}{exp}</div><div>{day_html(d[3])}{day_html(d[4])}</div></div>
+ <div class="foot"><span>Right column of each row: {where}</span><span>Goal: A+</span></div>
+</div></div>"""
