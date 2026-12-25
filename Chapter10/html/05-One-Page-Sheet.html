@@ -694,11 +694,6 @@ span.g{text-transform:none} .box h2 .lc{text-transform:none} pre.r{font-family:v
 <span class="ar">r² نسبة التغير في y التي يفسرها x.</span></div>
 <div class="box tr"><h2>Long-question order</h2>
 <ol><li>table: x, y, xy, x², y² + totals</li><li>three brackets: S = n<span class="g">Σ</span>xy − <span class="g">Σ</span>x<span class="g">Σ</span>y, n<span class="g">Σ</span>x² − (<span class="g">Σ</span>x)², n<span class="g">Σ</span>y² − (<span class="g">Σ</span>y)²</li><li>r, interpret</li><li>t test of ρ (d.f. n − 2)</li><li>b then a, write y′</li><li>predict, residual</li><li>R² in %</li></ol></div>
-<div class="box tr"><h2>R (Lab)</h2>
-<pre class="r">cor(x, y)
-lm(y ~ x)
-cor.test(x, y)
-plot(x, y); abline(lm(y ~ x))</pre></div>
 <div class="box tr"><h2>Top traps</h2>
 <ol><li>(<span class="g">Σ</span>x)² confused with <span class="g">Σ</span>x²</li><li>brackets added instead of multiplied</li><li>d.f. n − 1 instead of n − 2</li><li>residual = predicted − actual</li><li>"r = 0.9 so x causes y"</li><li>r from R² without the slope's sign</li><li>rounding a, b too early</li></ol></div>
 </div></div>

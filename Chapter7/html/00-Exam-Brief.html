@@ -1,7 +1,6 @@
 <title>Chapter 7 Exam Brief</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: single reading column with a sticky rail nav; four section inks mirror the
    overprint of a Venn diagram — the chapter's own governing picture. */
@@ -590,7 +589,6 @@ footer p{max-width:none}
   section{break-before:auto}
 }
 </style>
-
 <style>
 /* Chapter 3: denser setting so pages carry more per sheet */
 body{font-size:14.5px;line-height:1.55}
@@ -635,116 +633,106 @@ pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:va
 </style>
 <div class="wrap">
 <header class="masthead">
-  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 7: Confidence Intervals and Sample Size</p>
-  <div class="meta-strip"><span class="chip"><strong>Week</strong> 10</span><span class="chip"><strong>CLO</strong> 6 · 7 · 8</span><span class="chip"><strong>Final</strong> 45%</span><span class="chip"><strong>File</strong> 1 / 7</span></div>
+<p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 7: Confidence Intervals and Sample Size</p>
+<div class="meta-strip"><span class="chip"><strong>Week</strong> 10</span><span class="chip"><strong>CLO</strong> 6 · 7 · 8</span><span class="chip"><strong>Final</strong> 45%</span><span class="chip"><strong>File</strong> 1 / 7</span></div>
 </header>
 <section id="brief" style="--sec:var(--accent);--wash:var(--accent-wash)">
-  <div class="sec-head">
-    <span class="sec-num">00</span>
-    <h2>Chapter 7 exam brief
+<div class="sec-head">
+<span class="sec-num">00</span>
+<h2>Chapter 7 exam brief
       <span class="ar">ماذا يطلب الكورس أوت لاين من الفصل السابع: اقرأ هذا أولًا</span>
-    </h2>
-  </div>
-
-  <p>This set rebuilds <strong>Dr. Yasir's 2026 Chapter 7 deck</strong> (40 slides) into three lesson files, a revision pack, an exam-style question file, a separate answer file and a one-page sheet. Every slide, example and exercise appears once, solved. Points that come from the textbook rather than the slides (properties of the t distribution, the rounding rule, the "wrong interpretation" trap) are tagged <span class="src">Textbook</span>; everything else is tagged <span class="src">Slides</span>.</p>
-
-  <div class="tbl-wrap"><table>
-    <caption>Chapter 7 in the Fall 2026 schedule</caption>
-    <thead><tr><th>Week</th><th>Lectures</th><th>Lab (R)</th><th>Assessment / exercises</th></tr></thead>
-    <tbody>
-      <tr><td class="num">9</td><td>6-3 The Central Limit Theorem (the bridge into Chapter 7)</td><td>—</td><td>Exercises Chapter 6 + Moodle</td></tr>
-      <tr><td class="num">10</td><td>Sec. 7.1 <strong>7-1 Confidence Intervals for the Mean when <span class="g">σ</span> Known</strong>, then 7-2 (<span class="g">σ</span> unknown) and 7-3 (proportions), as in the deck</td><td>Lab 7: Binomial &amp; Normal Probability</td><td><strong>Exercises Chapter 7</strong> + Moodle exercises</td></tr>
-      <tr><td class="num">11</td><td>8-1 Steps in Hypothesis Testing</td><td>Lab 8: <strong>Inferential Statistics</strong> (confidence intervals in R)</td><td>Lab quiz</td></tr>
-      <tr><td class="num">Final</td><td colspan="2">Comprehensive written exam</td><td><strong>45%</strong> · 29/12/2026 · 8:00–11:00 am</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>The outcomes Chapter 7 is graded against</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:16%">Outcome</th><th>What the outline asks (the two R lines are verbatim)</th><th style="width:22%">Assessed by</th></tr></thead>
-    <tbody>
-      <tr><td><strong>CLO6</strong></td><td>Understand the sampling distribution of a statistic and apply the Central Limit Theorem. Chapter 7 is built on it: <span class="v"><span class="g">x̄</span> ~ N(<span class="g">μ</span>, <span class="g">σ</span>/√n)</span>.</td><td>Final</td></tr>
-      <tr><td><strong>CLO7</strong> (inference)</td><td>Construct and use confidence intervals for a mean and a proportion, and find the sample size. Criterion <strong>E</strong>: "Use R to find confidence intervals and conduct [hypothesis tests]".</td><td>Tutorial + Final; E by <strong>Lab Quiz</strong></td></tr>
-      <tr><td><strong>CLO8</strong> (interpretation)</td><td>State results in words. Criterion <strong>C</strong>: "Explain the R output for confidence intervals and [hypothesis tests]".</td><td>Final; C by <strong>Lab Quiz</strong></td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="callout trap"><span class="ct">How Chapter 7 is actually examined</span>
-    <p>The arithmetic is short; the marks are lost on <strong>decisions</strong>. Every question hides four choices: (1) mean or proportion; (2) for a mean, <strong>is <span class="g">σ</span> known</strong> (z) or only s (t with d.f. = n − 1); (3) which critical value goes with the confidence level; (4) for a sample size, <strong>round up</strong> and use <span class="g">p̂</span> = 0.5 when nothing is known. Then one line of interpretation, which is a separate mark. Exam questions also run the formulas <strong>backwards</strong>: given an interval, find <span class="g">x̄</span>, E, <span class="g">σ</span> or the confidence level; given E, find n; say what happens to the width when n or the confidence level changes.</p></div>
-
-  <div class="ar-note"><span class="lbl">الخلاصة بالعربي</span>الفصل السابع عن <b>التقدير</b>: نستخدم العينة لنقدّر معلمة المجتمع (المتوسط <span class="g">μ</span> أو النسبة p) برقم واحد (تقدير نقطي) أو بفترة مع مستوى ثقة (فترة ثقة). يُدرَّس في <b>الأسبوع العاشر</b>، ويُمتحن في <b>النهائي (45%)</b>، وجزء R منه في <b>كويز المختبر</b> (المختبر 8: الإحصاء الاستدلالي). الحسابات قصيرة، والدرجات تضيع في <b>القرارات</b>: متوسط أم نسبة؟ هل <span class="g">σ</span> معلومة (z) أم لا (t)؟ ما القيمة الحرجة؟ وفي حجم العينة <b>نقرّب دائمًا للأعلى</b>. وجملة التفسير في النهاية عليها درجة مستقلة.</div>
-
-  <h3>The decision you make first in every question</h3>
-  <figure class="dg"><svg viewBox="0 0 680 262" style="max-width:680px" role="img" aria-label="Flowchart: a mean with sigma known uses z, a mean with sigma unknown uses t with n minus 1 degrees of freedom, a proportion uses z with p hat q hat over n" xmlns="http://www.w3.org/2000/svg">
-<rect x="240.0" y="10.0" width="200.0" height="36.0" rx="5" class="washA ln sA"/>
-<text x="340.0" y="33.0" text-anchor="middle" class="b tA">What is estimated?</text>
-<line x1="300.0" y1="46.0" x2="170.0" y2="76.0" class="ln" marker-end="url(#fl-arr)"/>
-<line x1="380.0" y1="46.0" x2="510.0" y2="76.0" class="ln" marker-end="url(#fl-arr)"/>
-<text x="212.0" y="62.0" text-anchor="end" class="sm b">mean μ</text>
-<text x="468.0" y="62.0" text-anchor="start" class="sm b">proportion p</text>
-<rect x="70.0" y="78.0" width="200.0" height="36.0" rx="5" class="bg ln"/>
-<text x="170.0" y="101.0" text-anchor="middle" class="b">Is σ known?</text>
-<line x1="130.0" y1="114.0" x2="80.0" y2="150.0" class="ln" marker-end="url(#fl-arr)"/>
-<line x1="210.0" y1="114.0" x2="260.0" y2="150.0" class="ln" marker-end="url(#fl-arr)"/>
-<text x="92.0" y="134.0" text-anchor="end" class="sm b">yes</text>
-<text x="248.0" y="134.0" text-anchor="start" class="sm b">no</text>
-<rect x="10.0" y="152.0" width="140.0" height="76.0" rx="5" class="wash1 ln s1"/>
-<text x="80.0" y="172.0" text-anchor="middle" class="b t1">z interval</text>
-<text x="80.0" y="192.0" text-anchor="middle" class="m">x̄ ± z·σ/√n</text>
-<text x="80.0" y="212.0" text-anchor="middle" class="sm soft">Section 7-1</text>
-<rect x="190.0" y="152.0" width="150.0" height="76.0" rx="5" class="wash2 ln s2"/>
-<text x="265.0" y="172.0" text-anchor="middle" class="b t2">t interval</text>
-<text x="265.0" y="192.0" text-anchor="middle" class="m">x̄ ± t·s/√n</text>
-<text x="265.0" y="212.0" text-anchor="middle" class="sm soft">d.f. = n − 1 · 7-2</text>
-<rect x="420.0" y="78.0" width="230.0" height="150.0" rx="5" class="wash3 ln s3"/>
-<text x="535.0" y="100.0" text-anchor="middle" class="b t3">z interval for p</text>
-<text x="535.0" y="124.0" text-anchor="middle" class="m">p̂ ± z·√(p̂q̂/n)</text>
-<text x="535.0" y="148.0" text-anchor="middle" class="m">p̂ = X/n,  q̂ = 1 − p̂</text>
-<text x="535.0" y="172.0" text-anchor="middle" class="sm">check np̂ ≥ 5 and nq̂ ≥ 5</text>
-<text x="535.0" y="192.0" text-anchor="middle" class="sm soft">Section 7-3</text>
-<text x="175.0" y="252.0" text-anchor="middle" class="sm soft">* if n &lt; 30 the population must be normally distributed</text>
+</h2>
+</div>
+<p>This set rebuilds <strong>Dr. Yasir's 2026 Chapter 7 deck</strong> (40 slides) into three lesson files, a revision pack, an exam-style question file, a separate answer file and a one-page sheet. Every slide, example and exercise appears once, solved. Points that come from the textbook rather than the slides (properties of the t distribution, the rounding rule, the "wrong interpretation" trap) are tagged <span class="src">Textbook</span>; everything else is tagged <span class="src">Slides</span>.</p>
+<div class="tbl-wrap"><table>
+<caption>Chapter 7 in the Fall 2026 schedule</caption>
+<thead><tr><th>Week</th><th>Lectures</th><th>Assessment / exercises</th></tr></thead>
+<tbody>
+<tr><td class="num">9</td><td>6-3 The Central Limit Theorem (the bridge into Chapter 7)</td><td>Exercises Chapter 6 + Moodle</td></tr>
+<tr><td class="num">10</td><td>Sec. 7.1 <strong>7-1 Confidence Intervals for the Mean when <span class="g">σ</span> Known</strong>, then 7-2 (<span class="g">σ</span> unknown) and 7-3 (proportions), as in the deck</td><td><strong>Exercises Chapter 7</strong> + Moodle exercises</td></tr>
+<tr><td class="num">11</td><td>8-1 Steps in Hypothesis Testing</td><td>Lab quiz</td></tr>
+<tr><td class="num">Final</td><td colspan="2">Comprehensive written exam</td></tr>
+</tbody>
+</table></div>
+<h3>The outcomes Chapter 7 is graded against</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:16%">Outcome</th><th>What the outline asks (the two R lines are verbatim)</th><th style="width:22%">Assessed by</th></tr></thead>
+<tbody>
+<tr><td><strong>CLO6</strong></td><td>Understand the sampling distribution of a statistic and apply the Central Limit Theorem. Chapter 7 is built on it: <span class="v"><span class="g">x̄</span> ~ N(<span class="g">μ</span>, <span class="g">σ</span>/√n)</span>.</td><td>Final</td></tr>
+<tr><td><strong>CLO7</strong> (inference)</td><td>Construct and use confidence intervals for a mean and a proportion, and find the sample size. Criterion <strong>E</strong>: "Use R to find confidence intervals and conduct [hypothesis tests]".</td><td>Tutorial + Final; E by <strong>Lab Quiz</strong></td></tr>
+<tr><td><strong>CLO8</strong> (interpretation)</td><td>State results in words. Criterion <strong>C</strong>: "Explain the R output for confidence intervals and [hypothesis tests]".</td><td>Final; C by <strong>Lab Quiz</strong></td></tr>
+</tbody>
+</table></div>
+<div class="callout trap"><span class="ct">How Chapter 7 is actually examined</span>
+<p>The arithmetic is short; the marks are lost on <strong>decisions</strong>. Every question hides four choices: (1) mean or proportion; (2) for a mean, <strong>is <span class="g">σ</span> known</strong> (z) or only s (t with d.f. = n − 1); (3) which critical value goes with the confidence level; (4) for a sample size, <strong>round up</strong> and use <span class="g">p̂</span> = 0.5 when nothing is known. Then one line of interpretation, which is a separate mark. Exam questions also run the formulas <strong>backwards</strong>: given an interval, find <span class="g">x̄</span>, E, <span class="g">σ</span> or the confidence level; given E, find n; say what happens to the width when n or the confidence level changes.</p></div>
+<div class="ar-note"><span class="lbl">الخلاصة بالعربي</span>الفصل السابع عن <b>التقدير</b>: نستخدم العينة لنقدّر معلمة المجتمع (المتوسط <span class="g">μ</span> أو النسبة p) برقم واحد (تقدير نقطي) أو بفترة مع مستوى ثقة (فترة ثقة). يُدرَّس في <b>الأسبوع العاشر</b>، ويُمتحن في <b>النهائي (45%)</b>، وجزء R منه في <b>كويز المختبر</b> (المختبر 8: الإحصاء الاستدلالي). الحسابات قصيرة، والدرجات تضيع في <b>القرارات</b>: متوسط أم نسبة؟ هل <span class="g">σ</span> معلومة (z) أم لا (t)؟ ما القيمة الحرجة؟ وفي حجم العينة <b>نقرّب دائمًا للأعلى</b>. وجملة التفسير في النهاية عليها درجة مستقلة.</div>
+<h3>The decision you make first in every question</h3>
+<figure class="dg"><svg aria-label="Flowchart: a mean with sigma known uses z, a mean with sigma unknown uses t with n minus 1 degrees of freedom, a proportion uses z with p hat q hat over n" role="img" style="max-width:680px" viewbox="0 0 680 262" xmlns="http://www.w3.org/2000/svg">
+<rect class="washA ln sA" height="36.0" rx="5" width="200.0" x="240.0" y="10.0"></rect>
+<text class="b tA" text-anchor="middle" x="340.0" y="33.0">What is estimated?</text>
+<line class="ln" marker-end="url(#fl-arr)" x1="300.0" x2="170.0" y1="46.0" y2="76.0"></line>
+<line class="ln" marker-end="url(#fl-arr)" x1="380.0" x2="510.0" y1="46.0" y2="76.0"></line>
+<text class="sm b" text-anchor="end" x="212.0" y="62.0">mean μ</text>
+<text class="sm b" text-anchor="start" x="468.0" y="62.0">proportion p</text>
+<rect class="bg ln" height="36.0" rx="5" width="200.0" x="70.0" y="78.0"></rect>
+<text class="b" text-anchor="middle" x="170.0" y="101.0">Is σ known?</text>
+<line class="ln" marker-end="url(#fl-arr)" x1="130.0" x2="80.0" y1="114.0" y2="150.0"></line>
+<line class="ln" marker-end="url(#fl-arr)" x1="210.0" x2="260.0" y1="114.0" y2="150.0"></line>
+<text class="sm b" text-anchor="end" x="92.0" y="134.0">yes</text>
+<text class="sm b" text-anchor="start" x="248.0" y="134.0">no</text>
+<rect class="wash1 ln s1" height="76.0" rx="5" width="140.0" x="10.0" y="152.0"></rect>
+<text class="b t1" text-anchor="middle" x="80.0" y="172.0">z interval</text>
+<text class="m" text-anchor="middle" x="80.0" y="192.0">x̄ ± z·σ/√n</text>
+<text class="sm soft" text-anchor="middle" x="80.0" y="212.0">Section 7-1</text>
+<rect class="wash2 ln s2" height="76.0" rx="5" width="150.0" x="190.0" y="152.0"></rect>
+<text class="b t2" text-anchor="middle" x="265.0" y="172.0">t interval</text>
+<text class="m" text-anchor="middle" x="265.0" y="192.0">x̄ ± t·s/√n</text>
+<text class="sm soft" text-anchor="middle" x="265.0" y="212.0">d.f. = n − 1 · 7-2</text>
+<rect class="wash3 ln s3" height="150.0" rx="5" width="230.0" x="420.0" y="78.0"></rect>
+<text class="b t3" text-anchor="middle" x="535.0" y="100.0">z interval for p</text>
+<text class="m" text-anchor="middle" x="535.0" y="124.0">p̂ ± z·√(p̂q̂/n)</text>
+<text class="m" text-anchor="middle" x="535.0" y="148.0">p̂ = X/n,  q̂ = 1 − p̂</text>
+<text class="sm" text-anchor="middle" x="535.0" y="172.0">check np̂ ≥ 5 and nq̂ ≥ 5</text>
+<text class="sm soft" text-anchor="middle" x="535.0" y="192.0">Section 7-3</text>
+<text class="sm soft" text-anchor="middle" x="175.0" y="252.0">* if n &lt; 30 the population must be normally distributed</text>
 </svg><figcaption>The first decision in every Chapter 7 question. Look for the word that tells you which: "population standard deviation" (<span class="g">σ</span> known) versus "sample standard deviation" or raw data (<span class="g">σ</span> unknown, t).<span class="ar">أول قرار في كل سؤال: هل المطلوب متوسط أم نسبة؟ وإذا كان متوسطًا: هل <span class="g">σ</span> للمجتمع معلومة <span dir="ltr" style="white-space:nowrap">(z)</span> أم لدينا s للعينة فقط أو بيانات خام <span dir="ltr" style="white-space:nowrap">(t</span> بدرجات حرية <span dir="ltr" style="white-space:nowrap">n − 1)</span>؟</span></figcaption></figure>
-
-  <h3>Six checks before you write any formula</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:4%">#</th><th style="width:34%">Read the question for…</th><th>What it decides</th></tr></thead>
-    <tbody>
-      <tr><td class="num">1</td><td>"mean", "average" vs "proportion", "percentage", "how many of"</td><td>Lessons 7-1/7-2 vs lesson 7-3.</td></tr>
-      <tr><td class="num">2</td><td>"population standard deviation", "assume <span class="g">σ</span>", "from a previous study <span class="g">σ</span> ="</td><td><span class="g">σ</span> known: <strong>z</strong>. "standard deviation of the sample", "s =", or raw data: <strong>t</strong>, d.f. = n − 1.</td></tr>
-      <tr><td class="num">3</td><td>n &lt; 30?</td><td>Then the population must be normal (the question will say "assume normally distributed"). Say so in your assumptions line.</td></tr>
-      <tr><td class="num">4</td><td>The confidence level</td><td>z: 90% → 1.65, 95% → 1.96, 98% → 2.33, 99% → 2.58. t: Table F, row d.f., column confidence.</td></tr>
-      <tr><td class="num">5</td><td>"how large a sample", "minimum sample size", "within"</td><td>The value after "within" is <strong>E</strong>. Round the answer <strong>up</strong> (29.35 → 30). For p with no prior estimate use <span class="g">p̂</span> = <span class="g">q̂</span> = 0.5.</td></tr>
-      <tr><td class="num">6</td><td>Proportion given as a percentage</td><td>Convert: 33% → <span class="g">p̂</span> = 0.33, "within 2%" → E = 0.02. Check n<span class="g">p̂</span> ≥ 5 and n<span class="g">q̂</span> ≥ 5.</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Points in the deck to watch</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:4%">#</th><th style="width:40%">Point</th><th>What to write</th></tr></thead>
-    <tbody>
-      <tr><td class="num">1</td><td>Example 7-6 prints the right-hand bound as <span class="v">t<sub><span class="g">α</span>/2</sub>(s/n)</span>.</td><td>Typo from the textbook page: it is <span class="v">s/√n</span>, and the numbers on the next line (8/√12) use √n.</td></tr>
-      <tr><td class="num">2</td><td>z for 90% and 99%: slides use <strong>1.65</strong> and <strong>2.58</strong>; the bottom row of Table F shows 1.645 and 2.576.</td><td>Use the slide values; the answers in this set use them. Both are marked correct.</td></tr>
-      <tr><td class="num">3</td><td>Example 7-2 reports 16.7 &lt; <span class="g">μ</span> &lt; 19.3 and then "17 &lt; <span class="g">μ</span> &lt; 19 (rounded)", while Example 7-1 keeps one decimal.</td><td>Textbook rule: with summary statistics, round to the decimals of <span class="g">x̄</span> (18 → whole numbers). Write the unrounded line first, then the rounded one, as the slide does.</td></tr>
-      <tr><td class="num">4</td><td>The opening slides (Exercises 24 and 16, the <span class="g">μ</span>/<span class="g">σ</span>/Z table) are Chapter 6 review.</td><td>They are solved at the start of Lesson 7-1: they are the reason <span class="g">σ</span>/√n appears in every Chapter 7 formula.</td></tr>
-      <tr><td class="num">5</td><td>Interpretation wording on the slides: "We are 95% confidence…".</td><td>Write "We are <strong>95% confident</strong> that the population mean … is between … and …". Never "there is a 95% probability that <span class="g">μ</span> is in this interval" (Lesson 7-1, section 5).</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Study plan for an A+ on this chapter (about 4 hours)</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:18%">Step</th><th>Do</th><th style="width:14%">Time</th></tr></thead>
-    <tbody>
-      <tr><td><strong>1 · Read</strong></td><td>Lessons 7-1, 7-2, 7-3 in order. Re-solve every example with the solution covered.</td><td>90 min</td></tr>
-      <tr><td><strong>2 · Memorise</strong></td><td>The one-page sheet: three interval formulas, two sample-size formulas, the four z values, d.f. = n − 1, round up.</td><td>20 min</td></tr>
-      <tr><td><strong>3 · Test</strong></td><td>Questions file, closed book, Parts A → D. Mark from the answers file; for each miss, reopen the lesson its tag names.</td><td>90 min</td></tr>
-      <tr><td><strong>4 · Simulate</strong></td><td>Part F (final-exam section, 30 minutes) and the R output questions in Part E.</td><td>40 min</td></tr>
-    </tbody>
-  </table></div>
-  <div class="ar-note"><span class="lbl">خطة المذاكرة</span>اقرأ الدروس الثلاثة وحلّ كل مثال وأنت تغطي الحل. بعدها احفظ <b>الورقة الواحدة</b>: ثلاث صيغ للفترات، صيغتان لحجم العينة، قيم z الأربع، ودرجات الحرية <span class="v" dir="ltr">n − 1</span>. ثم حلّ ملف الأسئلة مغلق الكتاب وصحّح من ملف الإجابات، وكل سؤال تخطئ فيه ارجع للدرس المكتوب في وسمه. أخيرًا حلّ الجزء F كمحاكاة لسؤال الفصل السابع في النهائي.</div>
+<h3>Six checks before you write any formula</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:4%">#</th><th style="width:34%">Read the question for…</th><th>What it decides</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>"mean", "average" vs "proportion", "percentage", "how many of"</td><td>Lessons 7-1/7-2 vs lesson 7-3.</td></tr>
+<tr><td class="num">2</td><td>"population standard deviation", "assume <span class="g">σ</span>", "from a previous study <span class="g">σ</span> ="</td><td><span class="g">σ</span> known: <strong>z</strong>. "standard deviation of the sample", "s =", or raw data: <strong>t</strong>, d.f. = n − 1.</td></tr>
+<tr><td class="num">3</td><td>n &lt; 30?</td><td>Then the population must be normal (the question will say "assume normally distributed"). Say so in your assumptions line.</td></tr>
+<tr><td class="num">4</td><td>The confidence level</td><td>z: 90% → 1.65, 95% → 1.96, 98% → 2.33, 99% → 2.58. t: Table F, row d.f., column confidence.</td></tr>
+<tr><td class="num">5</td><td>"how large a sample", "minimum sample size", "within"</td><td>The value after "within" is <strong>E</strong>. Round the answer <strong>up</strong> (29.35 → 30). For p with no prior estimate use <span class="g">p̂</span> = <span class="g">q̂</span> = 0.5.</td></tr>
+<tr><td class="num">6</td><td>Proportion given as a percentage</td><td>Convert: 33% → <span class="g">p̂</span> = 0.33, "within 2%" → E = 0.02. Check n<span class="g">p̂</span> ≥ 5 and n<span class="g">q̂</span> ≥ 5.</td></tr>
+</tbody>
+</table></div>
+<h3>Points in the deck to watch</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:4%">#</th><th style="width:40%">Point</th><th>What to write</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Example 7-6 prints the right-hand bound as <span class="v">t<sub><span class="g">α</span>/2</sub>(s/n)</span>.</td><td>Typo from the textbook page: it is <span class="v">s/√n</span>, and the numbers on the next line (8/√12) use √n.</td></tr>
+<tr><td class="num">2</td><td>z for 90% and 99%: slides use <strong>1.65</strong> and <strong>2.58</strong>; the bottom row of Table F shows 1.645 and 2.576.</td><td>Use the slide values; the answers in this set use them. Both are marked correct.</td></tr>
+<tr><td class="num">3</td><td>Example 7-2 reports 16.7 &lt; <span class="g">μ</span> &lt; 19.3 and then "17 &lt; <span class="g">μ</span> &lt; 19 (rounded)", while Example 7-1 keeps one decimal.</td><td>Textbook rule: with summary statistics, round to the decimals of <span class="g">x̄</span> (18 → whole numbers). Write the unrounded line first, then the rounded one, as the slide does.</td></tr>
+<tr><td class="num">4</td><td>The opening slides (Exercises 24 and 16, the <span class="g">μ</span>/<span class="g">σ</span>/Z table) are Chapter 6 review.</td><td>They are solved at the start of Lesson 7-1: they are the reason <span class="g">σ</span>/√n appears in every Chapter 7 formula.</td></tr>
+<tr><td class="num">5</td><td>Interpretation wording on the slides: "We are 95% confidence…".</td><td>Write "We are <strong>95% confident</strong> that the population mean … is between … and …". Never "there is a 95% probability that <span class="g">μ</span> is in this interval" (Lesson 7-1, section 5).</td></tr>
+</tbody>
+</table></div>
+<h3>Study plan for an A+ on this chapter (about 4 hours)</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:18%">Step</th><th>Do</th><th style="width:14%">Time</th></tr></thead>
+<tbody>
+<tr><td><strong>1 · Read</strong></td><td>Lessons 7-1, 7-2, 7-3 in order. Re-solve every example with the solution covered.</td><td>90 min</td></tr>
+<tr><td><strong>2 · Memorise</strong></td><td>The one-page sheet: three interval formulas, two sample-size formulas, the four z values, d.f. = n − 1, round up.</td><td>20 min</td></tr>
+<tr><td><strong>3 · Test</strong></td><td>Questions file, closed book, Parts A → D. Mark from the answers file; for each miss, reopen the lesson its tag names.</td><td>90 min</td></tr>
+<tr><td><strong>4 · Simulate</strong></td><td>Part F (final-exam section, 30 minutes).</td><td>40 min</td></tr>
+</tbody>
+</table></div>
+<div class="ar-note"><span class="lbl">خطة المذاكرة</span>اقرأ الدروس الثلاثة وحلّ كل مثال وأنت تغطي الحل. بعدها احفظ <b>الورقة الواحدة</b>: ثلاث صيغ للفترات، صيغتان لحجم العينة، قيم z الأربع، ودرجات الحرية <span class="v" dir="ltr">n − 1</span>. ثم حلّ ملف الأسئلة مغلق الكتاب وصحّح من ملف الإجابات، وكل سؤال تخطئ فيه ارجع للدرس المكتوب في وسمه. أخيرًا حلّ الجزء F كمحاكاة لسؤال الفصل السابع في النهائي.</div>
 </section>
-
 <footer>
-  <p><strong>Chapter 7 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 7 lecture deck, aligned to the SQU STAT 2101 course outline (Fall 2026). Textbook: Bluman, <em>Elementary Statistics</em>, 10th ed. Every number was computed by code from the question data; t values are computed and match Table F.</p>
-  <p><strong style="color:var(--accent)">00 · Exam brief</strong> · 01 · Lesson 7-1: CI for <span class="g">μ</span>, <span class="g">σ</span> known + sample size · 02 · Lesson 7-2: CI for <span class="g">μ</span>, <span class="g">σ</span> unknown (t) · 03 · Lesson 7-3: CI and sample size for p · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
+<p><strong>Chapter 7 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 7 lecture deck, aligned to the SQU STAT 2101 course outline (Fall 2026). Textbook: Bluman, <em>Elementary Statistics</em>, 10th ed. Every number was computed by code from the question data; t values are computed and match Table F.</p>
+<p><strong style="color:var(--accent)">00 · Exam brief</strong> · 01 · Lesson 7-1: CI for <span class="g">μ</span>, <span class="g">σ</span> known + sample size · 02 · Lesson 7-2: CI for <span class="g">μ</span>, <span class="g">σ</span> unknown (t) · 03 · Lesson 7-3: CI and sample size for p · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
 </footer>
 </div>

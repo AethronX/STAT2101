@@ -45,11 +45,6 @@ BODY = """<div class="wrap">
 <span class="ar">العدد الحدّي داخل المطلوب ← الحافة الخارجية، وخارج المطلوب ← الحافة الداخلية.</span></div>
 <div class="box tr"><h2>Which formula?</h2>
 <table><tbody><tr><td>one value</td><td>(X − μ)/σ</td></tr><tr><td>a sample mean</td><td>(x̄ − μ)/(σ/√n)</td></tr><tr><td>count, large n</td><td>(X ± 0.5 − np)/√(npq)</td></tr><tr><td>value from area</td><td>μ + zσ</td></tr></tbody></table></div>
-<div class="box tr"><h2>R (Lab 7)</h2>
-<pre class="r">pnorm(85, 70, 12)       # left area
-1 - pnorm(85, 70, 12)   # right area
-qnorm(0.95, 70, 12)     # cut-off
-pnorm(26.3, 25, 3/sqrt(20))</pre></div>
 <div class="box tr"><h2>Top traps</h2>
 <ol><li>right area given as the table value (forgot 1 −)</li><li>σ instead of σ/√n for a mean</li><li>top 5% looked up as 0.05</li><li>positive z for X below μ</li><li>±0.5 on the wrong side</li><li>approximating when nq &lt; 5</li><li>σ = npq (that is the variance)</li></ol></div>
 </div></div>"""

@@ -68,10 +68,4 @@
   <fig id="pc"/>
   <p>Both are inside (−1, 1): not significantly skewed. The inventory histogram is roughly bell-shaped with no outliers → approximately normal. For the runs data PC = −0.99 is close to −1, so check the histogram and outliers before concluding.</p>
   <ar t="الشرح بالعربي: هل البيانات طبيعية؟">نرسم المدرج ونرى شكله، ونحسب {{PC = 3(x̄ − median)/s}}: إذا كان 1 أو أكثر فالالتواء يميني معنوي، وإذا كان −1 أو أقل فالالتواء يساري معنوي، وبينهما لا يوجد التواء معنوي. ثم نبحث عن القيم الشاذة.</ar>
-  <pre class="rout">&gt; pnorm(40, mean = 70, sd = 12)          # P(X &lt; 40)
-[1] 0.00621
-&gt; 1 - pnorm(85, 70, 12)                   # P(X &gt; 85)
-[1] 0.10565
-&gt; qnorm(0.95, 70, 12)                     # top 5% cut-off
-[1] 89.7382</pre>
 </section>

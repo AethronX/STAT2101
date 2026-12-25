@@ -42,11 +42,6 @@ BODY = """<div class="wrap">
 <span class="ar">r² نسبة التغير في y التي يفسرها x.</span></div>
 <div class="box tr"><h2>Long-question order</h2>
 <ol><li>table: x, y, xy, x², y² + totals</li><li>three brackets: S = nΣxy − ΣxΣy, nΣx² − (Σx)², nΣy² − (Σy)²</li><li>r, interpret</li><li>t test of ρ (d.f. n − 2)</li><li>b then a, write y′</li><li>predict, residual</li><li>R² in %</li></ol></div>
-<div class="box tr"><h2>R (Lab)</h2>
-<pre class="r">cor(x, y)
-lm(y ~ x)
-cor.test(x, y)
-plot(x, y); abline(lm(y ~ x))</pre></div>
 <div class="box tr"><h2>Top traps</h2>
 <ol><li>(Σx)² confused with Σx²</li><li>brackets added instead of multiplied</li><li>d.f. n − 1 instead of n − 2</li><li>residual = predicted − actual</li><li>"r = 0.9 so x causes y"</li><li>r from R² without the slope's sign</li><li>rounding a, b too early</li></ol></div>
 </div></div>"""

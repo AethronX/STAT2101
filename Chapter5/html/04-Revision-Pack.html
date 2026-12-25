@@ -1,7 +1,6 @@
 <title>Chapter 5 Revision Pack</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: single reading column with a sticky rail nav; four section inks mirror the
    overprint of a Venn diagram — the chapter's own governing picture. */
@@ -590,7 +589,6 @@ footer p{max-width:none}
   section{break-before:auto}
 }
 </style>
-
 <style>
 /* Chapter 3: denser setting so pages carry more per sheet */
 body{font-size:14.5px;line-height:1.55}
@@ -635,147 +633,129 @@ pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:va
 </style>
 <div class="wrap">
 <header class="masthead">
-  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 5: Discrete Probability Distributions</p>
-  <div class="meta-strip"><span class="chip"><strong>Revision</strong></span><span class="chip"><strong>R</strong> Lab 7</span><span class="chip"><strong>File</strong> 5 / 7</span></div>
+<p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 5: Discrete Probability Distributions</p>
+<div class="meta-strip"><span class="chip"><strong>Revision</strong></span><span class="chip"><strong>File</strong> 5 / 7</span></div>
 </header>
 <section id="rev" style="--sec:var(--ink-4);--wash:var(--ink-4-wash)">
-  <div class="sec-head">
-    <span class="sec-num">REV</span>
-    <h2>Chapter 5 revision pack
+<div class="sec-head">
+<span class="sec-num">REV</span>
+<h2>Chapter 5 revision pack
       <span class="ar">كل القوانين والقرارات وأمثلة المحاضرة في مكان واحد</span>
-    </h2>
-  </div>
-
-  <h3>1 · Every formula</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th style="width:24%">Topic</th><th>Formula / rule</th><th style="width:30%">Note</th></tr></thead><tbody>
-    <tr><td>Distribution (5-1)</td><td class="fx"><span class="g">Σ</span>P(X) = 1 &nbsp; and &nbsp; 0 ≤ P(X) ≤ 1</td><td>both must hold</td></tr>
-    <tr><td>From frequencies</td><td class="fx">P(X) = f / <span class="g">Σ</span>f</td><td>Example 5-3: 5/25 = 0.20</td></tr>
-    <tr><td>Mean (5-2)</td><td class="fx"><span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</td><td>no division by n</td></tr>
-    <tr><td>Variance</td><td class="fx"><span class="g">σ²</span> = <span class="g">Σ</span>X²·P(X) − <span class="g">μ</span>²</td><td>subtract <span class="g">μ</span>² once</td></tr>
-    <tr><td>Standard deviation</td><td class="fx"><span class="g">σ</span> = √<span class="g">σ²</span></td><td>same units as X</td></tr>
-    <tr><td>Expected value</td><td class="fx">E(X) = <span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</td><td>gain = prize − cost; fair game: E(X) = 0</td></tr>
-    <tr><td>Binomial (5-3)</td><td class="fx">P(X) = <span class="frac"><span class="num">n!</span><span class="den">(n − X)! X!</span></span> · p<sup>X</sup> · q<sup>n−X</sup></td><td>exactly X successes; q = 1 − p</td></tr>
-    <tr><td>Binomial mean, variance, SD</td><td class="fx"><span class="g">μ</span> = np &nbsp; <span class="g">σ²</span> = npq &nbsp; <span class="g">σ</span> = √(npq)</td><td>no table needed</td></tr>
-    <tr><td>Complement</td><td class="fx">P(X ≥ 1) = 1 − P(0) &nbsp; P(X ≥ k) = 1 − P(X ≤ k − 1)</td><td>shorter list wins</td></tr>
-    <tr><td>Rounding</td><td colspan="2">one more decimal place than X for <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span>; binomial probabilities to 3 decimals (Table B)</td></tr>
-  </tbody></table></div>
-
-  <h3>2 · Words into values of X</h3>
-  <figure class="dg"><svg viewBox="0 0 740 258" style="max-width:740px" role="img" aria-label="Grid with the values 0 to 5 across and six phrases down; filled dots show which values each phrase includes" xmlns="http://www.w3.org/2000/svg">
-<text x="190.0" y="20.0" text-anchor="middle" class="sm b soft">n = 5</text>
-<text x="250.0" y="20.0" text-anchor="middle" class="m b">0</text>
-<text x="300.0" y="20.0" text-anchor="middle" class="m b">1</text>
-<text x="350.0" y="20.0" text-anchor="middle" class="m b">2</text>
-<text x="400.0" y="20.0" text-anchor="middle" class="m b">3</text>
-<text x="450.0" y="20.0" text-anchor="middle" class="m b">4</text>
-<text x="500.0" y="20.0" text-anchor="middle" class="m b">5</text>
-<text x="200.0" y="51.0" text-anchor="end" class="m b">exactly 3</text>
-<circle cx="250.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="400.0" cy="46.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="500.0" cy="46.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="51.0" text-anchor="start" class="m tA">X = 3</text>
-<text x="200.0" y="83.0" text-anchor="end" class="m b">at least 3</text>
-<circle cx="250.0" cy="78.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="78.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="78.0" r="11" class="bg ln-soft"/>
-<circle cx="400.0" cy="78.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="78.0" r="11" class="f1 ln s1"/>
-<circle cx="500.0" cy="78.0" r="11" class="f1 ln s1"/>
-<text x="560.0" y="83.0" text-anchor="start" class="m tA">X ≥ 3</text>
-<text x="200.0" y="115.0" text-anchor="end" class="m b">more than 3</text>
-<circle cx="250.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="400.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="450.0" cy="110.0" r="11" class="f1 ln s1"/>
-<circle cx="500.0" cy="110.0" r="11" class="f1 ln s1"/>
-<text x="560.0" y="115.0" text-anchor="start" class="m tA">X > 3 → 4, 5</text>
-<text x="200.0" y="147.0" text-anchor="end" class="m b">at most 3</text>
-<circle cx="250.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="300.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="350.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="400.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="142.0" r="11" class="bg ln-soft"/>
-<circle cx="500.0" cy="142.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="147.0" text-anchor="start" class="m tA">X ≤ 3</text>
-<text x="200.0" y="179.0" text-anchor="end" class="m b">fewer than 3</text>
-<circle cx="250.0" cy="174.0" r="11" class="f1 ln s1"/>
-<circle cx="300.0" cy="174.0" r="11" class="f1 ln s1"/>
-<circle cx="350.0" cy="174.0" r="11" class="f1 ln s1"/>
-<circle cx="400.0" cy="174.0" r="11" class="bg ln-soft"/>
-<circle cx="450.0" cy="174.0" r="11" class="bg ln-soft"/>
-<circle cx="500.0" cy="174.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="179.0" text-anchor="start" class="m tA">X < 3 → 0, 1, 2</text>
-<text x="200.0" y="211.0" text-anchor="end" class="m b">between 2 and 4 inclusive</text>
-<circle cx="250.0" cy="206.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="206.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="206.0" r="11" class="f1 ln s1"/>
-<circle cx="400.0" cy="206.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="206.0" r="11" class="f1 ln s1"/>
-<circle cx="500.0" cy="206.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="211.0" text-anchor="start" class="m tA">2 ≤ X ≤ 4</text>
-<text x="370.0" y="246.0" text-anchor="middle" class="sm b t2">at least 3 = 1 − P(at most 2)  ·  at most 3 = 1 − P(at least 4)</text>
+</h2>
+</div>
+<h3>1 · Every formula</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="width:24%">Topic</th><th>Formula / rule</th><th style="width:30%">Note</th></tr></thead><tbody>
+<tr><td>Distribution (5-1)</td><td class="fx"><span class="g">Σ</span>P(X) = 1   and   0 ≤ P(X) ≤ 1</td><td>both must hold</td></tr>
+<tr><td>From frequencies</td><td class="fx">P(X) = f / <span class="g">Σ</span>f</td><td>Example 5-3: 5/25 = 0.20</td></tr>
+<tr><td>Mean (5-2)</td><td class="fx"><span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</td><td>no division by n</td></tr>
+<tr><td>Variance</td><td class="fx"><span class="g">σ²</span> = <span class="g">Σ</span>X²·P(X) − <span class="g">μ</span>²</td><td>subtract <span class="g">μ</span>² once</td></tr>
+<tr><td>Standard deviation</td><td class="fx"><span class="g">σ</span> = √<span class="g">σ²</span></td><td>same units as X</td></tr>
+<tr><td>Expected value</td><td class="fx">E(X) = <span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</td><td>gain = prize − cost; fair game: E(X) = 0</td></tr>
+<tr><td>Binomial (5-3)</td><td class="fx">P(X) = <span class="frac"><span class="num">n!</span><span class="den">(n − X)! X!</span></span> · p<sup>X</sup> · q<sup>n−X</sup></td><td>exactly X successes; q = 1 − p</td></tr>
+<tr><td>Binomial mean, variance, SD</td><td class="fx"><span class="g">μ</span> = np   <span class="g">σ²</span> = npq   <span class="g">σ</span> = √(npq)</td><td>no table needed</td></tr>
+<tr><td>Complement</td><td class="fx">P(X ≥ 1) = 1 − P(0)   P(X ≥ k) = 1 − P(X ≤ k − 1)</td><td>shorter list wins</td></tr>
+<tr><td>Rounding</td><td colspan="2">one more decimal place than X for <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span>; binomial probabilities to 3 decimals (Table B)</td></tr>
+</tbody></table></div>
+<h3>2 · Words into values of X</h3>
+<figure class="dg"><svg aria-label="Grid with the values 0 to 5 across and six phrases down; filled dots show which values each phrase includes" role="img" style="max-width:740px" viewbox="0 0 740 258" xmlns="http://www.w3.org/2000/svg">
+<text class="sm b soft" text-anchor="middle" x="190.0" y="20.0">n = 5</text>
+<text class="m b" text-anchor="middle" x="250.0" y="20.0">0</text>
+<text class="m b" text-anchor="middle" x="300.0" y="20.0">1</text>
+<text class="m b" text-anchor="middle" x="350.0" y="20.0">2</text>
+<text class="m b" text-anchor="middle" x="400.0" y="20.0">3</text>
+<text class="m b" text-anchor="middle" x="450.0" y="20.0">4</text>
+<text class="m b" text-anchor="middle" x="500.0" y="20.0">5</text>
+<text class="m b" text-anchor="end" x="200.0" y="51.0">exactly 3</text>
+<circle class="bg ln-soft" cx="250.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="350.0" cy="46.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="450.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="46.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="51.0">X = 3</text>
+<text class="m b" text-anchor="end" x="200.0" y="83.0">at least 3</text>
+<circle class="bg ln-soft" cx="250.0" cy="78.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="78.0" r="11"></circle>
+<circle class="bg ln-soft" cx="350.0" cy="78.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="78.0" r="11"></circle>
+<circle class="f1 ln s1" cx="450.0" cy="78.0" r="11"></circle>
+<circle class="f1 ln s1" cx="500.0" cy="78.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="83.0">X ≥ 3</text>
+<text class="m b" text-anchor="end" x="200.0" y="115.0">more than 3</text>
+<circle class="bg ln-soft" cx="250.0" cy="110.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="110.0" r="11"></circle>
+<circle class="bg ln-soft" cx="350.0" cy="110.0" r="11"></circle>
+<circle class="bg ln-soft" cx="400.0" cy="110.0" r="11"></circle>
+<circle class="f1 ln s1" cx="450.0" cy="110.0" r="11"></circle>
+<circle class="f1 ln s1" cx="500.0" cy="110.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="115.0">X &gt; 3 → 4, 5</text>
+<text class="m b" text-anchor="end" x="200.0" y="147.0">at most 3</text>
+<circle class="f1 ln s1" cx="250.0" cy="142.0" r="11"></circle>
+<circle class="f1 ln s1" cx="300.0" cy="142.0" r="11"></circle>
+<circle class="f1 ln s1" cx="350.0" cy="142.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="142.0" r="11"></circle>
+<circle class="bg ln-soft" cx="450.0" cy="142.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="142.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="147.0">X ≤ 3</text>
+<text class="m b" text-anchor="end" x="200.0" y="179.0">fewer than 3</text>
+<circle class="f1 ln s1" cx="250.0" cy="174.0" r="11"></circle>
+<circle class="f1 ln s1" cx="300.0" cy="174.0" r="11"></circle>
+<circle class="f1 ln s1" cx="350.0" cy="174.0" r="11"></circle>
+<circle class="bg ln-soft" cx="400.0" cy="174.0" r="11"></circle>
+<circle class="bg ln-soft" cx="450.0" cy="174.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="174.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="179.0">X &lt; 3 → 0, 1, 2</text>
+<text class="m b" text-anchor="end" x="200.0" y="211.0">between 2 and 4 inclusive</text>
+<circle class="bg ln-soft" cx="250.0" cy="206.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="206.0" r="11"></circle>
+<circle class="f1 ln s1" cx="350.0" cy="206.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="206.0" r="11"></circle>
+<circle class="f1 ln s1" cx="450.0" cy="206.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="206.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="211.0">2 ≤ X ≤ 4</text>
+<text class="sm b t2" text-anchor="middle" x="370.0" y="246.0">at least 3 = 1 − P(at most 2)  ·  at most 3 = 1 − P(at least 4)</text>
 </svg><figcaption>Translate the words before you calculate. "At least" and "at most" include the number; "more than" and "fewer than" do not. When the list is long, use the complement: P(at least 1) = 1 − P(0).<span class="ar">ترجم الكلمات قبل الحساب: «على الأقل» و «على الأكثر» تشمل الرقم، و «أكثر من» و «أقل من» لا تشمله. وإذا كانت القائمة طويلة استخدم المكمّل: <span dir="ltr" style="white-space:nowrap">P(</span>على الأقل <span dir="ltr" style="white-space:nowrap">1) = 1 − P(0)</span>.</span></figcaption></figure>
-
-  <h3>3 · Every lecture answer at a glance</h3>
-  <div class="tbl-wrap"><table>
-    <thead><tr><th>Item</th><th>Data</th><th>Answer</th></tr></thead><tbody>
-    <tr><td>Ex 5-4</td><td>four tables</td><td>(a) no, sum 1.1 · (b) yes · (c) yes · (d) no, −0.6</td></tr>
-    <tr><td>Exercises 7–11 p. 263</td><td>five tables</td><td>7 no · 8 no (negative) · 9 yes · 10 yes · 11 no (1.1)</td></tr>
-    <tr><td>Ex 5-5 die</td><td>1–6, 1/6 each</td><td><span class="g">μ</span> = 3.5</td></tr>
-    <tr><td>Ex 5-6 girls in 4 children</td><td>1, 4, 6, 4, 1 out of 16</td><td><span class="g">μ</span> = 2</td></tr>
-    <tr><td>Ex 5-8 batteries</td><td>0.20, 0.40, 0.32, 0.08</td><td><span class="g">μ</span> = 4.56 ≈ 4.6</td></tr>
-    <tr><td>Ex 5-10 balls</td><td>3, 4, 5 with 0.4, 0.2, 0.4</td><td><span class="g">μ</span> = 4, <span class="g">σ²</span> = 0.8, <span class="g">σ</span> = 0.894</td></tr>
-    <tr><td>Exercise 2 suits</td><td>19–23</td><td><span class="g">μ</span> = 20.8, <span class="g">σ²</span> = 1.56, <span class="g">σ</span> = 1.249</td></tr>
-    <tr><td>Ex 5-12 tickets</td><td>$749 w.p. 1/1000, −$1</td><td>E(X) = −$0.25</td></tr>
-    <tr><td>Ex 5-15</td><td>five experiments</td><td>a no · b yes · c no · d yes · e no</td></tr>
-    <tr><td>Ex 5-16</td><td>n = 3, X = 2, p = 0.5</td><td>0.375</td></tr>
-    <tr><td>Ex 5-17</td><td>n = 10, X = 3, p = 0.2</td><td>0.201</td></tr>
-    <tr><td>Ex 5-18</td><td>n = 5, p = 0.3, X ≥ 3</td><td>0.132 + 0.028 + 0.002 = 0.162</td></tr>
-    <tr><td>Ex 5-21</td><td>n = 15, p = 0.7, 10 ≤ X ≤ 15</td><td>0.723</td></tr>
-    <tr><td>Ex 5-22</td><td>n = 4, p = 0.5</td><td><span class="g">μ</span> = 2, <span class="g">σ²</span> = 1, <span class="g">σ</span> = 1</td></tr>
-    <tr><td>Ex 5-23</td><td>n = 560, p = 1/8</td><td><span class="g">μ</span> = 70, <span class="g">σ²</span> = 61.25, <span class="g">σ</span> = 7.83</td></tr>
-    <tr><td>Ex 5-24</td><td>n = 1000, p = 0.65</td><td><span class="g">μ</span> = 650, <span class="g">σ²</span> = 227.5, <span class="g">σ</span> = 15.08</td></tr>
-    <tr><td>Exercise 7 p. 283 UFO</td><td>n = 10, p = 0.1</td><td>(a) 0.264 · (b) 0.251 · (c) 0.387</td></tr>
-    <tr><td>Exercise 17 p. 284</td><td>four (n, p)</td><td><span class="g">μ</span>: 75, 90, 10, 8 · <span class="g">σ²</span>: 18.75, 63, 5, 1.6 · <span class="g">σ</span>: 4.33, 7.94, 2.24, 1.26</td></tr>
-  </tbody></table></div>
-
-  <h3>4 · Ten mistakes that cost marks</h3>
-  <div class="cols2">
-    <div class="callout trap" style="margin:0"><span class="ct">Distributions and moments</span>
-      <p>1. Checking only the sum (or only the signs).</p>
-      <p>2. Rejecting a table because some X values are negative.</p>
-      <p>3. Dividing <span class="g">Σ</span>X·P(X) by n.</p>
-      <p>4. (<span class="g">Σ</span>X·P(X))² in place of <span class="g">Σ</span>X²·P(X).</p>
-      <p>5. Gain on a win = prize, forgetting to subtract the ticket cost.</p></div>
-    <div class="callout trap" style="margin:0"><span class="ct">Binomial</span>
-      <p>6. Calling "without replacement from a small set" binomial.</p>
-      <p>7. Including X = 3 in "more than 3", or leaving it out of "at least 3".</p>
-      <p>8. Exponents that do not add to n (pˣ qⁿ⁻ˣ).</p>
-      <p>9. q copied wrongly (0.75 for 1 − 0.65).</p>
-      <p>10. Using <span class="g">σ²</span> = npq and reporting it as <span class="g">σ</span>.</p></div>
-  </div>
-
-  <h3>5 · R for the lab quiz (Lab 7)</h3>
-  <pre class="rout">&gt; dbinom(3, size = 10, prob = 0.2)      # Ex 5-17
-[1] 0.2013266
-&gt; 1 - pbinom(2, 5, 0.3)                  # Ex 5-18, at least 3
-[1] 0.16308
-&gt; sum(dbinom(10:15, 15, 0.7))            # Ex 5-21
-[1] 0.7216214
-&gt; 1 - pbinom(1, 10, 0.1)                 # Exercise 7a
-[1] 0.2639011</pre>
-    <div><p><strong>dbinom</strong>: exactly. <strong>pbinom</strong>: at most (cumulative). At least k: <span class="v">1 − pbinom(k − 1, n, p)</span>. Between a and b: <span class="v">sum(dbinom(a:b, n, p))</span>.</p>
-      <p>Mean and variance of a table in R: <span class="v">x &lt;- c(3,4,5); p &lt;- c(.4,.2,.4); sum(x*p); sum(x^2*p) - sum(x*p)^2</span> gives 4 and 0.8.</p></div>
-  <div class="ar-note"><span class="lbl">خطة المراجعة بالعربي</span>احفظ القوانين الخمسة في الجدول الأول، ثم حلّ أمثلة المحاضرة من الجدول الثالث بدون النظر للحل وقارن. بعدها ملف الأسئلة كاملًا، وصحّح من ملف الإجابات، وارجع لملف الدرس عند كل خطأ. ركّز على ترجمة الكلمات (على الأقل / على الأكثر / بين) لأنها أكثر مصدر لضياع الدرجات.</div>
+<h3>3 · Every lecture answer at a glance</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Item</th><th>Data</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Ex 5-4</td><td>four tables</td><td>(a) no, sum 1.1 · (b) yes · (c) yes · (d) no, −0.6</td></tr>
+<tr><td>Exercises 7–11 p. 263</td><td>five tables</td><td>7 no · 8 no (negative) · 9 yes · 10 yes · 11 no (1.1)</td></tr>
+<tr><td>Ex 5-5 die</td><td>1–6, 1/6 each</td><td><span class="g">μ</span> = 3.5</td></tr>
+<tr><td>Ex 5-6 girls in 4 children</td><td>1, 4, 6, 4, 1 out of 16</td><td><span class="g">μ</span> = 2</td></tr>
+<tr><td>Ex 5-8 batteries</td><td>0.20, 0.40, 0.32, 0.08</td><td><span class="g">μ</span> = 4.56 ≈ 4.6</td></tr>
+<tr><td>Ex 5-10 balls</td><td>3, 4, 5 with 0.4, 0.2, 0.4</td><td><span class="g">μ</span> = 4, <span class="g">σ²</span> = 0.8, <span class="g">σ</span> = 0.894</td></tr>
+<tr><td>Exercise 2 suits</td><td>19–23</td><td><span class="g">μ</span> = 20.8, <span class="g">σ²</span> = 1.56, <span class="g">σ</span> = 1.249</td></tr>
+<tr><td>Ex 5-12 tickets</td><td>$749 w.p. 1/1000, −$1</td><td>E(X) = −$0.25</td></tr>
+<tr><td>Ex 5-15</td><td>five experiments</td><td>a no · b yes · c no · d yes · e no</td></tr>
+<tr><td>Ex 5-16</td><td>n = 3, X = 2, p = 0.5</td><td>0.375</td></tr>
+<tr><td>Ex 5-17</td><td>n = 10, X = 3, p = 0.2</td><td>0.201</td></tr>
+<tr><td>Ex 5-18</td><td>n = 5, p = 0.3, X ≥ 3</td><td>0.132 + 0.028 + 0.002 = 0.162</td></tr>
+<tr><td>Ex 5-21</td><td>n = 15, p = 0.7, 10 ≤ X ≤ 15</td><td>0.723</td></tr>
+<tr><td>Ex 5-22</td><td>n = 4, p = 0.5</td><td><span class="g">μ</span> = 2, <span class="g">σ²</span> = 1, <span class="g">σ</span> = 1</td></tr>
+<tr><td>Ex 5-23</td><td>n = 560, p = 1/8</td><td><span class="g">μ</span> = 70, <span class="g">σ²</span> = 61.25, <span class="g">σ</span> = 7.83</td></tr>
+<tr><td>Ex 5-24</td><td>n = 1000, p = 0.65</td><td><span class="g">μ</span> = 650, <span class="g">σ²</span> = 227.5, <span class="g">σ</span> = 15.08</td></tr>
+<tr><td>Exercise 7 p. 283 UFO</td><td>n = 10, p = 0.1</td><td>(a) 0.264 · (b) 0.251 · (c) 0.387</td></tr>
+<tr><td>Exercise 17 p. 284</td><td>four (n, p)</td><td><span class="g">μ</span>: 75, 90, 10, 8 · <span class="g">σ²</span>: 18.75, 63, 5, 1.6 · <span class="g">σ</span>: 4.33, 7.94, 2.24, 1.26</td></tr>
+</tbody></table></div>
+<h3>4 · Ten mistakes that cost marks</h3>
+<div class="cols2">
+<div class="callout trap" style="margin:0"><span class="ct">Distributions and moments</span>
+<p>1. Checking only the sum (or only the signs).</p>
+<p>2. Rejecting a table because some X values are negative.</p>
+<p>3. Dividing <span class="g">Σ</span>X·P(X) by n.</p>
+<p>4. (<span class="g">Σ</span>X·P(X))² in place of <span class="g">Σ</span>X²·P(X).</p>
+<p>5. Gain on a win = prize, forgetting to subtract the ticket cost.</p></div>
+<div class="callout trap" style="margin:0"><span class="ct">Binomial</span>
+<p>6. Calling "without replacement from a small set" binomial.</p>
+<p>7. Including X = 3 in "more than 3", or leaving it out of "at least 3".</p>
+<p>8. Exponents that do not add to n (pˣ qⁿ⁻ˣ).</p>
+<p>9. q copied wrongly (0.75 for 1 − 0.65).</p>
+<p>10. Using <span class="g">σ²</span> = npq and reporting it as <span class="g">σ</span>.</p></div>
+</div>
 </section>
-
 <footer>
-  <p><strong>Chapter 5 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 5 lecture deck (including the handwritten board work). Textbook: Bluman, <em>Elementary Statistics</em>. Section 5-4 is not on the slides and is left out. Every number was computed by code from the question data; binomial values match Table B.</p>
-  <p>00 · Exam brief · 01 · Lesson 5-1: random variables and distributions · 02 · Lesson 5-2: <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span> and E(X) · 03 · Lesson 5-3: the binomial distribution · <strong style="color:var(--accent)">04 · Revision pack</strong> · 05 · Exam-style questions · 06 · Full worked answers</p>
+<p><strong>Chapter 5 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 5 lecture deck (including the handwritten board work). Textbook: Bluman, <em>Elementary Statistics</em>. Section 5-4 is not on the slides and is left out. Every number was computed by code from the question data; binomial values match Table B.</p>
+<p>00 · Exam brief · 01 · Lesson 5-1: random variables and distributions · 02 · Lesson 5-2: <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span> and E(X) · 03 · Lesson 5-3: the binomial distribution · <strong style="color:var(--accent)">04 · Revision pack</strong> · 05 · Exam-style questions · 06 · Full worked answers</p>
 </footer>
 </div>

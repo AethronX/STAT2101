@@ -1,10 +1,10 @@
 # STAT 2101 · Final exam review (29/12/2026)
 
-**Open `STAT2101-Final-00-Start-Here.pdf` first.** It lists the files to use, the ones to skip, and the 4-day plan with the two mock finals.
+**Open `STAT2101-FINAL-BOOK.pdf`.** It is the whole course in one file (Ch 1 → 10, then practice, answers, final-night sheets, tables) with the hour-by-hour 4-day plan and a contents table giving pages, time and day for every item. The files below are its parts.
 
 | File | What it is |
 |---|---|
-| `STAT2101-Final-00-Start-Here.pdf` | Curated file list, 4-day schedule, exam-room strategy, score targets |
+| `STAT2101-FINAL-BOOK.pdf` | The merged, timed book (183 pages, bookmarked) |
 | `STAT2101-Final-01-Master-Sheet.pdf` | Every chapter (1–8, 10) in 3 dense pages, exam-room strategy and the 12 costliest traps |
 | `STAT2101-Final-02-Formula-Map.pdf` | Every formula in four families, with the links between chapters |
 | `STAT2101-Final-03-Probability-Playbook.pdf` | Any probability question (Ch 4, 5, 6, and inside 7–8): decision tree, words-to-math dictionary, solved models |
@@ -15,4 +15,6 @@
 | `STAT2101-Final-08-Mixed-Drill-Questions.pdf` / `-Answers.pdf` | 40 short questions with the chapter hidden; the answer key names the tool first |
 | `STAT2101-Final-09-Table-B-Binomial.pdf` | Binomial Table B, n = 2–20 |
 
-Rebuild: `cd src && Z=1.45 python3 master.py && node one.js master.json && python3 buildF.py && node make-pdf.js manifest.json && python3 mindmaps.py && node mm.js && python3 starthere.py && node make-pdf.js manifest0.json`; mocks, drill and Table B: `cd src/mock && python3 buildM.py && python3 drill.py && python3 tableB.py`, then `node ../../../common/make-pdf.js` on `manifestM.json`, `manifestD.json`, `manifestT.json`. All numbers are computed in code.
+Rebuild: `cd src && Z=1.45 python3 master.py && node one.js master.json && python3 buildF.py && node make-pdf.js manifest.json && python3 mindmaps.py && node mm.js`; mocks, drill and Table B: `cd src/mock && python3 buildM.py && python3 drill.py && python3 tableB.py`, then `node ../../../common/make-pdf.js` on `manifestM.json`, `manifestD.json`, `manifestT.json`. All numbers are computed in code.
+
+Book: `python3 src/book/buildbook.py` (also writes `Chapter6/8/10/*-COMPLETE.pdf`). R/lab content was removed from all sets; after rebuilding an older chapter, run `python3 ../common/strip_r.py <html files>` before rendering.

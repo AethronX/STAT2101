@@ -1,7 +1,6 @@
 <title>Lesson 5-3 Binomial Distribution</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: single reading column with a sticky rail nav; four section inks mirror the
    overprint of a Venn diagram — the chapter's own governing picture. */
@@ -590,7 +589,6 @@ footer p{max-width:none}
   section{break-before:auto}
 }
 </style>
-
 <style>
 /* Chapter 3: denser setting so pages carry more per sheet */
 body{font-size:14.5px;line-height:1.55}
@@ -635,466 +633,446 @@ pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:va
 </style>
 <div class="wrap">
 <header class="masthead">
-  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 5: Discrete Probability Distributions</p>
-  <div class="meta-strip"><span class="chip"><strong>Lab 7</strong> R</span><span class="chip"><strong>File</strong> 4 / 7</span></div>
+<p class="eyebrow">Sultan Qaboos University · STAT 2101 · Chapter 5: Discrete Probability Distributions</p>
+<div class="meta-strip"><span class="chip"><strong>File</strong> 4 / 7</span></div>
 </header>
 <section id="s53" style="--sec:var(--ink-3);--wash:var(--ink-3-wash)">
-  <div class="sec-head">
-    <span class="sec-num">5-3</span>
-    <h2>The Binomial Distribution
+<div class="sec-head">
+<span class="sec-num">5-3</span>
+<h2>The Binomial Distribution
       <span class="ar">توزيع ذي الحدين: الشروط والقانون والجدول B والمتوسط والتباين</span>
-    </h2>
-  </div>
-
-  <h3>1 · When is an experiment binomial? <span class="src">Slides</span></h3>
-  <div class="formula"><div class="label">A binomial experiment satisfies four requirements</div>
-    <p>(1) There must be a <strong>fixed number of trials</strong> n. (2) Each trial can have only <strong>two outcomes</strong>, or outcomes that can be reduced to two: success or failure. (3) The outcomes of each trial must be <strong>independent</strong> of one another. (4) The probability of a success must <strong>remain the same</strong> for each trial.</p></div>
-  <div class="ex"><div class="q"><span class="tag">Example 5-15 <span class="src">Slides</span></span><p>Decide whether each experiment is a binomial experiment. If not, state the reason why. (a) Selecting 20 university students and recording their class rank. (b) Selecting 20 students from a university and recording their gender. (c) Drawing five cards from a deck without replacement and recording whether they are red or black cards. (d) Selecting five students from a large school and asking them if they are on the dean's list. (e) Recording the number of children in 50 randomly selected families.</p></div>
-    <div class="a"><p>(a) <span class="ans">No</span>: five possible outcomes (freshman, sophomore, junior, senior, graduate). (b) <span class="ans">Yes</span>: all four requirements are met. (c) <span class="ans">No</span>: the cards are not replaced, so the events are not independent. (d) <span class="ans">Yes</span>: all four are met. (e) <span class="ans">No</span>: more than two categories for the answers.</p></div></div>
-  <figure class="dg"><svg viewBox="0 0 740 230" style="max-width:740px" role="img" aria-label="Four requirement boxes for a binomial experiment and the five cases of Example 5-15 with ticks and crosses; dashed lines link each failing case to the requirement it breaks" xmlns="http://www.w3.org/2000/svg">
-<rect x="20.0" y="14.0" width="168.0" height="50.0" rx="5" class="wash1 ln s1"/>
-<text x="104.0" y="34.0" text-anchor="middle" class="b t1">1</text>
-<text x="104.0" y="54.0" text-anchor="middle" class="sm b"style="font-size:10.5px">Fixed number of trials n</text>
-<rect x="200.0" y="14.0" width="168.0" height="50.0" rx="5" class="wash1 ln s1"/>
-<text x="284.0" y="34.0" text-anchor="middle" class="b t1">2</text>
-<text x="284.0" y="54.0" text-anchor="middle" class="sm b"style="font-size:10.5px">Two outcomes only</text>
-<rect x="380.0" y="14.0" width="168.0" height="50.0" rx="5" class="wash1 ln s1"/>
-<text x="464.0" y="34.0" text-anchor="middle" class="b t1">3</text>
-<text x="464.0" y="54.0" text-anchor="middle" class="sm b"style="font-size:10.5px">Trials independent</text>
-<rect x="560.0" y="14.0" width="168.0" height="50.0" rx="5" class="wash1 ln s1"/>
-<text x="644.0" y="34.0" text-anchor="middle" class="b t1">4</text>
-<text x="644.0" y="54.0" text-anchor="middle" class="sm b"style="font-size:10.5px">p the same on every trial</text>
-<text x="24.0" y="96.0" text-anchor="start" class="sm">a. class rank of 20 students</text>
-<text x="330.0" y="96.0" text-anchor="start" class="sm b tA">✗ breaks 2: five outcomes (freshman … graduate)</text>
-<text x="24.0" y="122.0" text-anchor="start" class="sm">b. gender of 20 students</text>
-<text x="330.0" y="122.0" text-anchor="start" class="sm b t2">✓ binomial: all four hold</text>
-<text x="24.0" y="148.0" text-anchor="start" class="sm">c. 5 cards, no replacement</text>
-<text x="330.0" y="148.0" text-anchor="start" class="sm b tA">✗ breaks 3: not independent</text>
-<text x="24.0" y="174.0" text-anchor="start" class="sm">d. 5 students: on the dean's list?</text>
-<text x="330.0" y="174.0" text-anchor="start" class="sm b t2">✓ binomial (large school: p barely changes)</text>
-<text x="24.0" y="200.0" text-anchor="start" class="sm">e. number of children in 50 families</text>
-<text x="330.0" y="200.0" text-anchor="start" class="sm b tA">✗ breaks 2: many outcomes (0, 1, 2, …)</text>
+</h2>
+</div>
+<h3>1 · When is an experiment binomial? <span class="src">Slides</span></h3>
+<div class="formula"><div class="label">A binomial experiment satisfies four requirements</div>
+<p>(1) There must be a <strong>fixed number of trials</strong> n. (2) Each trial can have only <strong>two outcomes</strong>, or outcomes that can be reduced to two: success or failure. (3) The outcomes of each trial must be <strong>independent</strong> of one another. (4) The probability of a success must <strong>remain the same</strong> for each trial.</p></div>
+<div class="ex"><div class="q"><span class="tag">Example 5-15 <span class="src">Slides</span></span><p>Decide whether each experiment is a binomial experiment. If not, state the reason why. (a) Selecting 20 university students and recording their class rank. (b) Selecting 20 students from a university and recording their gender. (c) Drawing five cards from a deck without replacement and recording whether they are red or black cards. (d) Selecting five students from a large school and asking them if they are on the dean's list. (e) Recording the number of children in 50 randomly selected families.</p></div>
+<div class="a"><p>(a) <span class="ans">No</span>: five possible outcomes (freshman, sophomore, junior, senior, graduate). (b) <span class="ans">Yes</span>: all four requirements are met. (c) <span class="ans">No</span>: the cards are not replaced, so the events are not independent. (d) <span class="ans">Yes</span>: all four are met. (e) <span class="ans">No</span>: more than two categories for the answers.</p></div></div>
+<figure class="dg"><svg aria-label="Four requirement boxes for a binomial experiment and the five cases of Example 5-15 with ticks and crosses; dashed lines link each failing case to the requirement it breaks" role="img" style="max-width:740px" viewbox="0 0 740 230" xmlns="http://www.w3.org/2000/svg">
+<rect class="wash1 ln s1" height="50.0" rx="5" width="168.0" x="20.0" y="14.0"></rect>
+<text class="b t1" text-anchor="middle" x="104.0" y="34.0">1</text>
+<text class="sm b" style="font-size:10.5px" text-anchor="middle" x="104.0" y="54.0">Fixed number of trials n</text>
+<rect class="wash1 ln s1" height="50.0" rx="5" width="168.0" x="200.0" y="14.0"></rect>
+<text class="b t1" text-anchor="middle" x="284.0" y="34.0">2</text>
+<text class="sm b" style="font-size:10.5px" text-anchor="middle" x="284.0" y="54.0">Two outcomes only</text>
+<rect class="wash1 ln s1" height="50.0" rx="5" width="168.0" x="380.0" y="14.0"></rect>
+<text class="b t1" text-anchor="middle" x="464.0" y="34.0">3</text>
+<text class="sm b" style="font-size:10.5px" text-anchor="middle" x="464.0" y="54.0">Trials independent</text>
+<rect class="wash1 ln s1" height="50.0" rx="5" width="168.0" x="560.0" y="14.0"></rect>
+<text class="b t1" text-anchor="middle" x="644.0" y="34.0">4</text>
+<text class="sm b" style="font-size:10.5px" text-anchor="middle" x="644.0" y="54.0">p the same on every trial</text>
+<text class="sm" text-anchor="start" x="24.0" y="96.0">a. class rank of 20 students</text>
+<text class="sm b tA" text-anchor="start" x="330.0" y="96.0">✗ breaks 2: five outcomes (freshman … graduate)</text>
+<text class="sm" text-anchor="start" x="24.0" y="122.0">b. gender of 20 students</text>
+<text class="sm b t2" text-anchor="start" x="330.0" y="122.0">✓ binomial: all four hold</text>
+<text class="sm" text-anchor="start" x="24.0" y="148.0">c. 5 cards, no replacement</text>
+<text class="sm b tA" text-anchor="start" x="330.0" y="148.0">✗ breaks 3: not independent</text>
+<text class="sm" text-anchor="start" x="24.0" y="174.0">d. 5 students: on the dean's list?</text>
+<text class="sm b t2" text-anchor="start" x="330.0" y="174.0">✓ binomial (large school: p barely changes)</text>
+<text class="sm" text-anchor="start" x="24.0" y="200.0">e. number of children in 50 families</text>
+<text class="sm b tA" text-anchor="start" x="330.0" y="200.0">✗ breaks 2: many outcomes (0, 1, 2, …)</text>
 </svg><figcaption>Example 5-15. A binomial experiment needs all four requirements. Each ✗ breaks exactly one of them: (a) and (e) have more than two outcomes, (c) is not independent because the cards are not replaced.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">5-15</span>: التجربة ذات الحدين تحتاج الشروط الأربعة كلها. كل ✗ يكسر شرطًا واحدًا: <span dir="ltr" style="white-space:nowrap">(a)</span> و <span dir="ltr" style="white-space:nowrap">(e)</span> لهما أكثر من ناتجين، و <span dir="ltr" style="white-space:nowrap">(c)</span> غير مستقلة لأن البطاقات لا تُعاد.</span></figcaption></figure>
-  <div class="ar-note"><span class="lbl">الشرح بالعربي: متى تكون التجربة ذات حدين؟</span>أربعة شروط معًا: (1) عدد محاولات <b>ثابت</b> n، (2) لكل محاولة <b>ناتجان فقط</b> نجاح أو فشل (ويمكن اختصار النواتج إلى اثنين)، (3) المحاولات <b>مستقلة</b>، (4) احتمال النجاح p <b>ثابت</b> في كل محاولة. السحب بدون إرجاع من مجموعة صغيرة يكسر الاستقلال، أما من مجتمع كبير جدًا (طلاب مدرسة كبيرة) فنعتبره مستقلًا تقريبًا.</div>
-
-  <h3>2 · The binomial formula <span class="src">Slides</span></h3>
-  <div class="cols2">
-    <div class="formula" style="margin:0"><div class="label">Binomial probability formula</div>
-      <p>The outcomes of a binomial experiment and the corresponding probabilities of these outcomes are called a <strong>binomial distribution</strong>. In a binomial experiment, the probability of <strong>exactly X</strong> successes in n trials is</p>
-      <p class="fx">P(X) = <span class="frac"><span class="num">n!</span><span class="den">(n − X)! X!</span></span> · p<sup>X</sup> · q<sup>n−X</sup></p></div>
-    <div class="tbl-wrap" style="margin:0"><table><caption>Notation for the binomial distribution</caption><tbody>
-      <tr><td>P(S), P(F)</td><td>symbols for the probability of success, of failure</td></tr>
-      <tr><td>p</td><td>numerical probability of a success: P(S) = p</td></tr>
-      <tr><td>q</td><td>numerical probability of a failure: P(F) = 1 − p = q</td></tr>
-      <tr><td>n</td><td>number of trials</td></tr>
-      <tr><td>X</td><td>number of successes in n trials; 0 ≤ X ≤ n, X = 0, 1, 2, …, n</td></tr></tbody></table></div>
-  </div>
-  <figure class="dg"><svg viewBox="0 0 740 156" style="max-width:740px" role="img" aria-label="The binomial formula with its three parts labelled: n factorial over (n minus X) factorial X factorial counts the orders, p to the X is the successes, q to the n minus X is the failures; Example 5-17 worked beside it" xmlns="http://www.w3.org/2000/svg">
-<text x="370.0" y="70.0" text-anchor="end" class="big b">P(X) =</text>
-<text x="410.0" y="56.0" text-anchor="middle" class="big b t1">n!</text>
-<line x1="380.0" y1="64.0" x2="520.0" y2="64.0" class="ln thick"/>
-<text x="450.0" y="90.0" text-anchor="middle" class="big b t1">(n − X)! X!</text>
-<text x="540.0" y="72.0" text-anchor="middle" class="big b">·</text>
-<text x="585.0" y="72.0" text-anchor="middle" class="big b t2">p</text>
-<text x="600.0" y="58.0" text-anchor="middle" class="m b t2">X</text>
-<text x="625.0" y="72.0" text-anchor="middle" class="big b">·</text>
-<text x="665.0" y="72.0" text-anchor="middle" class="big b tA">q</text>
-<text x="690.0" y="58.0" text-anchor="middle" class="m b tA">n−X</text>
-<line x1="382.0" y1="104.0" x2="518.0" y2="104.0" class="ln s1"/>
-<text x="450.0" y="124.0" text-anchor="middle" class="sm b t1">number of orders (nCX)</text>
-<text x="450.0" y="140.0" text-anchor="middle" class="sm soft">how many paths give X successes</text>
-<line x1="578.0" y1="104.0" x2="612.0" y2="104.0" class="ln s2"/>
-<text x="595.0" y="124.0" text-anchor="middle" class="sm b t2">X successes</text>
-<line x1="652.0" y1="104.0" x2="712.0" y2="104.0" class="ln sA"/>
-<text x="682.0" y="140.0" text-anchor="middle" class="sm b tA">n − X failures</text>
-<text x="40.0" y="40.0" text-anchor="start" class="m b">Example 5-17</text>
-<text x="40.0" y="62.0" text-anchor="start" class="sm">n = 10, X = 3, p = 1/5, q = 4/5</text>
-<text x="40.0" y="86.0" text-anchor="start" class="sm">P(3) = 120 · (0.2)³ · (0.8)⁷</text>
-<text x="40.0" y="108.0" text-anchor="start" class="m b tA">= 0.201</text>
+<div class="ar-note"><span class="lbl">الشرح بالعربي: متى تكون التجربة ذات حدين؟</span>أربعة شروط معًا: (1) عدد محاولات <b>ثابت</b> n، (2) لكل محاولة <b>ناتجان فقط</b> نجاح أو فشل (ويمكن اختصار النواتج إلى اثنين)، (3) المحاولات <b>مستقلة</b>، (4) احتمال النجاح p <b>ثابت</b> في كل محاولة. السحب بدون إرجاع من مجموعة صغيرة يكسر الاستقلال، أما من مجتمع كبير جدًا (طلاب مدرسة كبيرة) فنعتبره مستقلًا تقريبًا.</div>
+<h3>2 · The binomial formula <span class="src">Slides</span></h3>
+<div class="cols2">
+<div class="formula" style="margin:0"><div class="label">Binomial probability formula</div>
+<p>The outcomes of a binomial experiment and the corresponding probabilities of these outcomes are called a <strong>binomial distribution</strong>. In a binomial experiment, the probability of <strong>exactly X</strong> successes in n trials is</p>
+<p class="fx">P(X) = <span class="frac"><span class="num">n!</span><span class="den">(n − X)! X!</span></span> · p<sup>X</sup> · q<sup>n−X</sup></p></div>
+<div class="tbl-wrap" style="margin:0"><table><caption>Notation for the binomial distribution</caption><tbody>
+<tr><td>P(S), P(F)</td><td>symbols for the probability of success, of failure</td></tr>
+<tr><td>p</td><td>numerical probability of a success: P(S) = p</td></tr>
+<tr><td>q</td><td>numerical probability of a failure: P(F) = 1 − p = q</td></tr>
+<tr><td>n</td><td>number of trials</td></tr>
+<tr><td>X</td><td>number of successes in n trials; 0 ≤ X ≤ n, X = 0, 1, 2, …, n</td></tr></tbody></table></div>
+</div>
+<figure class="dg"><svg aria-label="The binomial formula with its three parts labelled: n factorial over (n minus X) factorial X factorial counts the orders, p to the X is the successes, q to the n minus X is the failures; Example 5-17 worked beside it" role="img" style="max-width:740px" viewbox="0 0 740 156" xmlns="http://www.w3.org/2000/svg">
+<text class="big b" text-anchor="end" x="370.0" y="70.0">P(X) =</text>
+<text class="big b t1" text-anchor="middle" x="410.0" y="56.0">n!</text>
+<line class="ln thick" x1="380.0" x2="520.0" y1="64.0" y2="64.0"></line>
+<text class="big b t1" text-anchor="middle" x="450.0" y="90.0">(n − X)! X!</text>
+<text class="big b" text-anchor="middle" x="540.0" y="72.0">·</text>
+<text class="big b t2" text-anchor="middle" x="585.0" y="72.0">p</text>
+<text class="m b t2" text-anchor="middle" x="600.0" y="58.0">X</text>
+<text class="big b" text-anchor="middle" x="625.0" y="72.0">·</text>
+<text class="big b tA" text-anchor="middle" x="665.0" y="72.0">q</text>
+<text class="m b tA" text-anchor="middle" x="690.0" y="58.0">n−X</text>
+<line class="ln s1" x1="382.0" x2="518.0" y1="104.0" y2="104.0"></line>
+<text class="sm b t1" text-anchor="middle" x="450.0" y="124.0">number of orders (nCX)</text>
+<text class="sm soft" text-anchor="middle" x="450.0" y="140.0">how many paths give X successes</text>
+<line class="ln s2" x1="578.0" x2="612.0" y1="104.0" y2="104.0"></line>
+<text class="sm b t2" text-anchor="middle" x="595.0" y="124.0">X successes</text>
+<line class="ln sA" x1="652.0" x2="712.0" y1="104.0" y2="104.0"></line>
+<text class="sm b tA" text-anchor="middle" x="682.0" y="140.0">n − X failures</text>
+<text class="m b" text-anchor="start" x="40.0" y="40.0">Example 5-17</text>
+<text class="sm" text-anchor="start" x="40.0" y="62.0">n = 10, X = 3, p = 1/5, q = 4/5</text>
+<text class="sm" text-anchor="start" x="40.0" y="86.0">P(3) = 120 · (0.2)³ · (0.8)⁷</text>
+<text class="m b tA" text-anchor="start" x="40.0" y="108.0">= 0.201</text>
 </svg><figcaption>Reading the formula. The fraction counts the orders in which X successes can occur; p<sup>X</sup> is the probability of the successes and q<sup>n−X</sup> of the failures in one such order. The exponents must add to n.<span class="ar">قراءة القانون: الكسر يحسب عدد الترتيبات التي يحدث بها X نجاح، و p أس X احتمال النجاحات، و q أس <span dir="ltr" style="white-space:nowrap">n−X</span> احتمال الإخفاقات في ترتيب واحد. مجموع الأسّين يجب أن يساوي n.</span></figcaption></figure>
-  <p>The slides' four-step chain: <strong>n</strong> (number of trials) → <strong>X</strong> (successes) → <strong>p</strong> (probability of success) → <strong>P(X = ?)</strong>. Write the four values before you touch the formula.</p>
-  <div class="cols2">
-    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-16 · Tossing coins <span class="src">Slides</span></span><p>A coin is tossed 3 times. Find the probability of getting exactly two heads.</p></div>
-      <div class="a"><p><strong>By the sample space:</strong> three ways (HHT, HTH, THH) out of 8: <span class="ans">3/8 = 0.375</span>.</p>
-        <p><strong>By the formula:</strong> n = 3, X = 2, p = q = 1/2:</p>
-        <p class="fx">P(2) = <span class="frac"><span class="num">3!</span><span class="den">1! 2!</span></span> (½)²(½)¹ = 3 · <span class="frac"><span class="num">1</span><span class="den">8</span></span> = <span class="ans">0.375</span></p>
-        <p><strong>By Table B:</strong> n = 3, X = 2, p = 0.5 → 0.375 (figure below).</p></div></div>
-    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-17 · Survey on doctor visits <span class="src">Slides</span></span><p>A survey found that one out of five Americans says he or she has visited a doctor in any given month. If 10 people are selected at random, find the probability that exactly 3 will have visited a doctor last month.</p></div>
-      <div class="a"><p>n = 10, X = 3, p = 1/5, q = 4/5.</p>
-        <p class="fx">P(3) = <span class="frac"><span class="num">10!</span><span class="den">7! 3!</span></span> (⅕)³(⅘)⁷ = 120 × 0.008 × 0.2097 ≈ <span class="ans">0.201</span></p>
-        <p>There is a 0.201 probability that in a random sample of 10 people, exactly 3 of them visited a doctor in the last month.</p></div></div>
-  </div>
-  <figure class="dg"><svg viewBox="0 0 740 240" style="max-width:740px" role="img" aria-label="Excerpt of Table B for n = 2 and 3 with the cell n = 3, X = 2, p = 0.5 boxed at 0.375" xmlns="http://www.w3.org/2000/svg">
-<rect x="20.0" y="10.0" width="700.0" height="24.0" rx="0" class="wash1"/>
-<text x="48.0" y="27.0" text-anchor="middle" class="sm b">n</text>
-<text x="80.0" y="27.0" text-anchor="middle" class="sm b">X</text>
-<text x="125.0" y="27.0" text-anchor="middle" class="sm b t1">0.05</text>
-<text x="185.0" y="27.0" text-anchor="middle" class="sm b t1">0.1</text>
-<text x="245.0" y="27.0" text-anchor="middle" class="sm b t1">0.2</text>
-<text x="305.0" y="27.0" text-anchor="middle" class="sm b t1">0.3</text>
-<text x="365.0" y="27.0" text-anchor="middle" class="sm b t1">0.4</text>
-<text x="425.0" y="27.0" text-anchor="middle" class="sm b tA">0.5</text>
-<text x="485.0" y="27.0" text-anchor="middle" class="sm b t1">0.6</text>
-<text x="545.0" y="27.0" text-anchor="middle" class="sm b t1">0.7</text>
-<text x="605.0" y="27.0" text-anchor="middle" class="sm b t1">0.8</text>
-<text x="665.0" y="27.0" text-anchor="middle" class="sm b t1">0.9</text>
-<text x="48.0" y="52.0" text-anchor="middle" class="sm b">2</text>
-<text x="80.0" y="52.0" text-anchor="middle" class="sm">0</text>
-<text x="125.0" y="52.0" text-anchor="middle" class="sm">0.903</text>
-<text x="185.0" y="52.0" text-anchor="middle" class="sm">0.810</text>
-<text x="245.0" y="52.0" text-anchor="middle" class="sm">0.640</text>
-<text x="305.0" y="52.0" text-anchor="middle" class="sm">0.490</text>
-<text x="365.0" y="52.0" text-anchor="middle" class="sm">0.360</text>
-<text x="425.0" y="52.0" text-anchor="middle" class="sm">0.250</text>
-<text x="485.0" y="52.0" text-anchor="middle" class="sm">0.160</text>
-<text x="545.0" y="52.0" text-anchor="middle" class="sm">0.090</text>
-<text x="605.0" y="52.0" text-anchor="middle" class="sm">0.040</text>
-<text x="665.0" y="52.0" text-anchor="middle" class="sm">0.010</text>
-<text x="80.0" y="74.0" text-anchor="middle" class="sm">1</text>
-<text x="125.0" y="74.0" text-anchor="middle" class="sm">0.095</text>
-<text x="185.0" y="74.0" text-anchor="middle" class="sm">0.180</text>
-<text x="245.0" y="74.0" text-anchor="middle" class="sm">0.320</text>
-<text x="305.0" y="74.0" text-anchor="middle" class="sm">0.420</text>
-<text x="365.0" y="74.0" text-anchor="middle" class="sm">0.480</text>
-<text x="425.0" y="74.0" text-anchor="middle" class="sm">0.500</text>
-<text x="485.0" y="74.0" text-anchor="middle" class="sm">0.480</text>
-<text x="545.0" y="74.0" text-anchor="middle" class="sm">0.420</text>
-<text x="605.0" y="74.0" text-anchor="middle" class="sm">0.320</text>
-<text x="665.0" y="74.0" text-anchor="middle" class="sm">0.180</text>
-<text x="80.0" y="96.0" text-anchor="middle" class="sm">2</text>
-<text x="125.0" y="96.0" text-anchor="middle" class="sm">0.003</text>
-<text x="185.0" y="96.0" text-anchor="middle" class="sm">0.010</text>
-<text x="245.0" y="96.0" text-anchor="middle" class="sm">0.040</text>
-<text x="305.0" y="96.0" text-anchor="middle" class="sm">0.090</text>
-<text x="365.0" y="96.0" text-anchor="middle" class="sm">0.160</text>
-<text x="425.0" y="96.0" text-anchor="middle" class="sm">0.250</text>
-<text x="485.0" y="96.0" text-anchor="middle" class="sm">0.360</text>
-<text x="545.0" y="96.0" text-anchor="middle" class="sm">0.490</text>
-<text x="605.0" y="96.0" text-anchor="middle" class="sm">0.640</text>
-<text x="665.0" y="96.0" text-anchor="middle" class="sm">0.810</text>
-<text x="48.0" y="118.0" text-anchor="middle" class="sm b">3</text>
-<text x="80.0" y="118.0" text-anchor="middle" class="sm">0</text>
-<text x="125.0" y="118.0" text-anchor="middle" class="sm">0.857</text>
-<text x="185.0" y="118.0" text-anchor="middle" class="sm">0.729</text>
-<text x="245.0" y="118.0" text-anchor="middle" class="sm">0.512</text>
-<text x="305.0" y="118.0" text-anchor="middle" class="sm">0.343</text>
-<text x="365.0" y="118.0" text-anchor="middle" class="sm">0.216</text>
-<text x="425.0" y="118.0" text-anchor="middle" class="sm">0.125</text>
-<text x="485.0" y="118.0" text-anchor="middle" class="sm">0.064</text>
-<text x="545.0" y="118.0" text-anchor="middle" class="sm">0.027</text>
-<text x="605.0" y="118.0" text-anchor="middle" class="sm">0.008</text>
-<text x="665.0" y="118.0" text-anchor="middle" class="sm">0.001</text>
-<line x1="20.0" y1="103.0" x2="720.0" y2="103.0" class="ln-soft"/>
-<text x="80.0" y="140.0" text-anchor="middle" class="sm">1</text>
-<text x="125.0" y="140.0" text-anchor="middle" class="sm">0.135</text>
-<text x="185.0" y="140.0" text-anchor="middle" class="sm">0.243</text>
-<text x="245.0" y="140.0" text-anchor="middle" class="sm">0.384</text>
-<text x="305.0" y="140.0" text-anchor="middle" class="sm">0.441</text>
-<text x="365.0" y="140.0" text-anchor="middle" class="sm">0.432</text>
-<text x="425.0" y="140.0" text-anchor="middle" class="sm">0.375</text>
-<text x="485.0" y="140.0" text-anchor="middle" class="sm">0.288</text>
-<text x="545.0" y="140.0" text-anchor="middle" class="sm">0.189</text>
-<text x="605.0" y="140.0" text-anchor="middle" class="sm">0.096</text>
-<text x="665.0" y="140.0" text-anchor="middle" class="sm">0.027</text>
-<text x="80.0" y="162.0" text-anchor="middle" class="sm">2</text>
-<text x="125.0" y="162.0" text-anchor="middle" class="sm">0.007</text>
-<text x="185.0" y="162.0" text-anchor="middle" class="sm">0.027</text>
-<text x="245.0" y="162.0" text-anchor="middle" class="sm">0.096</text>
-<text x="305.0" y="162.0" text-anchor="middle" class="sm">0.189</text>
-<text x="365.0" y="162.0" text-anchor="middle" class="sm">0.288</text>
-<text x="425.0" y="162.0" text-anchor="middle" class="sm b tA">0.375</text>
-<text x="485.0" y="162.0" text-anchor="middle" class="sm">0.432</text>
-<text x="545.0" y="162.0" text-anchor="middle" class="sm">0.441</text>
-<text x="605.0" y="162.0" text-anchor="middle" class="sm">0.384</text>
-<text x="665.0" y="162.0" text-anchor="middle" class="sm">0.243</text>
-<text x="80.0" y="184.0" text-anchor="middle" class="sm">3</text>
-<text x="125.0" y="184.0" text-anchor="middle" class="sm"></text>
-<text x="185.0" y="184.0" text-anchor="middle" class="sm">0.001</text>
-<text x="245.0" y="184.0" text-anchor="middle" class="sm">0.008</text>
-<text x="305.0" y="184.0" text-anchor="middle" class="sm">0.027</text>
-<text x="365.0" y="184.0" text-anchor="middle" class="sm">0.064</text>
-<text x="425.0" y="184.0" text-anchor="middle" class="sm">0.125</text>
-<text x="485.0" y="184.0" text-anchor="middle" class="sm">0.216</text>
-<text x="545.0" y="184.0" text-anchor="middle" class="sm">0.343</text>
-<text x="605.0" y="184.0" text-anchor="middle" class="sm">0.512</text>
-<text x="665.0" y="184.0" text-anchor="middle" class="sm">0.729</text>
-<rect x="399.0" y="147.0" width="52.0" height="21.0" rx="0" class="ln sA thick"/>
-<rect x="399.0" y="12.0" width="52.0" height="20.0" rx="0" class="ln sA thick"/>
-<rect x="66.0" y="147.0" width="28.0" height="21.0" rx="0" class="ln sA thick"/>
-<rect x="34.0" y="103.0" width="28.0" height="21.0" rx="0" class="ln sA thick"/>
-<text x="370.0" y="228.0" text-anchor="middle" class="m b tA">n = 3 → X = 2 → column p = 0.5 → 0.375 (Example 5-16: 3/8)</text>
+<p>The slides' four-step chain: <strong>n</strong> (number of trials) → <strong>X</strong> (successes) → <strong>p</strong> (probability of success) → <strong>P(X = ?)</strong>. Write the four values before you touch the formula.</p>
+<div class="cols2">
+<div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-16 · Tossing coins <span class="src">Slides</span></span><p>A coin is tossed 3 times. Find the probability of getting exactly two heads.</p></div>
+<div class="a"><p><strong>By the sample space:</strong> three ways (HHT, HTH, THH) out of 8: <span class="ans">3/8 = 0.375</span>.</p>
+<p><strong>By the formula:</strong> n = 3, X = 2, p = q = 1/2:</p>
+<p class="fx">P(2) = <span class="frac"><span class="num">3!</span><span class="den">1! 2!</span></span> (½)²(½)¹ = 3 · <span class="frac"><span class="num">1</span><span class="den">8</span></span> = <span class="ans">0.375</span></p>
+<p><strong>By Table B:</strong> n = 3, X = 2, p = 0.5 → 0.375 (figure below).</p></div></div>
+<div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-17 · Survey on doctor visits <span class="src">Slides</span></span><p>A survey found that one out of five Americans says he or she has visited a doctor in any given month. If 10 people are selected at random, find the probability that exactly 3 will have visited a doctor last month.</p></div>
+<div class="a"><p>n = 10, X = 3, p = 1/5, q = 4/5.</p>
+<p class="fx">P(3) = <span class="frac"><span class="num">10!</span><span class="den">7! 3!</span></span> (⅕)³(⅘)⁷ = 120 × 0.008 × 0.2097 ≈ <span class="ans">0.201</span></p>
+<p>There is a 0.201 probability that in a random sample of 10 people, exactly 3 of them visited a doctor in the last month.</p></div></div>
+</div>
+<figure class="dg"><svg aria-label="Excerpt of Table B for n = 2 and 3 with the cell n = 3, X = 2, p = 0.5 boxed at 0.375" role="img" style="max-width:740px" viewbox="0 0 740 240" xmlns="http://www.w3.org/2000/svg">
+<rect class="wash1" height="24.0" rx="0" width="700.0" x="20.0" y="10.0"></rect>
+<text class="sm b" text-anchor="middle" x="48.0" y="27.0">n</text>
+<text class="sm b" text-anchor="middle" x="80.0" y="27.0">X</text>
+<text class="sm b t1" text-anchor="middle" x="125.0" y="27.0">0.05</text>
+<text class="sm b t1" text-anchor="middle" x="185.0" y="27.0">0.1</text>
+<text class="sm b t1" text-anchor="middle" x="245.0" y="27.0">0.2</text>
+<text class="sm b t1" text-anchor="middle" x="305.0" y="27.0">0.3</text>
+<text class="sm b t1" text-anchor="middle" x="365.0" y="27.0">0.4</text>
+<text class="sm b tA" text-anchor="middle" x="425.0" y="27.0">0.5</text>
+<text class="sm b t1" text-anchor="middle" x="485.0" y="27.0">0.6</text>
+<text class="sm b t1" text-anchor="middle" x="545.0" y="27.0">0.7</text>
+<text class="sm b t1" text-anchor="middle" x="605.0" y="27.0">0.8</text>
+<text class="sm b t1" text-anchor="middle" x="665.0" y="27.0">0.9</text>
+<text class="sm b" text-anchor="middle" x="48.0" y="52.0">2</text>
+<text class="sm" text-anchor="middle" x="80.0" y="52.0">0</text>
+<text class="sm" text-anchor="middle" x="125.0" y="52.0">0.903</text>
+<text class="sm" text-anchor="middle" x="185.0" y="52.0">0.810</text>
+<text class="sm" text-anchor="middle" x="245.0" y="52.0">0.640</text>
+<text class="sm" text-anchor="middle" x="305.0" y="52.0">0.490</text>
+<text class="sm" text-anchor="middle" x="365.0" y="52.0">0.360</text>
+<text class="sm" text-anchor="middle" x="425.0" y="52.0">0.250</text>
+<text class="sm" text-anchor="middle" x="485.0" y="52.0">0.160</text>
+<text class="sm" text-anchor="middle" x="545.0" y="52.0">0.090</text>
+<text class="sm" text-anchor="middle" x="605.0" y="52.0">0.040</text>
+<text class="sm" text-anchor="middle" x="665.0" y="52.0">0.010</text>
+<text class="sm" text-anchor="middle" x="80.0" y="74.0">1</text>
+<text class="sm" text-anchor="middle" x="125.0" y="74.0">0.095</text>
+<text class="sm" text-anchor="middle" x="185.0" y="74.0">0.180</text>
+<text class="sm" text-anchor="middle" x="245.0" y="74.0">0.320</text>
+<text class="sm" text-anchor="middle" x="305.0" y="74.0">0.420</text>
+<text class="sm" text-anchor="middle" x="365.0" y="74.0">0.480</text>
+<text class="sm" text-anchor="middle" x="425.0" y="74.0">0.500</text>
+<text class="sm" text-anchor="middle" x="485.0" y="74.0">0.480</text>
+<text class="sm" text-anchor="middle" x="545.0" y="74.0">0.420</text>
+<text class="sm" text-anchor="middle" x="605.0" y="74.0">0.320</text>
+<text class="sm" text-anchor="middle" x="665.0" y="74.0">0.180</text>
+<text class="sm" text-anchor="middle" x="80.0" y="96.0">2</text>
+<text class="sm" text-anchor="middle" x="125.0" y="96.0">0.003</text>
+<text class="sm" text-anchor="middle" x="185.0" y="96.0">0.010</text>
+<text class="sm" text-anchor="middle" x="245.0" y="96.0">0.040</text>
+<text class="sm" text-anchor="middle" x="305.0" y="96.0">0.090</text>
+<text class="sm" text-anchor="middle" x="365.0" y="96.0">0.160</text>
+<text class="sm" text-anchor="middle" x="425.0" y="96.0">0.250</text>
+<text class="sm" text-anchor="middle" x="485.0" y="96.0">0.360</text>
+<text class="sm" text-anchor="middle" x="545.0" y="96.0">0.490</text>
+<text class="sm" text-anchor="middle" x="605.0" y="96.0">0.640</text>
+<text class="sm" text-anchor="middle" x="665.0" y="96.0">0.810</text>
+<text class="sm b" text-anchor="middle" x="48.0" y="118.0">3</text>
+<text class="sm" text-anchor="middle" x="80.0" y="118.0">0</text>
+<text class="sm" text-anchor="middle" x="125.0" y="118.0">0.857</text>
+<text class="sm" text-anchor="middle" x="185.0" y="118.0">0.729</text>
+<text class="sm" text-anchor="middle" x="245.0" y="118.0">0.512</text>
+<text class="sm" text-anchor="middle" x="305.0" y="118.0">0.343</text>
+<text class="sm" text-anchor="middle" x="365.0" y="118.0">0.216</text>
+<text class="sm" text-anchor="middle" x="425.0" y="118.0">0.125</text>
+<text class="sm" text-anchor="middle" x="485.0" y="118.0">0.064</text>
+<text class="sm" text-anchor="middle" x="545.0" y="118.0">0.027</text>
+<text class="sm" text-anchor="middle" x="605.0" y="118.0">0.008</text>
+<text class="sm" text-anchor="middle" x="665.0" y="118.0">0.001</text>
+<line class="ln-soft" x1="20.0" x2="720.0" y1="103.0" y2="103.0"></line>
+<text class="sm" text-anchor="middle" x="80.0" y="140.0">1</text>
+<text class="sm" text-anchor="middle" x="125.0" y="140.0">0.135</text>
+<text class="sm" text-anchor="middle" x="185.0" y="140.0">0.243</text>
+<text class="sm" text-anchor="middle" x="245.0" y="140.0">0.384</text>
+<text class="sm" text-anchor="middle" x="305.0" y="140.0">0.441</text>
+<text class="sm" text-anchor="middle" x="365.0" y="140.0">0.432</text>
+<text class="sm" text-anchor="middle" x="425.0" y="140.0">0.375</text>
+<text class="sm" text-anchor="middle" x="485.0" y="140.0">0.288</text>
+<text class="sm" text-anchor="middle" x="545.0" y="140.0">0.189</text>
+<text class="sm" text-anchor="middle" x="605.0" y="140.0">0.096</text>
+<text class="sm" text-anchor="middle" x="665.0" y="140.0">0.027</text>
+<text class="sm" text-anchor="middle" x="80.0" y="162.0">2</text>
+<text class="sm" text-anchor="middle" x="125.0" y="162.0">0.007</text>
+<text class="sm" text-anchor="middle" x="185.0" y="162.0">0.027</text>
+<text class="sm" text-anchor="middle" x="245.0" y="162.0">0.096</text>
+<text class="sm" text-anchor="middle" x="305.0" y="162.0">0.189</text>
+<text class="sm" text-anchor="middle" x="365.0" y="162.0">0.288</text>
+<text class="sm b tA" text-anchor="middle" x="425.0" y="162.0">0.375</text>
+<text class="sm" text-anchor="middle" x="485.0" y="162.0">0.432</text>
+<text class="sm" text-anchor="middle" x="545.0" y="162.0">0.441</text>
+<text class="sm" text-anchor="middle" x="605.0" y="162.0">0.384</text>
+<text class="sm" text-anchor="middle" x="665.0" y="162.0">0.243</text>
+<text class="sm" text-anchor="middle" x="80.0" y="184.0">3</text>
+<text class="sm" text-anchor="middle" x="125.0" y="184.0"></text>
+<text class="sm" text-anchor="middle" x="185.0" y="184.0">0.001</text>
+<text class="sm" text-anchor="middle" x="245.0" y="184.0">0.008</text>
+<text class="sm" text-anchor="middle" x="305.0" y="184.0">0.027</text>
+<text class="sm" text-anchor="middle" x="365.0" y="184.0">0.064</text>
+<text class="sm" text-anchor="middle" x="425.0" y="184.0">0.125</text>
+<text class="sm" text-anchor="middle" x="485.0" y="184.0">0.216</text>
+<text class="sm" text-anchor="middle" x="545.0" y="184.0">0.343</text>
+<text class="sm" text-anchor="middle" x="605.0" y="184.0">0.512</text>
+<text class="sm" text-anchor="middle" x="665.0" y="184.0">0.729</text>
+<rect class="ln sA thick" height="21.0" rx="0" width="52.0" x="399.0" y="147.0"></rect>
+<rect class="ln sA thick" height="20.0" rx="0" width="52.0" x="399.0" y="12.0"></rect>
+<rect class="ln sA thick" height="21.0" rx="0" width="28.0" x="66.0" y="147.0"></rect>
+<rect class="ln sA thick" height="21.0" rx="0" width="28.0" x="34.0" y="103.0"></rect>
+<text class="m b tA" text-anchor="middle" x="370.0" y="228.0">n = 3 → X = 2 → column p = 0.5 → 0.375 (Example 5-16: 3/8)</text>
 </svg><figcaption>Table B (binomial). Find the block for n, the row for X, the column for p; the cell is P(X). It covers only the listed p values and gives 3 decimals; otherwise use the formula.<span class="ar">الجدول B: ابحث عن مجموعة n ثم صف X ثم عمود p، والخلية هي <span dir="ltr" style="white-space:nowrap">P(X)</span>. الجدول يغطي قيم p المكتوبة فقط ويعطي 3 خانات عشرية، وفي غير ذلك استخدم القانون.</span></figcaption></figure>
-  <div class="ar-note"><span class="lbl">الشرح بالعربي: القانون خطوة بخطوة</span>اكتب أولًا الأربعة: n عدد المحاولات، X عدد النجاحات المطلوب، p احتمال النجاح، و <span class="v" dir="ltr">q = 1 − p</span>. ثم <span class="v" dir="ltr">P(X) = nCX · pˣ · qⁿ⁻ˣ</span>. الجزء <span class="v" dir="ltr">n!/((n−X)!X!)</span> هو عدد الترتيبات (يمكن حسابه بزر <span class="v" dir="ltr">nCr</span> في الآلة الحاسبة). تأكد أن مجموع الأسّين = n. وإذا كانت p من قيم الجدول B فاقرأ الجواب مباشرة منه.</div>
-
-  <h3>3 · "At least", "at most", "between": adding probabilities <span class="src">Slides</span></h3>
-  <figure class="dg"><svg viewBox="0 0 740 258" style="max-width:740px" role="img" aria-label="Grid with the values 0 to 5 across and six phrases down; filled dots show which values each phrase includes" xmlns="http://www.w3.org/2000/svg">
-<text x="190.0" y="20.0" text-anchor="middle" class="sm b soft">n = 5</text>
-<text x="250.0" y="20.0" text-anchor="middle" class="m b">0</text>
-<text x="300.0" y="20.0" text-anchor="middle" class="m b">1</text>
-<text x="350.0" y="20.0" text-anchor="middle" class="m b">2</text>
-<text x="400.0" y="20.0" text-anchor="middle" class="m b">3</text>
-<text x="450.0" y="20.0" text-anchor="middle" class="m b">4</text>
-<text x="500.0" y="20.0" text-anchor="middle" class="m b">5</text>
-<text x="200.0" y="51.0" text-anchor="end" class="m b">exactly 3</text>
-<circle cx="250.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="400.0" cy="46.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="46.0" r="11" class="bg ln-soft"/>
-<circle cx="500.0" cy="46.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="51.0" text-anchor="start" class="m tA">X = 3</text>
-<text x="200.0" y="83.0" text-anchor="end" class="m b">at least 3</text>
-<circle cx="250.0" cy="78.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="78.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="78.0" r="11" class="bg ln-soft"/>
-<circle cx="400.0" cy="78.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="78.0" r="11" class="f1 ln s1"/>
-<circle cx="500.0" cy="78.0" r="11" class="f1 ln s1"/>
-<text x="560.0" y="83.0" text-anchor="start" class="m tA">X ≥ 3</text>
-<text x="200.0" y="115.0" text-anchor="end" class="m b">more than 3</text>
-<circle cx="250.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="400.0" cy="110.0" r="11" class="bg ln-soft"/>
-<circle cx="450.0" cy="110.0" r="11" class="f1 ln s1"/>
-<circle cx="500.0" cy="110.0" r="11" class="f1 ln s1"/>
-<text x="560.0" y="115.0" text-anchor="start" class="m tA">X > 3 → 4, 5</text>
-<text x="200.0" y="147.0" text-anchor="end" class="m b">at most 3</text>
-<circle cx="250.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="300.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="350.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="400.0" cy="142.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="142.0" r="11" class="bg ln-soft"/>
-<circle cx="500.0" cy="142.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="147.0" text-anchor="start" class="m tA">X ≤ 3</text>
-<text x="200.0" y="179.0" text-anchor="end" class="m b">fewer than 3</text>
-<circle cx="250.0" cy="174.0" r="11" class="f1 ln s1"/>
-<circle cx="300.0" cy="174.0" r="11" class="f1 ln s1"/>
-<circle cx="350.0" cy="174.0" r="11" class="f1 ln s1"/>
-<circle cx="400.0" cy="174.0" r="11" class="bg ln-soft"/>
-<circle cx="450.0" cy="174.0" r="11" class="bg ln-soft"/>
-<circle cx="500.0" cy="174.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="179.0" text-anchor="start" class="m tA">X < 3 → 0, 1, 2</text>
-<text x="200.0" y="211.0" text-anchor="end" class="m b">between 2 and 4 inclusive</text>
-<circle cx="250.0" cy="206.0" r="11" class="bg ln-soft"/>
-<circle cx="300.0" cy="206.0" r="11" class="bg ln-soft"/>
-<circle cx="350.0" cy="206.0" r="11" class="f1 ln s1"/>
-<circle cx="400.0" cy="206.0" r="11" class="f1 ln s1"/>
-<circle cx="450.0" cy="206.0" r="11" class="f1 ln s1"/>
-<circle cx="500.0" cy="206.0" r="11" class="bg ln-soft"/>
-<text x="560.0" y="211.0" text-anchor="start" class="m tA">2 ≤ X ≤ 4</text>
-<text x="370.0" y="246.0" text-anchor="middle" class="sm b t2">at least 3 = 1 − P(at most 2)  ·  at most 3 = 1 − P(at least 4)</text>
+<div class="ar-note"><span class="lbl">الشرح بالعربي: القانون خطوة بخطوة</span>اكتب أولًا الأربعة: n عدد المحاولات، X عدد النجاحات المطلوب، p احتمال النجاح، و <span class="v" dir="ltr">q = 1 − p</span>. ثم <span class="v" dir="ltr">P(X) = nCX · pˣ · qⁿ⁻ˣ</span>. الجزء <span class="v" dir="ltr">n!/((n−X)!X!)</span> هو عدد الترتيبات (يمكن حسابه بزر <span class="v" dir="ltr">nCr</span> في الآلة الحاسبة). تأكد أن مجموع الأسّين = n. وإذا كانت p من قيم الجدول B فاقرأ الجواب مباشرة منه.</div>
+<h3>3 · "At least", "at most", "between": adding probabilities <span class="src">Slides</span></h3>
+<figure class="dg"><svg aria-label="Grid with the values 0 to 5 across and six phrases down; filled dots show which values each phrase includes" role="img" style="max-width:740px" viewbox="0 0 740 258" xmlns="http://www.w3.org/2000/svg">
+<text class="sm b soft" text-anchor="middle" x="190.0" y="20.0">n = 5</text>
+<text class="m b" text-anchor="middle" x="250.0" y="20.0">0</text>
+<text class="m b" text-anchor="middle" x="300.0" y="20.0">1</text>
+<text class="m b" text-anchor="middle" x="350.0" y="20.0">2</text>
+<text class="m b" text-anchor="middle" x="400.0" y="20.0">3</text>
+<text class="m b" text-anchor="middle" x="450.0" y="20.0">4</text>
+<text class="m b" text-anchor="middle" x="500.0" y="20.0">5</text>
+<text class="m b" text-anchor="end" x="200.0" y="51.0">exactly 3</text>
+<circle class="bg ln-soft" cx="250.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="350.0" cy="46.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="450.0" cy="46.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="46.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="51.0">X = 3</text>
+<text class="m b" text-anchor="end" x="200.0" y="83.0">at least 3</text>
+<circle class="bg ln-soft" cx="250.0" cy="78.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="78.0" r="11"></circle>
+<circle class="bg ln-soft" cx="350.0" cy="78.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="78.0" r="11"></circle>
+<circle class="f1 ln s1" cx="450.0" cy="78.0" r="11"></circle>
+<circle class="f1 ln s1" cx="500.0" cy="78.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="83.0">X ≥ 3</text>
+<text class="m b" text-anchor="end" x="200.0" y="115.0">more than 3</text>
+<circle class="bg ln-soft" cx="250.0" cy="110.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="110.0" r="11"></circle>
+<circle class="bg ln-soft" cx="350.0" cy="110.0" r="11"></circle>
+<circle class="bg ln-soft" cx="400.0" cy="110.0" r="11"></circle>
+<circle class="f1 ln s1" cx="450.0" cy="110.0" r="11"></circle>
+<circle class="f1 ln s1" cx="500.0" cy="110.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="115.0">X &gt; 3 → 4, 5</text>
+<text class="m b" text-anchor="end" x="200.0" y="147.0">at most 3</text>
+<circle class="f1 ln s1" cx="250.0" cy="142.0" r="11"></circle>
+<circle class="f1 ln s1" cx="300.0" cy="142.0" r="11"></circle>
+<circle class="f1 ln s1" cx="350.0" cy="142.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="142.0" r="11"></circle>
+<circle class="bg ln-soft" cx="450.0" cy="142.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="142.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="147.0">X ≤ 3</text>
+<text class="m b" text-anchor="end" x="200.0" y="179.0">fewer than 3</text>
+<circle class="f1 ln s1" cx="250.0" cy="174.0" r="11"></circle>
+<circle class="f1 ln s1" cx="300.0" cy="174.0" r="11"></circle>
+<circle class="f1 ln s1" cx="350.0" cy="174.0" r="11"></circle>
+<circle class="bg ln-soft" cx="400.0" cy="174.0" r="11"></circle>
+<circle class="bg ln-soft" cx="450.0" cy="174.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="174.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="179.0">X &lt; 3 → 0, 1, 2</text>
+<text class="m b" text-anchor="end" x="200.0" y="211.0">between 2 and 4 inclusive</text>
+<circle class="bg ln-soft" cx="250.0" cy="206.0" r="11"></circle>
+<circle class="bg ln-soft" cx="300.0" cy="206.0" r="11"></circle>
+<circle class="f1 ln s1" cx="350.0" cy="206.0" r="11"></circle>
+<circle class="f1 ln s1" cx="400.0" cy="206.0" r="11"></circle>
+<circle class="f1 ln s1" cx="450.0" cy="206.0" r="11"></circle>
+<circle class="bg ln-soft" cx="500.0" cy="206.0" r="11"></circle>
+<text class="m tA" text-anchor="start" x="560.0" y="211.0">2 ≤ X ≤ 4</text>
+<text class="sm b t2" text-anchor="middle" x="370.0" y="246.0">at least 3 = 1 − P(at most 2)  ·  at most 3 = 1 − P(at least 4)</text>
 </svg><figcaption>Translate the words before you calculate. "At least" and "at most" include the number; "more than" and "fewer than" do not. When the list is long, use the complement: P(at least 1) = 1 − P(0).<span class="ar">ترجم الكلمات قبل الحساب: «على الأقل» و «على الأكثر» تشمل الرقم، و «أكثر من» و «أقل من» لا تشمله. وإذا كانت القائمة طويلة استخدم المكمّل: <span dir="ltr" style="white-space:nowrap">P(</span>على الأقل <span dir="ltr" style="white-space:nowrap">1) = 1 − P(0)</span>.</span></figcaption></figure>
-  <div class="ex"><div class="q"><span class="tag">Example 5-18 · Survey on employment <span class="src">Slides</span></span><p>A survey from Teenage Research Unlimited found that 30% of teenage consumers receive their spending money from part-time jobs. If 5 teenagers are selected at random, find the probability that at least 3 of them will have part-time jobs.</p></div>
-    <div class="a"><p>n = 5, p = 0.3, q = 0.7, "at least 3" = 3, 4 or 5.</p>
-      <p class="fx">P(3) = <span class="frac"><span class="num">5!</span><span class="den">2! 3!</span></span>(0.3)³(0.7)² ≈ 0.132 &nbsp; P(4) = <span class="frac"><span class="num">5!</span><span class="den">1! 4!</span></span>(0.3)⁴(0.7)¹ ≈ 0.028 &nbsp; P(5) = <span class="frac"><span class="num">5!</span><span class="den">0! 5!</span></span>(0.3)⁵(0.7)⁰ ≈ 0.002</p>
-      <p class="fx">P(at least three teenagers have part-time jobs) = 0.132 + 0.028 + 0.002 = <span class="ans">0.162</span></p>
-      <p class="note">Unrounded the sum is 0.1631; the slide adds the rounded pieces. Either is accepted when the method is shown.</p></div></div>
-  <figure class="dg"><svg viewBox="0 0 700 250" style="max-width:700px" role="img" aria-label="Binomial bars for n = 5, p = 0.3; the bars for 3, 4 and 5 are shaded and add to 0.162" xmlns="http://www.w3.org/2000/svg">
-<line x1="60.0" y1="200.0" x2="640.0" y2="200.0" class="ln"/>
-<line x1="123.4" y1="200.0" x2="123.4" y2="205.0" class="ln"/>
-<text x="123.4" y="218.0" text-anchor="middle" class="m b">0</text>
-<line x1="214.1" y1="200.0" x2="214.1" y2="205.0" class="ln"/>
-<text x="214.1" y="218.0" text-anchor="middle" class="m b">1</text>
-<line x1="304.7" y1="200.0" x2="304.7" y2="205.0" class="ln"/>
-<text x="304.7" y="218.0" text-anchor="middle" class="m b">2</text>
-<line x1="395.3" y1="200.0" x2="395.3" y2="205.0" class="ln"/>
-<text x="395.3" y="218.0" text-anchor="middle" class="m b">3</text>
-<line x1="485.9" y1="200.0" x2="485.9" y2="205.0" class="ln"/>
-<text x="485.9" y="218.0" text-anchor="middle" class="m b">4</text>
-<line x1="576.6" y1="200.0" x2="576.6" y2="205.0" class="ln"/>
-<text x="576.6" y="218.0" text-anchor="middle" class="m b">5</text>
-<line x1="60.0" y1="30.0" x2="60.0" y2="200.0" class="ln"/>
-<text x="52.0" y="162.0" text-anchor="end" class="sm soft">0.1</text>
-<line x1="56.0" y1="158.0" x2="60.0" y2="158.0" class="ln"/>
-<text x="52.0" y="120.0" text-anchor="end" class="sm soft">0.2</text>
-<line x1="56.0" y1="116.0" x2="60.0" y2="116.0" class="ln"/>
-<text x="52.0" y="78.0" text-anchor="end" class="sm soft">0.3</text>
-<line x1="56.0" y1="74.0" x2="60.0" y2="74.0" class="ln"/>
-<rect x="87.2" y="129.4" width="72.5" height="70.6" rx="0" class="wash1 ln s1"/>
-<rect x="177.8" y="48.7" width="72.5" height="151.3" rx="0" class="wash1 ln s1"/>
-<rect x="268.4" y="70.3" width="72.5" height="129.7" rx="0" class="wash1 ln s1"/>
-<rect x="359.1" y="144.4" width="72.5" height="55.6" rx="0" class="washA ln sA"/>
-<rect x="449.7" y="188.1" width="72.5" height="11.9" rx="0" class="washA ln sA"/>
-<rect x="540.3" y="199.0" width="72.5" height="1.0" rx="0" class="washA ln sA"/>
-<text x="123.4" y="123.4" text-anchor="middle" class="sm">0.168</text>
-<text x="214.1" y="42.7" text-anchor="middle" class="sm">0.360</text>
-<text x="304.7" y="64.3" text-anchor="middle" class="sm">0.309</text>
-<text x="395.3" y="138.4" text-anchor="middle" class="sm b tA">0.132</text>
-<text x="485.9" y="182.1" text-anchor="middle" class="sm b tA">0.028</text>
-<text x="576.6" y="193.0" text-anchor="middle" class="sm b tA">0.002</text>
-<text x="690.0" y="30.0" text-anchor="end" class="m b tA">P(X ≥ 3) = 0.132 + 0.028 + 0.002 = 0.162</text>
-<text x="350.0" y="238.0" text-anchor="middle" class="m b">X = teenagers with part-time jobs (n = 5, p = 0.3)</text>
+<div class="ex"><div class="q"><span class="tag">Example 5-18 · Survey on employment <span class="src">Slides</span></span><p>A survey from Teenage Research Unlimited found that 30% of teenage consumers receive their spending money from part-time jobs. If 5 teenagers are selected at random, find the probability that at least 3 of them will have part-time jobs.</p></div>
+<div class="a"><p>n = 5, p = 0.3, q = 0.7, "at least 3" = 3, 4 or 5.</p>
+<p class="fx">P(3) = <span class="frac"><span class="num">5!</span><span class="den">2! 3!</span></span>(0.3)³(0.7)² ≈ 0.132   P(4) = <span class="frac"><span class="num">5!</span><span class="den">1! 4!</span></span>(0.3)⁴(0.7)¹ ≈ 0.028   P(5) = <span class="frac"><span class="num">5!</span><span class="den">0! 5!</span></span>(0.3)⁵(0.7)⁰ ≈ 0.002</p>
+<p class="fx">P(at least three teenagers have part-time jobs) = 0.132 + 0.028 + 0.002 = <span class="ans">0.162</span></p>
+<p class="note">Unrounded the sum is 0.1631; the slide adds the rounded pieces. Either is accepted when the method is shown.</p></div></div>
+<figure class="dg"><svg aria-label="Binomial bars for n = 5, p = 0.3; the bars for 3, 4 and 5 are shaded and add to 0.162" role="img" style="max-width:700px" viewbox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+<line class="ln" x1="60.0" x2="640.0" y1="200.0" y2="200.0"></line>
+<line class="ln" x1="123.4" x2="123.4" y1="200.0" y2="205.0"></line>
+<text class="m b" text-anchor="middle" x="123.4" y="218.0">0</text>
+<line class="ln" x1="214.1" x2="214.1" y1="200.0" y2="205.0"></line>
+<text class="m b" text-anchor="middle" x="214.1" y="218.0">1</text>
+<line class="ln" x1="304.7" x2="304.7" y1="200.0" y2="205.0"></line>
+<text class="m b" text-anchor="middle" x="304.7" y="218.0">2</text>
+<line class="ln" x1="395.3" x2="395.3" y1="200.0" y2="205.0"></line>
+<text class="m b" text-anchor="middle" x="395.3" y="218.0">3</text>
+<line class="ln" x1="485.9" x2="485.9" y1="200.0" y2="205.0"></line>
+<text class="m b" text-anchor="middle" x="485.9" y="218.0">4</text>
+<line class="ln" x1="576.6" x2="576.6" y1="200.0" y2="205.0"></line>
+<text class="m b" text-anchor="middle" x="576.6" y="218.0">5</text>
+<line class="ln" x1="60.0" x2="60.0" y1="30.0" y2="200.0"></line>
+<text class="sm soft" text-anchor="end" x="52.0" y="162.0">0.1</text>
+<line class="ln" x1="56.0" x2="60.0" y1="158.0" y2="158.0"></line>
+<text class="sm soft" text-anchor="end" x="52.0" y="120.0">0.2</text>
+<line class="ln" x1="56.0" x2="60.0" y1="116.0" y2="116.0"></line>
+<text class="sm soft" text-anchor="end" x="52.0" y="78.0">0.3</text>
+<line class="ln" x1="56.0" x2="60.0" y1="74.0" y2="74.0"></line>
+<rect class="wash1 ln s1" height="70.6" rx="0" width="72.5" x="87.2" y="129.4"></rect>
+<rect class="wash1 ln s1" height="151.3" rx="0" width="72.5" x="177.8" y="48.7"></rect>
+<rect class="wash1 ln s1" height="129.7" rx="0" width="72.5" x="268.4" y="70.3"></rect>
+<rect class="washA ln sA" height="55.6" rx="0" width="72.5" x="359.1" y="144.4"></rect>
+<rect class="washA ln sA" height="11.9" rx="0" width="72.5" x="449.7" y="188.1"></rect>
+<rect class="washA ln sA" height="1.0" rx="0" width="72.5" x="540.3" y="199.0"></rect>
+<text class="sm" text-anchor="middle" x="123.4" y="123.4">0.168</text>
+<text class="sm" text-anchor="middle" x="214.1" y="42.7">0.360</text>
+<text class="sm" text-anchor="middle" x="304.7" y="64.3">0.309</text>
+<text class="sm b tA" text-anchor="middle" x="395.3" y="138.4">0.132</text>
+<text class="sm b tA" text-anchor="middle" x="485.9" y="182.1">0.028</text>
+<text class="sm b tA" text-anchor="middle" x="576.6" y="193.0">0.002</text>
+<text class="m b tA" text-anchor="end" x="690.0" y="30.0">P(X ≥ 3) = 0.132 + 0.028 + 0.002 = 0.162</text>
+<text class="m b" text-anchor="middle" x="350.0" y="238.0">X = teenagers with part-time jobs (n = 5, p = 0.3)</text>
 </svg><figcaption>Example 5-18. "At least 3" is X = 3, 4, 5: add the three shaded bars. The distribution is skewed right because p = 0.3 is below 0.5.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">5-18</span>: «على الأقل 3» تعني <span dir="ltr" style="white-space:nowrap">X = 3</span> و 4 و 5، فنجمع الأعمدة الثلاثة المظللة. التوزيع ملتوٍ لليمين لأن <span dir="ltr" style="white-space:nowrap">p = 0.3</span> أقل من <span dir="ltr" style="white-space:nowrap">0.5</span>.</span></figcaption></figure>
-  <div class="ex"><div class="q"><span class="tag">Example 5-21 · Driving while intoxicated <span class="src">Slides</span></span><p>A report from the Secretary of Health and Human Services stated that 70% of single-vehicle traffic fatalities that occur at night on weekends involve an intoxicated driver. If a sample of 15 single-vehicle traffic fatalities that occur on a weekend night is selected, find the probability that between 10 and 15, inclusive, accidents involved drivers who were intoxicated.</p></div>
-    <div class="a"><p>n = 15, p = 0.70, X = 10, 11, 12, 13, 14 or 15. From Table B:</p>
-      <p class="fx">P(10) = 0.206 &nbsp; P(11) = 0.219 &nbsp; P(12) = 0.170 &nbsp; P(13) = 0.092 &nbsp; P(14) = 0.031 &nbsp; P(15) = 0.005</p>
-      <p class="fx">P(10 ≤ X ≤ 15) = 0.206 + 0.219 + 0.170 + 0.092 + 0.031 + 0.005 = <span class="ans">0.723</span></p>
-      <p>Hence, the probability that between 10 and 15 drivers, inclusive, were intoxicated is 0.723.</p></div></div>
-  <figure class="dg"><svg viewBox="0 0 740 240" style="max-width:740px" role="img" aria-label="Binomial bars for n = 15, p = 0.7; bars 10 to 15 shaded, adding to 0.723" xmlns="http://www.w3.org/2000/svg">
-<line x1="50.0" y1="190.0" x2="690.0" y2="190.0" class="ln"/>
-<line x1="73.7" y1="190.0" x2="73.7" y2="195.0" class="ln"/>
-<text x="73.7" y="208.0" text-anchor="middle" class="sm">0</text>
-<line x1="113.2" y1="190.0" x2="113.2" y2="195.0" class="ln"/>
-<text x="113.2" y="208.0" text-anchor="middle" class="sm">1</text>
-<line x1="152.7" y1="190.0" x2="152.7" y2="195.0" class="ln"/>
-<text x="152.7" y="208.0" text-anchor="middle" class="sm">2</text>
-<line x1="192.2" y1="190.0" x2="192.2" y2="195.0" class="ln"/>
-<text x="192.2" y="208.0" text-anchor="middle" class="sm">3</text>
-<line x1="231.7" y1="190.0" x2="231.7" y2="195.0" class="ln"/>
-<text x="231.7" y="208.0" text-anchor="middle" class="sm">4</text>
-<line x1="271.2" y1="190.0" x2="271.2" y2="195.0" class="ln"/>
-<text x="271.2" y="208.0" text-anchor="middle" class="sm">5</text>
-<line x1="310.7" y1="190.0" x2="310.7" y2="195.0" class="ln"/>
-<text x="310.7" y="208.0" text-anchor="middle" class="sm">6</text>
-<line x1="350.2" y1="190.0" x2="350.2" y2="195.0" class="ln"/>
-<text x="350.2" y="208.0" text-anchor="middle" class="sm">7</text>
-<line x1="389.8" y1="190.0" x2="389.8" y2="195.0" class="ln"/>
-<text x="389.8" y="208.0" text-anchor="middle" class="sm">8</text>
-<line x1="429.3" y1="190.0" x2="429.3" y2="195.0" class="ln"/>
-<text x="429.3" y="208.0" text-anchor="middle" class="sm">9</text>
-<line x1="468.8" y1="190.0" x2="468.8" y2="195.0" class="ln"/>
-<text x="468.8" y="208.0" text-anchor="middle" class="sm">10</text>
-<line x1="508.3" y1="190.0" x2="508.3" y2="195.0" class="ln"/>
-<text x="508.3" y="208.0" text-anchor="middle" class="sm">11</text>
-<line x1="547.8" y1="190.0" x2="547.8" y2="195.0" class="ln"/>
-<text x="547.8" y="208.0" text-anchor="middle" class="sm">12</text>
-<line x1="587.3" y1="190.0" x2="587.3" y2="195.0" class="ln"/>
-<text x="587.3" y="208.0" text-anchor="middle" class="sm">13</text>
-<line x1="626.8" y1="190.0" x2="626.8" y2="195.0" class="ln"/>
-<text x="626.8" y="208.0" text-anchor="middle" class="sm">14</text>
-<line x1="666.3" y1="190.0" x2="666.3" y2="195.0" class="ln"/>
-<text x="666.3" y="208.0" text-anchor="middle" class="sm">15</text>
-<rect x="57.9" y="190.0" width="31.6" height="0.0" rx="0" class="wash1 ln s1"/>
-<rect x="97.4" y="190.0" width="31.6" height="0.0" rx="0" class="wash1 ln s1"/>
-<rect x="136.9" y="190.0" width="31.6" height="0.0" rx="0" class="wash1 ln s1"/>
-<rect x="176.4" y="190.0" width="31.6" height="0.0" rx="0" class="wash1 ln s1"/>
-<rect x="215.9" y="189.7" width="31.6" height="0.3" rx="0" class="wash1 ln s1"/>
-<rect x="255.4" y="188.2" width="31.6" height="1.8" rx="0" class="wash1 ln s1"/>
-<rect x="294.9" y="183.0" width="31.6" height="7.0" rx="0" class="wash1 ln s1"/>
-<rect x="334.4" y="169.1" width="31.6" height="20.9" rx="0" class="wash1 ln s1"/>
-<rect x="374.0" y="141.3" width="31.6" height="48.7" rx="0" class="wash1 ln s1"/>
-<rect x="413.5" y="101.7" width="31.6" height="88.3" rx="0" class="wash1 ln s1"/>
-<rect x="453.0" y="66.3" width="31.6" height="123.7" rx="0" class="washA ln sA"/>
-<rect x="492.5" y="58.8" width="31.6" height="131.2" rx="0" class="washA ln sA"/>
-<rect x="532.0" y="88.0" width="31.6" height="102.0" rx="0" class="washA ln sA"/>
-<rect x="571.5" y="135.1" width="31.6" height="54.9" rx="0" class="washA ln sA"/>
-<rect x="611.0" y="171.7" width="31.6" height="18.3" rx="0" class="washA ln sA"/>
-<rect x="650.5" y="187.2" width="31.6" height="2.8" rx="0" class="washA ln sA"/>
-<text x="468.8" y="60.3" text-anchor="middle" class="sm b tA">.206</text>
-<text x="508.3" y="52.8" text-anchor="middle" class="sm b tA">.219</text>
-<text x="547.8" y="82.0" text-anchor="middle" class="sm b tA">.170</text>
-<text x="587.3" y="129.1" text-anchor="middle" class="sm b tA">.092</text>
-<text x="626.8" y="165.7" text-anchor="middle" class="sm b tA">.031</text>
-<text x="666.3" y="181.2" text-anchor="middle" class="sm b tA">.005</text>
-<text x="231.7" y="70.0" text-anchor="middle" class="m b tA">P(10 ≤ X ≤ 15) = 0.723 (Table B values)</text>
-<text x="231.7" y="90.0" text-anchor="middle" class="sm soft">exact: 0.7216</text>
-<text x="370.0" y="228.0" text-anchor="middle" class="m b">X = drivers involved who were intoxicated (n = 15, p = 0.70)</text>
+<div class="ex"><div class="q"><span class="tag">Example 5-21 · Driving while intoxicated <span class="src">Slides</span></span><p>A report from the Secretary of Health and Human Services stated that 70% of single-vehicle traffic fatalities that occur at night on weekends involve an intoxicated driver. If a sample of 15 single-vehicle traffic fatalities that occur on a weekend night is selected, find the probability that between 10 and 15, inclusive, accidents involved drivers who were intoxicated.</p></div>
+<div class="a"><p>n = 15, p = 0.70, X = 10, 11, 12, 13, 14 or 15. From Table B:</p>
+<p class="fx">P(10) = 0.206   P(11) = 0.219   P(12) = 0.170   P(13) = 0.092   P(14) = 0.031   P(15) = 0.005</p>
+<p class="fx">P(10 ≤ X ≤ 15) = 0.206 + 0.219 + 0.170 + 0.092 + 0.031 + 0.005 = <span class="ans">0.723</span></p>
+<p>Hence, the probability that between 10 and 15 drivers, inclusive, were intoxicated is 0.723.</p></div></div>
+<figure class="dg"><svg aria-label="Binomial bars for n = 15, p = 0.7; bars 10 to 15 shaded, adding to 0.723" role="img" style="max-width:740px" viewbox="0 0 740 240" xmlns="http://www.w3.org/2000/svg">
+<line class="ln" x1="50.0" x2="690.0" y1="190.0" y2="190.0"></line>
+<line class="ln" x1="73.7" x2="73.7" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="73.7" y="208.0">0</text>
+<line class="ln" x1="113.2" x2="113.2" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="113.2" y="208.0">1</text>
+<line class="ln" x1="152.7" x2="152.7" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="152.7" y="208.0">2</text>
+<line class="ln" x1="192.2" x2="192.2" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="192.2" y="208.0">3</text>
+<line class="ln" x1="231.7" x2="231.7" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="231.7" y="208.0">4</text>
+<line class="ln" x1="271.2" x2="271.2" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="271.2" y="208.0">5</text>
+<line class="ln" x1="310.7" x2="310.7" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="310.7" y="208.0">6</text>
+<line class="ln" x1="350.2" x2="350.2" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="350.2" y="208.0">7</text>
+<line class="ln" x1="389.8" x2="389.8" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="389.8" y="208.0">8</text>
+<line class="ln" x1="429.3" x2="429.3" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="429.3" y="208.0">9</text>
+<line class="ln" x1="468.8" x2="468.8" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="468.8" y="208.0">10</text>
+<line class="ln" x1="508.3" x2="508.3" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="508.3" y="208.0">11</text>
+<line class="ln" x1="547.8" x2="547.8" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="547.8" y="208.0">12</text>
+<line class="ln" x1="587.3" x2="587.3" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="587.3" y="208.0">13</text>
+<line class="ln" x1="626.8" x2="626.8" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="626.8" y="208.0">14</text>
+<line class="ln" x1="666.3" x2="666.3" y1="190.0" y2="195.0"></line>
+<text class="sm" text-anchor="middle" x="666.3" y="208.0">15</text>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="31.6" x="57.9" y="190.0"></rect>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="31.6" x="97.4" y="190.0"></rect>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="31.6" x="136.9" y="190.0"></rect>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="31.6" x="176.4" y="190.0"></rect>
+<rect class="wash1 ln s1" height="0.3" rx="0" width="31.6" x="215.9" y="189.7"></rect>
+<rect class="wash1 ln s1" height="1.8" rx="0" width="31.6" x="255.4" y="188.2"></rect>
+<rect class="wash1 ln s1" height="7.0" rx="0" width="31.6" x="294.9" y="183.0"></rect>
+<rect class="wash1 ln s1" height="20.9" rx="0" width="31.6" x="334.4" y="169.1"></rect>
+<rect class="wash1 ln s1" height="48.7" rx="0" width="31.6" x="374.0" y="141.3"></rect>
+<rect class="wash1 ln s1" height="88.3" rx="0" width="31.6" x="413.5" y="101.7"></rect>
+<rect class="washA ln sA" height="123.7" rx="0" width="31.6" x="453.0" y="66.3"></rect>
+<rect class="washA ln sA" height="131.2" rx="0" width="31.6" x="492.5" y="58.8"></rect>
+<rect class="washA ln sA" height="102.0" rx="0" width="31.6" x="532.0" y="88.0"></rect>
+<rect class="washA ln sA" height="54.9" rx="0" width="31.6" x="571.5" y="135.1"></rect>
+<rect class="washA ln sA" height="18.3" rx="0" width="31.6" x="611.0" y="171.7"></rect>
+<rect class="washA ln sA" height="2.8" rx="0" width="31.6" x="650.5" y="187.2"></rect>
+<text class="sm b tA" text-anchor="middle" x="468.8" y="60.3">.206</text>
+<text class="sm b tA" text-anchor="middle" x="508.3" y="52.8">.219</text>
+<text class="sm b tA" text-anchor="middle" x="547.8" y="82.0">.170</text>
+<text class="sm b tA" text-anchor="middle" x="587.3" y="129.1">.092</text>
+<text class="sm b tA" text-anchor="middle" x="626.8" y="165.7">.031</text>
+<text class="sm b tA" text-anchor="middle" x="666.3" y="181.2">.005</text>
+<text class="m b tA" text-anchor="middle" x="231.7" y="70.0">P(10 ≤ X ≤ 15) = 0.723 (Table B values)</text>
+<text class="sm soft" text-anchor="middle" x="231.7" y="90.0">exact: 0.7216</text>
+<text class="m b" text-anchor="middle" x="370.0" y="228.0">X = drivers involved who were intoxicated (n = 15, p = 0.70)</text>
 </svg><figcaption>Example 5-21. "Between 10 and 15, inclusive" means 10, 11, 12, 13, 14, 15. Six Table B values add to 0.723; the exact sum is 0.7216, the difference is table rounding.<span class="ar">مثال <span dir="ltr" style="white-space:nowrap">5-21</span>: «بين <span dir="ltr" style="white-space:nowrap">10</span> و <span dir="ltr" style="white-space:nowrap">15</span> شاملًا» تعني <span dir="ltr" style="white-space:nowrap">10</span> و <span dir="ltr" style="white-space:nowrap">11</span> و <span dir="ltr" style="white-space:nowrap">12</span> و <span dir="ltr" style="white-space:nowrap">13</span> و <span dir="ltr" style="white-space:nowrap">14</span> و <span dir="ltr" style="white-space:nowrap">15</span>. مجموع قيم الجدول الست <span dir="ltr" style="white-space:nowrap">0.723</span>، والمجموع الدقيق <span dir="ltr" style="white-space:nowrap">0.7216</span>، والفرق من تقريب الجدول.</span></figcaption></figure>
-  <div class="callout tip"><span class="ct">The complement saves time</span>
-    <p>"At least 1" = 1 − P(0). "At least 2" = 1 − [P(0) + P(1)]. Use it when the direct list is longer than the complement list (Exercise 7a below).</p></div>
-  <div class="ar-note"><span class="lbl">الشرح بالعربي: على الأقل وعلى الأكثر</span>«على الأقل 3» تعني 3 أو أكثر: نجمع <span class="v" dir="ltr">P(3) + P(4) + … + P(n)</span>. «على الأكثر 3» تعني 3 أو أقل: <span class="v" dir="ltr">P(0) + … + P(3)</span>. «أكثر من 3» لا تشمل 3. و«بين 10 و 15 شاملًا» تشمل الطرفين. إذا كانت القائمة طويلة نستخدم المكمّل: <span class="v" dir="ltr">P(X ≥ 2) = 1 − P(0) − P(1)</span>.</div>
-
-  <h3>4 · Mean, variance and standard deviation of a binomial <span class="src">Slides</span></h3>
-  <div class="formula"><div class="label">Shortcut formulas for the binomial distribution</div>
-    <p class="fx">Mean: <span class="g">μ</span> = n·p &nbsp;&nbsp; Variance: <span class="g">σ²</span> = n·p·q &nbsp;&nbsp; Standard deviation: <span class="g">σ</span> = √(n·p·q)</p></div>
-  <div class="cols2">
-    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-22 · Tossing a coin <span class="src">Slides</span></span><p>A coin is tossed 4 times. Find the mean, variance, and standard deviation of the number of heads that will be obtained.</p></div>
-      <div class="a"><p class="fx"><span class="g">μ</span> = 4 · ½ = <span class="ans">2</span> &nbsp; <span class="g">σ²</span> = 4 · ½ · ½ = <span class="ans">1</span> &nbsp; <span class="g">σ</span> = √1 = <span class="ans">1</span></p></div></div>
-    <div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-23 · Rolling a die <span class="src">Slides</span></span><p>An 8-sided die (with the numbers 1 through 8 on the faces) is rolled 560 times. Find the mean, variance, and standard deviation of the number of 7s that will be rolled.</p></div>
-      <div class="a"><p>n = 560, p = 1/8, q = 7/8.</p><p class="fx"><span class="g">μ</span> = 560/8 = <span class="ans">70</span> &nbsp; <span class="g">σ²</span> = 560 · ⅛ · ⅞ = <span class="ans">61.25</span> &nbsp; <span class="g">σ</span> = √61.25 = <span class="ans">7.83</span></p></div></div>
-  </div>
-  <div class="ex"><div class="q"><span class="tag">Example 5-24 · Intoxicated drivers <span class="src">Slides</span></span><p>The Sourcebook of Criminal Justice Statistics states that 65% of Americans favor sentencing drunk drivers to jail even if they have not caused an accident. If a random number of 1000 individuals is selected, find the mean, variance, and standard deviation of the people who feel this way.</p></div>
-    <div class="a"><p>n = 1000, p = 0.65, q = 0.35.</p>
-      <p class="fx"><span class="g">μ</span> = 1000 × 0.65 = <span class="ans">650</span> &nbsp; <span class="g">σ²</span> = 1000 × 0.65 × 0.35 = <span class="ans">227.5</span> &nbsp; <span class="g">σ</span> = √227.5 = <span class="ans">15.08</span></p>
-      <p class="note"><strong>Watch the slide:</strong> the handwritten line reads <span class="g">σ²</span> = 1000 × 0.65 × 0.<strong>75</strong>. It must be q = 0.<strong>35</strong> (q = 1 − 0.65). With 0.75 you would get 487.5, which is wrong.</p></div></div>
-  <figure class="dg"><svg viewBox="0 0 740 236" style="max-width:740px" role="img" aria-label="Three binomial bar charts with n = 10 for p = 0.2, 0.5 and 0.8: skewed right, symmetric, skewed left; a triangle marks the mean np under each" xmlns="http://www.w3.org/2000/svg">
-<line x1="30.0" y1="170.0" x2="245.0" y2="170.0" class="ln"/>
-<rect x="33.8" y="124.9" width="15.4" height="45.1" rx="0" class="wash1 ln s1"/>
-<rect x="53.0" y="57.3" width="15.4" height="112.7" rx="0" class="wash1 ln s1"/>
-<rect x="72.2" y="43.2" width="15.4" height="126.8" rx="0" class="wash1 ln s1"/>
-<rect x="91.4" y="85.4" width="15.4" height="84.6" rx="0" class="wash1 ln s1"/>
-<rect x="110.6" y="133.0" width="15.4" height="37.0" rx="0" class="wash1 ln s1"/>
-<rect x="129.8" y="158.9" width="15.4" height="11.1" rx="0" class="wash1 ln s1"/>
-<rect x="149.0" y="167.7" width="15.4" height="2.3" rx="0" class="wash1 ln s1"/>
-<rect x="168.2" y="169.7" width="15.4" height="0.3" rx="0" class="wash1 ln s1"/>
-<rect x="187.4" y="170.0" width="15.4" height="0.0" rx="0" class="wash1 ln s1"/>
-<rect x="206.6" y="170.0" width="15.4" height="0.0" rx="0" class="wash1 ln s1"/>
-<rect x="225.8" y="170.0" width="15.4" height="0.0" rx="0" class="wash1 ln s1"/>
-<text x="41.5" y="186.0" text-anchor="middle" class="sm soft">0</text>
-<text x="233.5" y="186.0" text-anchor="middle" class="sm soft">10</text>
-<polygon points="79.9,172.0 72.9,184.0 86.9,184.0" class="fA"/>
-<text x="138.0" y="24.0" text-anchor="middle" class="m b t1">p = 0.2</text>
-<text x="138.0" y="206.0" text-anchor="middle" class="sm b">μ = np = 2, σ = 1.26</text>
-<text x="138.0" y="224.0" text-anchor="middle" class="sm soft">skewed right</text>
-<line x1="275.0" y1="170.0" x2="490.0" y2="170.0" class="ln"/>
-<rect x="278.8" y="169.6" width="15.4" height="0.4" rx="0" class="wash2 ln s2"/>
-<rect x="298.0" y="165.9" width="15.4" height="4.1" rx="0" class="wash2 ln s2"/>
-<rect x="317.2" y="151.5" width="15.4" height="18.5" rx="0" class="wash2 ln s2"/>
-<rect x="336.4" y="120.8" width="15.4" height="49.2" rx="0" class="wash2 ln s2"/>
-<rect x="355.6" y="83.9" width="15.4" height="86.1" rx="0" class="wash2 ln s2"/>
-<rect x="374.8" y="66.6" width="15.4" height="103.4" rx="0" class="wash2 ln s2"/>
-<rect x="394.0" y="83.9" width="15.4" height="86.1" rx="0" class="wash2 ln s2"/>
-<rect x="413.2" y="120.8" width="15.4" height="49.2" rx="0" class="wash2 ln s2"/>
-<rect x="432.4" y="151.5" width="15.4" height="18.5" rx="0" class="wash2 ln s2"/>
-<rect x="451.6" y="165.9" width="15.4" height="4.1" rx="0" class="wash2 ln s2"/>
-<rect x="470.8" y="169.6" width="15.4" height="0.4" rx="0" class="wash2 ln s2"/>
-<text x="286.5" y="186.0" text-anchor="middle" class="sm soft">0</text>
-<text x="478.5" y="186.0" text-anchor="middle" class="sm soft">10</text>
-<polygon points="382.5,172.0 375.5,184.0 389.5,184.0" class="fA"/>
-<text x="383.0" y="24.0" text-anchor="middle" class="m b t2">p = 0.5</text>
-<text x="383.0" y="206.0" text-anchor="middle" class="sm b">μ = np = 5, σ = 1.58</text>
-<text x="383.0" y="224.0" text-anchor="middle" class="sm soft">symmetric</text>
-<line x1="520.0" y1="170.0" x2="735.0" y2="170.0" class="ln"/>
-<rect x="523.8" y="170.0" width="15.4" height="0.0" rx="0" class="wash3 ln s3"/>
-<rect x="543.0" y="170.0" width="15.4" height="0.0" rx="0" class="wash3 ln s3"/>
-<rect x="562.2" y="170.0" width="15.4" height="0.0" rx="0" class="wash3 ln s3"/>
-<rect x="581.4" y="169.7" width="15.4" height="0.3" rx="0" class="wash3 ln s3"/>
-<rect x="600.6" y="167.7" width="15.4" height="2.3" rx="0" class="wash3 ln s3"/>
-<rect x="619.8" y="158.9" width="15.4" height="11.1" rx="0" class="wash3 ln s3"/>
-<rect x="639.0" y="133.0" width="15.4" height="37.0" rx="0" class="wash3 ln s3"/>
-<rect x="658.2" y="85.4" width="15.4" height="84.6" rx="0" class="wash3 ln s3"/>
-<rect x="677.4" y="43.2" width="15.4" height="126.8" rx="0" class="wash3 ln s3"/>
-<rect x="696.6" y="57.3" width="15.4" height="112.7" rx="0" class="wash3 ln s3"/>
-<rect x="715.8" y="124.9" width="15.4" height="45.1" rx="0" class="wash3 ln s3"/>
-<text x="531.5" y="186.0" text-anchor="middle" class="sm soft">0</text>
-<text x="723.5" y="186.0" text-anchor="middle" class="sm soft">10</text>
-<polygon points="685.1,172.0 678.1,184.0 692.1,184.0" class="fA"/>
-<text x="628.0" y="24.0" text-anchor="middle" class="m b t3">p = 0.8</text>
-<text x="628.0" y="206.0" text-anchor="middle" class="sm b">μ = np = 8, σ = 1.26</text>
-<text x="628.0" y="224.0" text-anchor="middle" class="sm soft">skewed left</text>
+<div class="callout tip"><span class="ct">The complement saves time</span>
+<p>"At least 1" = 1 − P(0). "At least 2" = 1 − [P(0) + P(1)]. Use it when the direct list is longer than the complement list (Exercise 7a below).</p></div>
+<div class="ar-note"><span class="lbl">الشرح بالعربي: على الأقل وعلى الأكثر</span>«على الأقل 3» تعني 3 أو أكثر: نجمع <span class="v" dir="ltr">P(3) + P(4) + … + P(n)</span>. «على الأكثر 3» تعني 3 أو أقل: <span class="v" dir="ltr">P(0) + … + P(3)</span>. «أكثر من 3» لا تشمل 3. و«بين 10 و 15 شاملًا» تشمل الطرفين. إذا كانت القائمة طويلة نستخدم المكمّل: <span class="v" dir="ltr">P(X ≥ 2) = 1 − P(0) − P(1)</span>.</div>
+<h3>4 · Mean, variance and standard deviation of a binomial <span class="src">Slides</span></h3>
+<div class="formula"><div class="label">Shortcut formulas for the binomial distribution</div>
+<p class="fx">Mean: <span class="g">μ</span> = n·p    Variance: <span class="g">σ²</span> = n·p·q    Standard deviation: <span class="g">σ</span> = √(n·p·q)</p></div>
+<div class="cols2">
+<div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-22 · Tossing a coin <span class="src">Slides</span></span><p>A coin is tossed 4 times. Find the mean, variance, and standard deviation of the number of heads that will be obtained.</p></div>
+<div class="a"><p class="fx"><span class="g">μ</span> = 4 · ½ = <span class="ans">2</span>   <span class="g">σ²</span> = 4 · ½ · ½ = <span class="ans">1</span>   <span class="g">σ</span> = √1 = <span class="ans">1</span></p></div></div>
+<div class="ex" style="margin:0"><div class="q"><span class="tag">Example 5-23 · Rolling a die <span class="src">Slides</span></span><p>An 8-sided die (with the numbers 1 through 8 on the faces) is rolled 560 times. Find the mean, variance, and standard deviation of the number of 7s that will be rolled.</p></div>
+<div class="a"><p>n = 560, p = 1/8, q = 7/8.</p><p class="fx"><span class="g">μ</span> = 560/8 = <span class="ans">70</span>   <span class="g">σ²</span> = 560 · ⅛ · ⅞ = <span class="ans">61.25</span>   <span class="g">σ</span> = √61.25 = <span class="ans">7.83</span></p></div></div>
+</div>
+<div class="ex"><div class="q"><span class="tag">Example 5-24 · Intoxicated drivers <span class="src">Slides</span></span><p>The Sourcebook of Criminal Justice Statistics states that 65% of Americans favor sentencing drunk drivers to jail even if they have not caused an accident. If a random number of 1000 individuals is selected, find the mean, variance, and standard deviation of the people who feel this way.</p></div>
+<div class="a"><p>n = 1000, p = 0.65, q = 0.35.</p>
+<p class="fx"><span class="g">μ</span> = 1000 × 0.65 = <span class="ans">650</span>   <span class="g">σ²</span> = 1000 × 0.65 × 0.35 = <span class="ans">227.5</span>   <span class="g">σ</span> = √227.5 = <span class="ans">15.08</span></p>
+<p class="note"><strong>Watch the slide:</strong> the handwritten line reads <span class="g">σ²</span> = 1000 × 0.65 × 0.<strong>75</strong>. It must be q = 0.<strong>35</strong> (q = 1 − 0.65). With 0.75 you would get 487.5, which is wrong.</p></div></div>
+<figure class="dg"><svg aria-label="Three binomial bar charts with n = 10 for p = 0.2, 0.5 and 0.8: skewed right, symmetric, skewed left; a triangle marks the mean np under each" role="img" style="max-width:740px" viewbox="0 0 740 236" xmlns="http://www.w3.org/2000/svg">
+<line class="ln" x1="30.0" x2="245.0" y1="170.0" y2="170.0"></line>
+<rect class="wash1 ln s1" height="45.1" rx="0" width="15.4" x="33.8" y="124.9"></rect>
+<rect class="wash1 ln s1" height="112.7" rx="0" width="15.4" x="53.0" y="57.3"></rect>
+<rect class="wash1 ln s1" height="126.8" rx="0" width="15.4" x="72.2" y="43.2"></rect>
+<rect class="wash1 ln s1" height="84.6" rx="0" width="15.4" x="91.4" y="85.4"></rect>
+<rect class="wash1 ln s1" height="37.0" rx="0" width="15.4" x="110.6" y="133.0"></rect>
+<rect class="wash1 ln s1" height="11.1" rx="0" width="15.4" x="129.8" y="158.9"></rect>
+<rect class="wash1 ln s1" height="2.3" rx="0" width="15.4" x="149.0" y="167.7"></rect>
+<rect class="wash1 ln s1" height="0.3" rx="0" width="15.4" x="168.2" y="169.7"></rect>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="15.4" x="187.4" y="170.0"></rect>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="15.4" x="206.6" y="170.0"></rect>
+<rect class="wash1 ln s1" height="0.0" rx="0" width="15.4" x="225.8" y="170.0"></rect>
+<text class="sm soft" text-anchor="middle" x="41.5" y="186.0">0</text>
+<text class="sm soft" text-anchor="middle" x="233.5" y="186.0">10</text>
+<polygon class="fA" points="79.9,172.0 72.9,184.0 86.9,184.0"></polygon>
+<text class="m b t1" text-anchor="middle" x="138.0" y="24.0">p = 0.2</text>
+<text class="sm b" text-anchor="middle" x="138.0" y="206.0">μ = np = 2, σ = 1.26</text>
+<text class="sm soft" text-anchor="middle" x="138.0" y="224.0">skewed right</text>
+<line class="ln" x1="275.0" x2="490.0" y1="170.0" y2="170.0"></line>
+<rect class="wash2 ln s2" height="0.4" rx="0" width="15.4" x="278.8" y="169.6"></rect>
+<rect class="wash2 ln s2" height="4.1" rx="0" width="15.4" x="298.0" y="165.9"></rect>
+<rect class="wash2 ln s2" height="18.5" rx="0" width="15.4" x="317.2" y="151.5"></rect>
+<rect class="wash2 ln s2" height="49.2" rx="0" width="15.4" x="336.4" y="120.8"></rect>
+<rect class="wash2 ln s2" height="86.1" rx="0" width="15.4" x="355.6" y="83.9"></rect>
+<rect class="wash2 ln s2" height="103.4" rx="0" width="15.4" x="374.8" y="66.6"></rect>
+<rect class="wash2 ln s2" height="86.1" rx="0" width="15.4" x="394.0" y="83.9"></rect>
+<rect class="wash2 ln s2" height="49.2" rx="0" width="15.4" x="413.2" y="120.8"></rect>
+<rect class="wash2 ln s2" height="18.5" rx="0" width="15.4" x="432.4" y="151.5"></rect>
+<rect class="wash2 ln s2" height="4.1" rx="0" width="15.4" x="451.6" y="165.9"></rect>
+<rect class="wash2 ln s2" height="0.4" rx="0" width="15.4" x="470.8" y="169.6"></rect>
+<text class="sm soft" text-anchor="middle" x="286.5" y="186.0">0</text>
+<text class="sm soft" text-anchor="middle" x="478.5" y="186.0">10</text>
+<polygon class="fA" points="382.5,172.0 375.5,184.0 389.5,184.0"></polygon>
+<text class="m b t2" text-anchor="middle" x="383.0" y="24.0">p = 0.5</text>
+<text class="sm b" text-anchor="middle" x="383.0" y="206.0">μ = np = 5, σ = 1.58</text>
+<text class="sm soft" text-anchor="middle" x="383.0" y="224.0">symmetric</text>
+<line class="ln" x1="520.0" x2="735.0" y1="170.0" y2="170.0"></line>
+<rect class="wash3 ln s3" height="0.0" rx="0" width="15.4" x="523.8" y="170.0"></rect>
+<rect class="wash3 ln s3" height="0.0" rx="0" width="15.4" x="543.0" y="170.0"></rect>
+<rect class="wash3 ln s3" height="0.0" rx="0" width="15.4" x="562.2" y="170.0"></rect>
+<rect class="wash3 ln s3" height="0.3" rx="0" width="15.4" x="581.4" y="169.7"></rect>
+<rect class="wash3 ln s3" height="2.3" rx="0" width="15.4" x="600.6" y="167.7"></rect>
+<rect class="wash3 ln s3" height="11.1" rx="0" width="15.4" x="619.8" y="158.9"></rect>
+<rect class="wash3 ln s3" height="37.0" rx="0" width="15.4" x="639.0" y="133.0"></rect>
+<rect class="wash3 ln s3" height="84.6" rx="0" width="15.4" x="658.2" y="85.4"></rect>
+<rect class="wash3 ln s3" height="126.8" rx="0" width="15.4" x="677.4" y="43.2"></rect>
+<rect class="wash3 ln s3" height="112.7" rx="0" width="15.4" x="696.6" y="57.3"></rect>
+<rect class="wash3 ln s3" height="45.1" rx="0" width="15.4" x="715.8" y="124.9"></rect>
+<text class="sm soft" text-anchor="middle" x="531.5" y="186.0">0</text>
+<text class="sm soft" text-anchor="middle" x="723.5" y="186.0">10</text>
+<polygon class="fA" points="685.1,172.0 678.1,184.0 692.1,184.0"></polygon>
+<text class="m b t3" text-anchor="middle" x="628.0" y="24.0">p = 0.8</text>
+<text class="sm b" text-anchor="middle" x="628.0" y="206.0">μ = np = 8, σ = 1.26</text>
+<text class="sm soft" text-anchor="middle" x="628.0" y="224.0">skewed left</text>
 </svg><figcaption>Shape of the binomial (n = 10). The peak sits at <span class="g">μ</span> = np. p &lt; 0.5 skews right, p = 0.5 is symmetric, p &gt; 0.5 skews left; <span class="g">σ</span> = √(npq) is largest at p = 0.5.<span class="ar">شكل توزيع ذي الحدين <span dir="ltr" style="white-space:nowrap">(n = 10)</span>: القمة عند <span dir="ltr" style="white-space:nowrap"><span class="g">μ</span> = np</span>. إذا p أقل من <span dir="ltr" style="white-space:nowrap">0.5</span> يكون ملتويًا لليمين، وعند <span dir="ltr" style="white-space:nowrap">0.5</span> متماثلًا، وأكبر من <span dir="ltr" style="white-space:nowrap">0.5</span> ملتويًا لليسار. و <span dir="ltr" style="white-space:nowrap"><span class="g">σ</span> = √(npq)</span> أكبر ما يمكن عند <span dir="ltr" style="white-space:nowrap">p = 0.5</span>.</span></figcaption></figure>
-  <div class="ar-note"><span class="lbl">الشرح بالعربي: المتوسط والتباين لذي الحدين</span>لا تحتاج جدولًا: <span class="v" dir="ltr"><span class="g">μ</span> = np</span> و <span class="v" dir="ltr"><span class="g">σ²</span> = npq</span> و <span class="v" dir="ltr"><span class="g">σ</span> = √(npq)</span>. احسب q دائمًا من <span class="v" dir="ltr">q = 1 − p</span> (في مثال 5-24: <span class="v" dir="ltr">q = 0.35</span> وليس 0.75 كما كُتب باليد على الشريحة). المتوسط np هو عدد النجاحات «المتوقع»، والتوزيع ملتوٍ لليمين إذا كانت p صغيرة، ومتماثل عند <span class="v" dir="ltr">p = 0.5</span>.</div>
-
-  <h3>5 · The textbook exercises on the slides <span class="src">Slides</span></h3>
-  <div class="ex"><div class="q"><span class="tag">Exercise 7 · page 283 · Belief in UFOs <span class="src">Slides</span></span><p>A survey found that 10% of Americans believe that they have seen a UFO. For a sample of 10 people, find each probability: (a) that at least 2 people believe that they have seen a UFO; (b) that 2 or 3 people believe that they have seen a UFO; (c) that exactly 1 person believes that he or she has seen a UFO.</p></div>
-    <div class="a"><p>n = 10, p = 0.1. Table B: P(0) = 0.349, P(1) = 0.387, P(2) = 0.194, P(3) = 0.057.</p>
-      <p>(a) P(X ≥ 2) = 1 − [P(0) + P(1)] = 1 − (0.349 + 0.387) = <span class="ans">0.264</span> (complement: 2 terms instead of 9).</p>
-      <p>(b) P(2) + P(3) = 0.194 + 0.057 = <span class="ans">0.251</span>. &nbsp; (c) P(1) = <span class="ans">0.387</span>.</p></div></div>
-  <div class="ex"><div class="q"><span class="tag">Exercise 17 · page 284 <span class="src">Slides</span></span><p>Find the mean, variance, and standard deviation for each of the values of n and p when the conditions for the binomial distribution are met. (a) n = 100, p = 0.75; (b) n = 300, p = 0.3; (c) n = 20, p = 0.5; (d) n = 10, p = 0.8.</p></div>
-    <div class="a"><div class="tbl-wrap" style="margin:0"><table><thead><tr><th></th><th class="num">n</th><th class="num">p</th><th class="num"><span class="g">μ</span> = np</th><th class="num"><span class="g">σ²</span> = npq</th><th class="num"><span class="g">σ</span></th></tr></thead><tbody><tr><td>(a)</td><td class="num">100</td><td class="num">0.75</td><td class="num"><strong>75</strong></td><td class="num"><strong>18.75</strong></td><td class="num"><strong>4.33</strong></td></tr><tr><td>(b)</td><td class="num">300</td><td class="num">0.3</td><td class="num"><strong>90</strong></td><td class="num"><strong>63.00</strong></td><td class="num"><strong>7.94</strong></td></tr><tr><td>(c)</td><td class="num">20</td><td class="num">0.5</td><td class="num"><strong>10</strong></td><td class="num"><strong>5.00</strong></td><td class="num"><strong>2.24</strong></td></tr><tr><td>(d)</td><td class="num">10</td><td class="num">0.8</td><td class="num"><strong>8</strong></td><td class="num"><strong>1.60</strong></td><td class="num"><strong>1.26</strong></td></tr></tbody></table></div></div></div>
-  <div class="ex"><div class="q"><span class="tag">Board work on the slides <span class="src">Slides · handwritten</span></span><p>The handwritten exercises next to Exercise 17: (i) n = 200, p = 0.32: mean, variance and standard deviation; (ii) n = 7, p = 0.14: P(2 or 3); (iii) n = 3, p = 0.6: P(0) and P(3).</p></div>
-    <div class="a"><p>(i) <span class="g">μ</span> = 200 × 0.32 = <span class="ans">64</span>, <span class="g">σ²</span> = 200 × 0.32 × 0.68 = <span class="ans">43.52</span>, <span class="g">σ</span> = <span class="ans">6.6</span>.</p>
-      <p>(ii) P(2) = ₇C₂(0.14)²(0.86)⁵ = 0.194, P(3) = ₇C₃(0.14)³(0.86)⁴ = 0.053, so P(2 or 3) ≈ <span class="ans">0.24</span> (board: 0.19 + 0.05).</p>
-      <p>(iii) P(0) = ₃C₀ p⁰q³ = 0.4³ = <span class="ans">0.064</span>; P(3) = p³ = 0.6³ = <span class="ans">0.216</span>. Run backwards: if P(3) = 0.216 then p = ∛0.216 = 0.6.</p></div></div>
-
-  <h3>6 · Binomial in R (Lab 7: Binomial &amp; Normal Probability) <span class="src">Outline</span></h3>
-  <pre class="rout">&gt; dbinom(3, size = 10, prob = 0.2)      # Ex 5-17
-[1] 0.2013266
-&gt; 1 - pbinom(2, 5, 0.3)                  # Ex 5-18, at least 3
-[1] 0.16308
-&gt; sum(dbinom(10:15, 15, 0.7))            # Ex 5-21
-[1] 0.7216214
-&gt; 1 - pbinom(1, 10, 0.1)                 # Exercise 7a
-[1] 0.2639011</pre>
-    <div><p><strong>dbinom(x, size = n, prob = p)</strong> = P(X = x), exactly.</p>
-      <p><strong>pbinom(x, n, p)</strong> = P(X ≤ x), at most. So "at least 3" is <span class="v">1 − pbinom(2, 5, 0.3)</span>.</p>
-      <p>R uses exact values (0.1631), the slides add Table B values (0.162).</p>
-      <div class="ar-note"><span class="lbl">R بالعربي</span><span class="v" dir="ltr">dbinom</span> يعطي احتمال «بالضبط»، و <span class="v" dir="ltr">pbinom</span> يعطي «على الأكثر». لـ«على الأقل 3» نكتب <span class="v" dir="ltr">1 - pbinom(2, 5, 0.3)</span>.</div></div>
+<div class="ar-note"><span class="lbl">الشرح بالعربي: المتوسط والتباين لذي الحدين</span>لا تحتاج جدولًا: <span class="v" dir="ltr"><span class="g">μ</span> = np</span> و <span class="v" dir="ltr"><span class="g">σ²</span> = npq</span> و <span class="v" dir="ltr"><span class="g">σ</span> = √(npq)</span>. احسب q دائمًا من <span class="v" dir="ltr">q = 1 − p</span> (في مثال 5-24: <span class="v" dir="ltr">q = 0.35</span> وليس 0.75 كما كُتب باليد على الشريحة). المتوسط np هو عدد النجاحات «المتوقع»، والتوزيع ملتوٍ لليمين إذا كانت p صغيرة، ومتماثل عند <span class="v" dir="ltr">p = 0.5</span>.</div>
+<h3>5 · The textbook exercises on the slides <span class="src">Slides</span></h3>
+<div class="ex"><div class="q"><span class="tag">Exercise 7 · page 283 · Belief in UFOs <span class="src">Slides</span></span><p>A survey found that 10% of Americans believe that they have seen a UFO. For a sample of 10 people, find each probability: (a) that at least 2 people believe that they have seen a UFO; (b) that 2 or 3 people believe that they have seen a UFO; (c) that exactly 1 person believes that he or she has seen a UFO.</p></div>
+<div class="a"><p>n = 10, p = 0.1. Table B: P(0) = 0.349, P(1) = 0.387, P(2) = 0.194, P(3) = 0.057.</p>
+<p>(a) P(X ≥ 2) = 1 − [P(0) + P(1)] = 1 − (0.349 + 0.387) = <span class="ans">0.264</span> (complement: 2 terms instead of 9).</p>
+<p>(b) P(2) + P(3) = 0.194 + 0.057 = <span class="ans">0.251</span>.   (c) P(1) = <span class="ans">0.387</span>.</p></div></div>
+<div class="ex"><div class="q"><span class="tag">Exercise 17 · page 284 <span class="src">Slides</span></span><p>Find the mean, variance, and standard deviation for each of the values of n and p when the conditions for the binomial distribution are met. (a) n = 100, p = 0.75; (b) n = 300, p = 0.3; (c) n = 20, p = 0.5; (d) n = 10, p = 0.8.</p></div>
+<div class="a"><div class="tbl-wrap" style="margin:0"><table><thead><tr><th></th><th class="num">n</th><th class="num">p</th><th class="num"><span class="g">μ</span> = np</th><th class="num"><span class="g">σ²</span> = npq</th><th class="num"><span class="g">σ</span></th></tr></thead><tbody><tr><td>(a)</td><td class="num">100</td><td class="num">0.75</td><td class="num"><strong>75</strong></td><td class="num"><strong>18.75</strong></td><td class="num"><strong>4.33</strong></td></tr><tr><td>(b)</td><td class="num">300</td><td class="num">0.3</td><td class="num"><strong>90</strong></td><td class="num"><strong>63.00</strong></td><td class="num"><strong>7.94</strong></td></tr><tr><td>(c)</td><td class="num">20</td><td class="num">0.5</td><td class="num"><strong>10</strong></td><td class="num"><strong>5.00</strong></td><td class="num"><strong>2.24</strong></td></tr><tr><td>(d)</td><td class="num">10</td><td class="num">0.8</td><td class="num"><strong>8</strong></td><td class="num"><strong>1.60</strong></td><td class="num"><strong>1.26</strong></td></tr></tbody></table></div></div></div>
+<div class="ex"><div class="q"><span class="tag">Board work on the slides <span class="src">Slides · handwritten</span></span><p>The handwritten exercises next to Exercise 17: (i) n = 200, p = 0.32: mean, variance and standard deviation; (ii) n = 7, p = 0.14: P(2 or 3); (iii) n = 3, p = 0.6: P(0) and P(3).</p></div>
+<div class="a"><p>(i) <span class="g">μ</span> = 200 × 0.32 = <span class="ans">64</span>, <span class="g">σ²</span> = 200 × 0.32 × 0.68 = <span class="ans">43.52</span>, <span class="g">σ</span> = <span class="ans">6.6</span>.</p>
+<p>(ii) P(2) = ₇C₂(0.14)²(0.86)⁵ = 0.194, P(3) = ₇C₃(0.14)³(0.86)⁴ = 0.053, so P(2 or 3) ≈ <span class="ans">0.24</span> (board: 0.19 + 0.05).</p>
+<p>(iii) P(0) = ₃C₀ p⁰q³ = 0.4³ = <span class="ans">0.064</span>; P(3) = p³ = 0.6³ = <span class="ans">0.216</span>. Run backwards: if P(3) = 0.216 then p = ∛0.216 = 0.6.</p></div></div>
 </section>
-
 <footer>
-  <p><strong>Chapter 5 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 5 lecture deck (including the handwritten board work). Textbook: Bluman, <em>Elementary Statistics</em>. Section 5-4 is not on the slides and is left out. Every number was computed by code from the question data; binomial values match Table B.</p>
-  <p>00 · Exam brief · 01 · Lesson 5-1: random variables and distributions · 02 · Lesson 5-2: <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span> and E(X) · <strong style="color:var(--accent)">03 · Lesson 5-3: the binomial distribution</strong> · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
+<p><strong>Chapter 5 study set: 7 files + a one-page sheet.</strong> Built from Dr. Yasir's 2026 Chapter 5 lecture deck (including the handwritten board work). Textbook: Bluman, <em>Elementary Statistics</em>. Section 5-4 is not on the slides and is left out. Every number was computed by code from the question data; binomial values match Table B.</p>
+<p>00 · Exam brief · 01 · Lesson 5-1: random variables and distributions · 02 · Lesson 5-2: <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span> and E(X) · <strong style="color:var(--accent)">03 · Lesson 5-3: the binomial distribution</strong> · 04 · Revision pack · 05 · Exam-style questions · 06 · Full worked answers</p>
 </footer>
 </div>

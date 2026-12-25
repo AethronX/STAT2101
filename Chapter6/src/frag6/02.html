@@ -36,9 +36,4 @@
     <p>• n ≥ 30 is needed only when X is <strong>not</strong> normal. If X is normal, the CLT formula works for any n (6-13 has n = 20).</p>
     <p>• √n, not n: 3/√20 = 0.671, not 3/20.</p></div>
   <ar t="الشرح بالعربي">متوسط العينة {{x̄}} متغير عشوائي له نفس مركز المجتمع {{μ}} لكن انحرافه أصغر {{σ/√n}} ويسمى الخطأ المعياري. نستخدم {{z = (x̄ − μ)/(σ/√n)}} إذا كان المجتمع طبيعيًا (أي n) أو كان {{n ≥ 30}}. كلمة «متوسط» مع حجم عينة في السؤال = اقسم σ على √n.</ar>
-  <pre class="rout">&gt; 1 - pnorm(26.3, mean = 25, sd = 3/sqrt(20))     # Ex 6-13
-[1] 0.02633
-&gt; pnorm(10, 9.6, 1.8/6) - pnorm(9, 9.6, 1.8/6)     # Ex 6-14
-[1] 0.88604</pre>
-  <p class="note">R uses the exact z, so its answers differ slightly from the table (z rounded to two decimals). In the exam, use the table.</p>
 </section>

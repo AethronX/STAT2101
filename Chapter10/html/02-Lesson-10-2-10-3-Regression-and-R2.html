@@ -740,13 +740,6 @@ pre.rout{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:va
       <div class="a"><p>R² = (−0.944)² = <span class="ans">0.8911</span>.</p><p>Check from the slide table: ȳ = 511/7 = 73; <span class="g">Σ</span>(y′ − ȳ)² = 1,505.1, <span class="g">Σ</span>(y − ȳ)² = 1,690 → 1,505.1/1,690 = 0.8905 (same result up to rounding).</p><p>About <strong>89.11% of the total variation in the final grade is explained</strong> by the regression on absences.</p></div></div>
   </div>
   <div class="ar-note"><span class="lbl">الشرح بالعربي</span>معادلة الانحدار <span class="v" dir="ltr">y′ = a + bx</span>. الميل b هو التغير المتوقع في y عند زيادة x بوحدة واحدة (هنا تنخفض الدرجة 3.62 لكل يوم غياب)، والمقطع a قيمة y′ عندما x = 0 وقد لا يكون له معنى عملي. البواقي = الفعلية − المتوقعة: سالبة تعني أن النموذج بالغ في التقدير. ومعامل التحديد <span class="v" dir="ltr">R² = r²</span> هو نسبة التغير في y التي يفسرها x.</div>
-  <pre class="rout">&gt; x &lt;- c(6, 2, 15, 9, 12, 5, 8); y &lt;- c(82, 86, 43, 74, 58, 90, 78)
-&gt; cor(x, y)
-[1] -0.9442152
-&gt; lm(y ~ x)
-Coefficients:  (Intercept) 102.493     x -3.622
-&gt; cor.test(x, y)$statistic
-        t -6.411</pre>
 </section>
 
 <footer>

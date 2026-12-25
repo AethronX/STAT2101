@@ -1,7 +1,6 @@
 <title>Chapter 5 One-Page Sheet</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
 <style>
 /* Layout: single reading column with a sticky rail nav; four section inks mirror the
    overprint of a Venn diagram — the chapter's own governing picture. */
@@ -590,7 +589,6 @@ footer p{max-width:none}
   section{break-before:auto}
 }
 </style>
-
 <style>
 /* Chapter 3: denser setting so pages carry more per sheet */
 body{font-size:14.5px;line-height:1.55}
@@ -651,9 +649,8 @@ svg text{font-family:var(--mono);font-size:9px;fill:currentColor}
 @page{size:A4;margin:0}
 .s71{--sec:var(--ink-1);--wash:var(--ink-1-wash)} .s72{--sec:var(--ink-2);--wash:var(--ink-2-wash)} .s73{--sec:var(--ink-3);--wash:var(--ink-3-wash)} span.g{text-transform:none} pre.r{font-family:var(--mono);font-size:8.4px;line-height:1.35;margin:2px 0;white-space:pre-wrap;background:var(--wash);padding:2px 4px;border-radius:2px}</style><div class="wrap">
 <div class="top"><h1>Chapter 5 · Discrete Probability Distributions · One-Page Sheet</h1>
-<div class="sub">STAT 2101 · SQU · Dr. Yasir's slides · 5-1, 5-2, 5-3 (5-4 not on the slides) · Final 45%<br>ورقة الفصل الخامس كاملًا: التوزيعات الاحتمالية المنفصلة وذو الحدين</div></div>
+<div class="sub">STAT 2101 · SQU · Dr. Yasir's slides · 5-1, 5-2, 5-3 (5-4 not on the slides) · Final 45%<br/>ورقة الفصل الخامس كاملًا: التوزيعات الاحتمالية المنفصلة وذو الحدين</div></div>
 <div class="cols">
-
 <div class="box tr"><h2>Random variable</h2>
 <ul><li><b>Random variable</b>: a variable whose values are determined by chance.</li>
 <li><b>Discrete</b>: counted (0, 1, 2 …). <b>Continuous</b>: measured (Ch 6).</li>
@@ -661,14 +658,12 @@ svg text{font-family:var(--mono);font-size:9px;fill:currentColor}
 <li>3 coins: X = heads → P = 1/8, 3/8, 3/8, 1/8.</li>
 <li>From frequencies: P(X) = f/<span class="g">Σ</span>f (batteries 5, 10, 8, 2 of 25 → 0.20, 0.40, 0.32, 0.08).</li></ul>
 <span class="ar">المتغير العشوائي يحوّل النواتج إلى أرقام. المنفصل يُعَدّ والمتصل يُقاس.</span></div>
-
 <div class="box s71"><h2>5-1 · Is it a distribution?</h2>
 <span class="fb"><span class="g">Σ</span>P(X) = 1  AND  0 ≤ P(X) ≤ 1</span>
 <table><thead><tr><th>Case</th><th><span class="g">Σ</span>P</th><th>Verdict</th></tr></thead><tbody>
 <tr><td>5-4a</td><td>1.1</td><td>no</td></tr><tr><td>5-4b, c</td><td>1</td><td>yes</td></tr><tr><td>5-4d</td><td>0.2</td><td>no (−0.6)</td></tr>
 <tr><td>Ex 7</td><td>0.6</td><td>no (−0.8)</td></tr><tr><td>Ex 8</td><td>1</td><td><b>no</b> (−0.4)</td></tr><tr><td>Ex 9, 10</td><td>1</td><td>yes</td></tr><tr><td>Ex 11</td><td>1.1</td><td>no</td></tr></tbody></table>
 <p>Negative <b>X</b> is fine; negative <b>P</b> is not. Missing k: set <span class="g">Σ</span>P = 1, then check 0 ≤ k ≤ 1.</p></div>
-
 <div class="box s72"><h2>5-2 · Mean, variance, SD</h2>
 <span class="fb"><span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</span>
 <span class="fb"><span class="g">σ²</span> = <span class="g">Σ</span>X²·P(X) − <span class="g">μ</span>²   <span class="g">σ</span> = √<span class="g">σ²</span></span>
@@ -677,38 +672,32 @@ svg text{font-family:var(--mono);font-size:9px;fill:currentColor}
 <p>Balls 3, 4, 5 (0.4, 0.2, 0.4): <span class="g">μ</span> = 4, <span class="g">Σ</span>X²P = 16.8, <span class="g">σ²</span> = 0.8, <span class="g">σ</span> = 0.894.</p>
 <p>Suits 19–23: <span class="g">μ</span> = 20.8, <span class="g">Σ</span>X²P = 434.2, <span class="g">σ²</span> = 1.56, <span class="g">σ</span> = 1.249.</p>
 <span class="ar">المتوسط مجموع X ضرب P بدون قسمة. التباين: مجموع X²P ناقص <span class="g">μ</span>² مرة واحدة.</span></div>
-
 <div class="box s72"><h2>Expected value</h2>
 <span class="fb">E(X) = <span class="g">μ</span> = <span class="g">Σ</span>X·P(X)</span>
 <p>Tickets: 1000 at $1, prize $750 → gains 749 and −1: E = 749(0.001) − 1(0.999) = <b>−$0.25</b>.</p>
 <p>Gain on a win = prize − cost. Fair game: E(X) = 0 ⟹ fair price = expected winnings. Insurer: premium − claim.</p>
 <span class="ar">القيمة المتوقعة = متوسط الربح على المدى الطويل. الصفر = لعبة عادلة.</span></div>
-
 <div class="box ex"><h2>Which formulas?</h2>
 <table><tbody>
 <tr><td>a table of X and P(X)</td><td><span class="g">Σ</span>XP, <span class="g">Σ</span>X²P − <span class="g">μ</span>²</td></tr>
 <tr><td>count of successes in n identical independent trials</td><td><b>binomial</b>: formula / Table B; np, npq</td></tr>
 <tr><td>"is it a distribution?"</td><td>two rules</td></tr>
 <tr><td>"expected gain / fair price"</td><td>E(X) with net gains</td></tr></tbody></table></div>
-
 <div class="box s73"><h2>5-3 · Binomial: 4 requirements</h2>
 <ol><li>fixed number of trials n</li><li>two outcomes (success / failure)</li><li>independent trials</li><li>same p every trial</li></ol>
 <p>Ex 5-15: rank ✗ (5 outcomes) · gender ✓ · cards no replacement ✗ (dependent) · dean's list ✓ · children ✗.</p>
 <span class="ar">أربعة شروط: n ثابت، ناتجان، استقلال، p ثابتة.</span></div>
-
 <div class="box s73"><h2>Binomial formula</h2>
 <span class="fb">P(X) = n!/((n−X)! X!) · pˣ · qⁿ⁻ˣ,  q = 1 − p</span>
 <p>Chain: n → X → p → P(X = ?). Exponents add to n. Table B: block n, row X, column p (3 decimals).</p>
 <p>5-16: n 3, X 2, p 0.5 → <b>0.375</b> · 5-17: n 10, X 3, p 0.2 → <b>0.201</b></p>
 <p>5-18: n 5, p 0.3, X ≥ 3 → 0.132 + 0.028 + 0.002 = <b>0.162</b></p>
 <p>5-21: n 15, p 0.7, 10 ≤ X ≤ 15 → <b>0.723</b></p></div>
-
 <div class="box s73"><h2>Words → values (n = 5)</h2>
 <table><tbody>
 <tr><td>exactly 3</td><td>3</td></tr><tr><td>at least 3</td><td>3, 4, 5</td></tr><tr><td>more than 3</td><td>4, 5</td></tr>
 <tr><td>at most 3</td><td>0, 1, 2, 3</td></tr><tr><td>fewer than 3</td><td>0, 1, 2</td></tr><tr><td>between 2 and 4 incl.</td><td>2, 3, 4</td></tr></tbody></table>
 <p>Complement: P(X ≥ 1) = 1 − P(0); P(X ≥ 2) = 1 − P(0) − P(1). UFO n 10, p 0.1: P(X ≥ 2) = 1 − 0.349 − 0.387 = <b>0.264</b>; P(2 or 3) = 0.251; P(1) = 0.387.</p></div>
-
 <div class="box s73"><h2>Binomial <span class="g">μ</span>, <span class="g">σ²</span>, <span class="g">σ</span></h2>
 <span class="fb"><span class="g">μ</span> = np   <span class="g">σ²</span> = npq   <span class="g">σ</span> = √(npq)</span>
 <p>5-22: n 4, p ½ → 2, 1, 1 · 5-23: n 560, p ⅛ → 70, 61.25, 7.83</p>
@@ -716,16 +705,6 @@ svg text{font-family:var(--mono);font-size:9px;fill:currentColor}
 <p>Ex 17: (100, .75) 75, 18.75, 4.33 · (300, .3) 90, 63, 7.94 · (20, .5) 10, 5, 2.24 · (10, .8) 8, 1.6, 1.26</p>
 <p>Shape: p &lt; 0.5 skewed right · p = 0.5 symmetric · p &gt; 0.5 skewed left. Reverse: q = <span class="g">σ²</span>/<span class="g">μ</span>, n = <span class="g">μ</span>/p.</p></div>
 
-<div class="box ex"><h2>R (Lab 7)</h2>
-<pre class="r">dbinom(3,10,0.2)   # =3: 0.2013
-pbinom(2,10,0.3)   # at most 2
-1-pbinom(2,5,0.3)  # ≥3: 0.1631
-sum(dbinom(10:15,15,0.7)) # .7216
-x&lt;-c(3,4,5); p&lt;-c(.4,.2,.4)
-sum(x*p)               # 4
-sum(x^2*p)-sum(x*p)^2  # 0.8</pre></div>
-
 <div class="box tr"><h2>Ten traps</h2>
 <ol><li>only one of the two rules checked</li><li>rejecting negative X</li><li><span class="g">Σ</span>XP ÷ n</li><li>(<span class="g">Σ</span>XP)² for <span class="g">Σ</span>X²P</li><li>prize instead of net gain</li><li>no-replacement called binomial</li><li>3 in "more than 3"</li><li>exponents not adding to n</li><li>q wrong</li><li><span class="g">σ²</span> reported as <span class="g">σ</span></li></ol></div>
-
 </div></div>

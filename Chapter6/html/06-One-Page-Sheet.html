@@ -631,7 +631,7 @@ footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px
 </style>
 <style>
 body{font-size:10.2px !important;line-height:1.4 !important}
-.wrap{max-width:none;zoom:1.35}
+.wrap{max-width:none;zoom:1.45}
 .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--fg);padding-bottom:3px;margin-bottom:5px}
 .top h1{font-size:15px;margin:0;line-height:1.1}
 .top .sub{font-family:var(--mono);font-size:7.5px;color:var(--fg-soft);text-align:right}
@@ -697,11 +697,6 @@ span.g{text-transform:none} .box h2 .lc{text-transform:none} pre.r{font-family:v
 <span class="ar">العدد الحدّي داخل المطلوب ← الحافة الخارجية، وخارج المطلوب ← الحافة الداخلية.</span></div>
 <div class="box tr"><h2>Which formula?</h2>
 <table><tbody><tr><td>one value</td><td>(X − <span class="g">μ</span>)/<span class="g">σ</span></td></tr><tr><td>a sample mean</td><td>(x̄ − <span class="g">μ</span>)/(<span class="g">σ</span>/√n)</td></tr><tr><td>count, large n</td><td>(X ± 0.5 − np)/√(npq)</td></tr><tr><td>value from area</td><td><span class="g">μ</span> + z<span class="g">σ</span></td></tr></tbody></table></div>
-<div class="box tr"><h2>R (Lab 7)</h2>
-<pre class="r">pnorm(85, 70, 12)       # left area
-1 - pnorm(85, 70, 12)   # right area
-qnorm(0.95, 70, 12)     # cut-off
-pnorm(26.3, 25, 3/sqrt(20))</pre></div>
 <div class="box tr"><h2>Top traps</h2>
 <ol><li>right area given as the table value (forgot 1 −)</li><li><span class="g">σ</span> instead of <span class="g">σ</span>/√n for a mean</li><li>top 5% looked up as 0.05</li><li>positive z for X below <span class="g">μ</span></li><li>±0.5 on the wrong side</li><li>approximating when nq &lt; 5</li><li><span class="g">σ</span> = npq (that is the variance)</li></ol></div>
 </div></div>
