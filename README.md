@@ -1,22 +1,22 @@
 # STAT 2101 · Study materials (SQU)
 
-## Open this one file: `Final-Review/STAT2101-FINAL-BOOK.pdf`
+## Open the folder `A-Plus-Plan/` and follow the files in order
 
-The complete course for the final (Tue 29/12/2026, 8:00–11:00) in one PDF (459 pages), ordered Chapter 1 → 10. Every chapter follows the same order: **mind map → full lessons → summary of rules → practice questions with answers**. It also has:
-- an hour-by-hour 4-day plan (Fri 25 → Mon 28) and the exam-morning routine,
-- a contents table with book pages, study time and day for every item,
-- a banner on each chapter's mind map showing its day and study time,
-- Mock A, Mock B and the Mixed Drill, then their answers, the whole-course sheets and the z, t and binomial tables,
-- bookmarks for every chapter and file. No R or lab material.
+Final exam: Tue 29/12/2026, 8:00–11:00. The plan follows the student's own order:
 
-Single-chapter files: `Chapter5/STAT2101-Ch5-COMPLETE.pdf`, `Chapter6/STAT2101-Ch6-COMPLETE.pdf`, `Chapter8/STAT2101-Ch8-COMPLETE.pdf`, `Chapter10/STAT2101-Ch10-COMPLETE.pdf`.
+| # | File | # | File |
+|---|---|---|---|
+| 00 | Plan (read first): hour-by-hour schedule Fri 25 night → Mon 28, contents with pages, time, day | 08 | Probability Playbook |
+| 01 | Chapter 10 | 09 | Chapter 3 |
+| 02 | Chapter 5 | 10 | Chapter 2 |
+| 03 | Chapter 6 | 11 | Chapter 1 |
+| 04 | Chapter 7 | 12 | Mind maps |
+| 05 | Chapter 8 | 13 | Master Sheet |
+| 06 | Ch 6 · 7 · 8 decision guide | 14 | Formula Map |
+| 07 | Chapter 4 | 15 | Final exams (Mock A, Mock B, drill, z/t/binomial tables) |
 
-The chapter folders hold the source files the book was assembled from; you do not need to open them.
+Every chapter file runs **mind map → full lessons → summary of rules → practice questions with answers**. No R or lab material.
 
-| Folder | Contents |
-|---|---|
-| `Final-Review/` | **Final Book**, master sheet, formula map, probability playbook, Ch 6–7–8 guide, mind maps, mocks, drill, Table B |
-| `Chapter1/` … `Chapter10/` | Per-chapter lessons, revision packs, questions, answers, sheets (sources) |
-| `common/` | Shared builders, PDF renderers, `strip_r.py` (removes R/lab content from generated HTML) |
+The same 15 steps in one file: `Final-Review/STAT2101-FINAL-BOOK.pdf` (bookmarked, with the plan in front).
 
-Rebuild the book: `python3 Final-Review/src/book/buildbook.py` (contents, times and plan live in `Final-Review/src/book/plan.py`).
+The chapter folders hold the source files these were assembled from. Rebuild: `python3 Final-Review/src/book/buildbook.py` (order, times and plan in `Final-Review/src/book/plan.py`).

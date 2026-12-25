@@ -1,0 +1,709 @@
+<title>STAT 2101 A+ Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* Layout: single reading column with a sticky rail nav; four section inks mirror the
+   overprint of a Venn diagram — the chapter's own governing picture. */
+:root{
+  --bg:#fbfaf7;
+  --surface:#ffffff;
+  --surface-2:#f2f1ec;
+  --fg:#1b2027;
+  --fg-soft:#4c5663;
+  --fg-faint:#78828f;
+  --rule:#dddcd4;
+  --rule-soft:#eceae3;
+
+  --ink-1:#1f4e79;   /* 4-1  sample spaces      */
+  --ink-2:#0f6f5c;   /* 4-2  addition rules     */
+  --ink-3:#9a5b12;   /* 4-3  multiplication     */
+  --ink-4:#7b2d6b;   /* 4-4 / 4-5 counting      */
+  --accent:#b23b2e;  /* alarms, traps, must-know */
+
+  --ink-1-wash:#eaf0f7;
+  --ink-2-wash:#e5f1ee;
+  --ink-3-wash:#f8efe1;
+  --ink-4-wash:#f4e9f2;
+  --accent-wash:#f9eae7;
+
+  --display:"Spectral",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --arabic:"IBM Plex Sans Arabic","IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --measure:70ch;
+  --shadow:0 1px 2px rgba(27,32,39,.05),0 8px 24px -16px rgba(27,32,39,.25);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171c;
+    --surface:#1a1f26;
+    --surface-2:#222932;
+    --fg:#e8e6e0;
+    --fg-soft:#b3bac4;
+    --fg-faint:#8a929e;
+    --rule:#333b45;
+    --rule-soft:#272e37;
+
+    --ink-1:#7bb0e8;
+    --ink-2:#4fc4a8;
+    --ink-3:#e2a74e;
+    --ink-4:#d089c2;
+    --accent:#ef7f70;
+
+    --ink-1-wash:#182633;
+    --ink-2-wash:#132a26;
+    --ink-3-wash:#2b2314;
+    --ink-4-wash:#2a1b28;
+    --accent-wash:#2f1c19;
+
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171c;
+  --surface:#1a1f26;
+  --surface-2:#222932;
+  --fg:#e8e6e0;
+  --fg-soft:#b3bac4;
+  --fg-faint:#8a929e;
+  --rule:#333b45;
+  --rule-soft:#272e37;
+
+  --ink-1:#7bb0e8;
+  --ink-2:#4fc4a8;
+  --ink-3:#e2a74e;
+  --ink-4:#d089c2;
+  --accent:#ef7f70;
+
+  --ink-1-wash:#182633;
+  --ink-2-wash:#132a26;
+  --ink-3-wash:#2b2314;
+  --ink-4-wash:#2a1b28;
+  --accent-wash:#2f1c19;
+
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -18px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-block:56px 36px;
+  border-bottom:3px double var(--rule);
+  margin-bottom:36px;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+}
+h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6vw,3.4rem);
+  line-height:1.08;
+  margin:0 0 10px;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.subtitle{
+  font-family:var(--display);
+  font-style:italic;
+  font-size:clamp(1.05rem,2.6vw,1.3rem);
+  color:var(--fg-soft);
+  margin:0 0 22px;
+  max-width:var(--measure);
+}
+.meta-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 10px;
+  margin-top:20px;
+}
+.chip{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.04em;
+  padding:5px 10px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--fg-soft);
+  background:var(--surface);
+}
+.chip strong{color:var(--fg);font-weight:600}
+
+/* ---------- nav ---------- */
+nav.toc{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:20px 22px;
+  margin-bottom:44px;
+  box-shadow:var(--shadow);
+}
+nav.toc h2{
+  font-family:var(--mono);
+  font-size:.72rem;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:0 0 14px;
+  font-weight:500;
+}
+nav.toc ol{
+  margin:0;padding:0;list-style:none;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:4px 26px;
+}
+nav.toc li{min-width:0}
+nav.toc a{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color:var(--fg);
+  padding:5px 0;
+  border-bottom:1px solid var(--rule-soft);
+  font-size:.92rem;
+}
+nav.toc a:hover{color:var(--accent)}
+nav.toc a .num{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--fg-faint);
+  flex:none;
+  min-width:2.4em;
+}
+
+/* ---------- sections ---------- */
+section{margin-bottom:64px;scroll-margin-top:24px}
+.sec-head{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--sec,var(--fg));
+  margin-bottom:28px;
+}
+.sec-num{
+  font-family:var(--mono);
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:5px 9px;
+  border-radius:3px;
+  flex:none;
+  margin-top:6px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,4vw,2.05rem);
+  line-height:1.18;
+  margin:0;
+  font-weight:600;
+  text-wrap:balance;
+  min-width:0;
+}
+.sec-head .ar{
+  display:block;
+  font-family:var(--arabic);
+  font-size:.92rem;
+  font-style:normal;
+  color:var(--fg-soft);
+  direction:rtl;
+  margin-top:4px;
+  font-weight:400;
+}
+h3{
+  font-family:var(--body);
+  font-size:1.08rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  margin:36px 0 12px;
+  color:var(--fg);
+  display:flex;
+  align-items:baseline;
+  gap:9px;
+  flex-wrap:wrap;
+}
+h3::before{
+  content:"";
+  width:18px;height:3px;
+  background:var(--sec,var(--fg));
+  flex:none;
+  border-radius:2px;
+}
+h4{
+  font-family:var(--mono);
+  font-size:.74rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  margin:26px 0 10px;
+  font-weight:500;
+}
+p{margin:0 0 14px;max-width:var(--measure)}
+ul,ol{max-width:var(--measure);padding-left:1.25em;margin:0 0 14px}
+li{margin-bottom:7px}
+li::marker{color:var(--sec,var(--fg-faint))}
+strong{font-weight:600}
+em{font-style:italic}
+code,.v{
+  font-family:var(--mono);
+  font-size:.9em;
+  background:var(--surface-2);
+  padding:1px 5px;
+  border-radius:3px;
+  white-space:nowrap;
+}
+.term{
+  font-weight:600;
+  color:var(--sec,var(--fg));
+}
+a{color:var(--accent)}
+
+/* ---------- maths ---------- */
+.fx{
+  font-family:var(--mono);
+  font-size:1.02rem;
+  line-height:2.1;
+  white-space:nowrap;
+}
+.frac{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  font-family:var(--mono);
+  line-height:1.25;
+  margin:0 .22em;
+  position:relative;
+  top:-.08em;
+}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .4em .08em}
+.frac .den{padding:.08em .4em 0}
+sub,sup{font-size:.72em}
+
+.formula{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:18px 20px;
+  margin:18px 0 22px;
+  box-shadow:var(--shadow);
+  overflow-x:auto;
+}
+.formula .label{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg-faint));
+  margin-bottom:10px;
+  font-weight:600;
+}
+.formula .fx{margin:4px 0}
+.formula .note{
+  font-size:.88rem;
+  color:var(--fg-soft);
+  margin:10px 0 0;
+  white-space:normal;
+  max-width:none;
+}
+
+/* ---------- example cards ---------- */
+.ex{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  margin:20px 0;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.ex > .q{
+  padding:16px 20px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--wash,var(--surface-2));
+}
+.ex .tag{
+  font-family:var(--mono);
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--sec,var(--fg));
+  display:block;
+  margin-bottom:6px;
+}
+.ex .q p{margin:0;max-width:none}
+.ex > .a{padding:16px 20px}
+.ex > .a p{max-width:none}
+.ex > .a p:last-child{margin-bottom:0}
+.ex .steps{margin:0;padding-left:1.2em;max-width:none}
+.ex .steps li{margin-bottom:9px}
+.ans{
+  display:inline-block;
+  font-family:var(--mono);
+  font-weight:600;
+  background:var(--sec,var(--fg));
+  color:#fff;
+  padding:3px 9px;
+  border-radius:3px;
+  font-size:.92em;
+  white-space:nowrap;
+}
+
+/* ---------- callouts ---------- */
+.callout{
+  border-radius:4px;
+  padding:16px 18px;
+  margin:20px 0;
+  border:1px solid;
+  font-size:.95rem;
+}
+.callout p{max-width:none}
+.callout p:last-child{margin-bottom:0}
+.callout .ct{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:block;
+  margin-bottom:8px;
+}
+.trap{background:var(--accent-wash);border-color:var(--accent)}
+.trap .ct{color:var(--accent)}
+.tip{background:var(--ink-2-wash);border-color:var(--ink-2)}
+.tip .ct{color:var(--ink-2)}
+.note{background:var(--surface-2);border-color:var(--rule)}
+.note .ct{color:var(--fg-faint)}
+
+.ar-note{
+  font-family:var(--arabic);
+  direction:rtl;
+  text-align:right;
+  background:var(--surface-2);
+  border-right:4px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:13px 16px;
+  margin:16px 0;
+  font-size:.96rem;
+  line-height:1.95;
+  color:var(--fg-soft);
+}
+.ar-note b{color:var(--fg);font-weight:600}
+.ar-note .lbl{
+  display:block;
+  font-size:.72rem;
+  letter-spacing:.04em;
+  color:var(--sec,var(--fg-faint));
+  font-weight:600;
+  margin-bottom:4px;
+}
+.ar-note ul{padding-right:1.2em;padding-left:0;margin:6px 0 0;max-width:none}
+
+.ar-note p{margin:0 0 7px;max-width:none}
+.ar-note p:last-child{margin-bottom:0}
+.ar-note ol{padding-right:1.3em;padding-left:0;margin:6px 0 0;max-width:none}
+.ar-note li{margin-bottom:5px}
+.ar-note .v{font-size:.84em}
+.arn{display:block;font-family:var(--arabic);direction:rtl;unicode-bidi:isolate;text-align:left;font-size:.84rem;color:var(--fg-soft);font-weight:500;margin-top:2px;line-height:1.5}
+.subtitle-ar{font-family:var(--arabic);direction:rtl;text-align:right;color:var(--fg-soft);font-size:1.02rem;margin:0 0 8px;max-width:none;line-height:1.9}
+
+/* ---------- diagrams ---------- */
+figure.dg{margin:22px 0 26px;padding:16px 14px 12px;background:var(--surface);border:1px solid var(--rule);border-radius:4px;break-inside:avoid;page-break-inside:avoid}
+figure.dg svg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg);overflow:visible}
+figure.dg figcaption{font-size:.86rem;color:var(--fg-soft);margin:10px auto 0;max-width:64ch;text-align:center;line-height:1.5}
+figure.dg figcaption .ar{display:block;font-family:var(--arabic);direction:rtl;margin-top:4px;font-size:.9rem}
+.dg .ln{stroke:currentColor;fill:none;stroke-width:1.4}
+.dg .ln-soft{stroke:var(--fg-faint);fill:none;stroke-width:1.2}
+.dg .dash{stroke-dasharray:4 4}
+.dg .thick{stroke-width:2.6}
+.dg text{fill:currentColor;font-family:var(--body);font-size:13px}
+.dg text.m{font-family:var(--mono);font-size:12.5px}
+.dg text.sm{font-size:11.5px}
+.dg text.big{font-family:var(--mono);font-size:19px;font-weight:600}
+.dg text.soft{fill:var(--fg-soft)}
+.dg text.b{font-weight:600}
+.dg .bg{fill:var(--surface)}
+.dg .wash1{fill:var(--ink-1-wash)} .dg .wash2{fill:var(--ink-2-wash)} .dg .wash3{fill:var(--ink-3-wash)} .dg .wash4{fill:var(--ink-4-wash)} .dg .washA{fill:var(--accent-wash)}
+.dg .f1{fill:var(--ink-1)} .dg .f2{fill:var(--ink-2)} .dg .f3{fill:var(--ink-3)} .dg .f4{fill:var(--ink-4)} .dg .fA{fill:var(--accent)}
+.dg .s1{stroke:var(--ink-1)} .dg .s2{stroke:var(--ink-2)} .dg .s3{stroke:var(--ink-3)} .dg .s4{stroke:var(--ink-4)} .dg .sA{stroke:var(--accent)}
+.dg text.t1{fill:var(--ink-1)} .dg text.t2{fill:var(--ink-2)} .dg text.t3{fill:var(--ink-3)} .dg text.t4{fill:var(--ink-4)} .dg text.tA{fill:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow-x:auto;margin:18px 0 22px;-webkit-overflow-scrolling:touch}
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:420px;
+  font-size:.93rem;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+}
+caption{
+  caption-side:top;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--fg-faint);
+  padding-bottom:9px;
+  font-weight:500;
+}
+th,td{
+  padding:9px 13px;
+  border-bottom:1px solid var(--rule-soft);
+  text-align:left;
+  vertical-align:top;
+}
+thead th{
+  background:var(--sec,var(--surface-2));
+  color:#fff;
+  font-weight:600;
+  font-size:.78rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-bottom:none;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- misc blocks ---------- */
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin:18px 0 22px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--sec,var(--fg));
+  border-radius:4px;
+  padding:16px 18px;
+  min-width:0;
+}
+.card h5{
+  font-family:var(--body);
+  font-size:.97rem;
+  font-weight:600;
+  margin:0 0 8px;
+}
+.card p{font-size:.92rem;margin-bottom:0;max-width:none;color:var(--fg-soft)}
+
+.flow{
+  list-style:none;
+  padding:0;
+  margin:18px 0 22px;
+  max-width:none;
+  display:grid;
+  gap:10px;
+}
+.flow li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:13px 16px;
+  margin:0;
+}
+.flow .k{
+  font-family:var(--mono);
+  font-size:.73rem;
+  font-weight:600;
+  color:#fff;
+  background:var(--sec,var(--fg));
+  padding:3px 8px;
+  border-radius:3px;
+  flex:none;
+  margin-top:3px;
+  white-space:nowrap;
+}
+.flow .t{min-width:0;font-size:.95rem}
+.flow .t b{display:block;margin-bottom:2px}
+
+.keypad{
+  font-family:var(--mono);
+  font-size:.86rem;
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:4px 9px;
+  display:inline-block;
+  white-space:nowrap;
+}
+
+hr.soft{border:none;border-top:1px solid var(--rule-soft);margin:34px 0}
+
+footer{
+  border-top:3px double var(--rule);
+  padding-top:24px;
+  margin-top:20px;
+  font-size:.86rem;
+  color:var(--fg-faint);
+}
+footer p{max-width:none}
+
+@media (max-width:520px){
+  .sec-head{gap:11px}
+  .fx{font-size:.94rem}
+  .ex > .q,.ex > .a{padding:14px 15px}
+}
+@media print{
+  body{background:#fff}
+  nav.toc{break-inside:avoid}
+  .ex,.formula,.callout,.card{break-inside:avoid}
+  section{break-before:auto}
+}
+</style>
+
+<style>
+/* Chapter 3: denser setting so pages carry more per sheet */
+body{font-size:14.5px;line-height:1.55}
+p,ul,ol{max-width:none}
+p{margin:0 0 9px}
+li{margin-bottom:4px}
+.masthead{padding-block:34px 18px;margin-bottom:20px}
+section{margin-bottom:30px}
+.sec-head{margin-bottom:16px;padding-bottom:10px}
+h3{margin:22px 0 8px;font-size:1.02rem}
+h4{margin:14px 0 6px}
+.formula{padding:11px 14px;margin:10px 0 12px}
+.formula .fx{margin:1px 0;line-height:1.9}
+.ex{margin:10px 0}
+.ex > .q,.ex > .a{padding:10px 14px}
+.ex .steps li{margin-bottom:5px}
+.callout{padding:10px 13px;margin:10px 0;font-size:.93rem}
+.ar-note{padding:9px 13px;margin:9px 0;line-height:1.8;font-size:.93rem}
+.tbl-wrap{margin:8px 0 12px}
+th,td{padding:6px 10px}
+table{font-size:.9rem;min-width:0}
+figure.dg{margin:12px 0 14px;padding:10px 10px 8px}
+figure.dg figcaption{margin-top:6px;font-size:.84rem}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cols2 > *{min-width:0}
+.cols2 .ex{margin:0}
+@media (max-width:640px){.cols2{grid-template-columns:1fr}}
+/* let long formulas wrap inside narrow columns instead of being clipped */
+.fx,.ex .fx,.cols2 .fx,.a .fx{white-space:normal;overflow-x:visible}
+footer{margin-top:10px;padding-top:12px;font-size:.78rem}footer p{margin:0 0 4px}
+/* allow tall example cards to split across pages so no half-empty pages */
+@media print{.ex,.a.long{break-inside:auto!important;page-break-inside:auto!important}.a:not(.long){break-inside:avoid!important}.ex > .q{break-inside:avoid}.cols2{break-inside:auto}}
+.series{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px 22px;max-width:none}
+.series li{margin:0;padding:3px 0;border-bottom:1px solid var(--rule-soft);font-size:.82rem;color:var(--fg-faint)}
+.series li.here{color:var(--fg);font-weight:600}
+.series li.here::after{content:"  ← this file";color:var(--accent);font-weight:500}
+.src{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-faint);border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-left:6px;white-space:nowrap;font-weight:500}
+</style>
+<style>
+.plan td.ck,.plan th:first-child{width:8%;font-family:var(--mono);white-space:nowrap}
+.plan td.num,.toc td.num{white-space:nowrap;text-align:right;font-family:var(--mono);font-size:.84rem}
+.plan td.wh{font-size:.8rem;text-align:right}
+.toc tr.ch td{background:var(--wash,var(--surface));border-top:2px solid var(--rule)}
+.toc td{padding-top:2px;padding-bottom:2px} .toc td.sn{font-family:var(--mono);font-weight:700;color:var(--accent)}
+.toc tr.grp td{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-1);padding-top:4px}
+.toc .mode{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
+.toc .fn{font-family:var(--mono);font-size:.7rem;color:var(--ink-4)}
+p.order{font-size:.92rem;line-height:1.9;border:1px solid var(--rule);border-left:4px solid var(--accent);padding:6px 10px;background:var(--surface)}
+</style>
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">Sultan Qaboos University · STAT 2101 · Final exam</p>
+  <div class="meta-strip"><span class="chip"><strong>Your order</strong> 10 → 5 → 6 → 7 → 8 → … → exams</span><span class="chip"><strong>Map → lessons → rules → questions</strong></span><span class="chip"><strong>Final</strong> 29/12 · 8:00 · 45%</span></div>
+</header>
+
+<section style="--sec:var(--accent);--wash:var(--accent-wash)">
+  <div class="sec-head"><span class="sec-num">00</span>
+    <h2>Your A+ plan, in your order<span class="ar">خطتك إلى الـ A+ بترتيبك أنت</span></h2></div>
+  <p>Final exam: <strong>Tuesday 29/12/2026, 8:00–11:00</strong> · 45% · Chapters 1–8 and 10 (Chapter 10 Extra Reading excluded). Time left from Friday 21:50: <strong>tonight + 3 full days</strong>. Planned work: <strong>28 h 25 min</strong>.</p>
+  <p class="order"><b>01</b> Ch 10 → <b>02</b> Ch 5 → <b>03</b> Ch 6 → <b>04</b> Ch 7 → <b>05</b> Ch 8 → <b>06</b> 6·7·8 guide → <b>07</b> Ch 4 → <b>08</b> Probability file → <b>09</b> Ch 3 → <b>10</b> Ch 2 → <b>11</b> Ch 1 → <b>12</b> Mind maps → <b>13</b> Master sheet → <b>14</b> Formulas → <b>15</b> Final exams</p>
+  <p>Every chapter has the same four parts: <strong>① mind map → ② full lessons → ③ summary of rules → ④ practice questions with answers</strong>. Chapters you studied for the midterm (5, 7, 4, 3, 2, 1) are timed as a faster second reading; the new ones (10, 6, 8) as deep study.</p>
+  <div class="ar-note"><span class="lbl">كيف تستخدم الخطة</span>هذا المجلد فيه ملف لكل خطوة من خطتك، مرقّم بنفس ترتيبك من 01 إلى 15، فافتح الملفات بالترتيب. أرقام الصفحات في الخطة هي صفحات كل ملف، ومكتوبة أيضًا في الزاوية العلوية اليمنى من كل صفحة. وإذا أردت كل شيء في ملف واحد فالكتاب النهائي مرتّب بنفس الترتيب. لا يوجد أي محتوى عن R أو المختبر.</div>
+</section>
+
+<section style="--sec:var(--ink-1);--wash:var(--ink-1-wash)">
+  <div class="sec-head"><span class="sec-num">01</span>
+    <h2>The execution plan, hour by hour<span class="ar">الخطة التنفيذية ساعة بساعة</span></h2></div>
+  <p>Each block includes the time to solve and check. A 10-minute break follows every block (30 minutes after the mock); lunch is at the first block after 13:00. If you start later, shift the clock but keep the order.</p>
+  <h3>Day 1 · Fri 25 night · 2 h 07 min of study · ends about 0:20</h3>
+<p><strong>Goal:</strong> Start tonight with the newest chapter: Chapter 10 lessons, while the mind is fresh.</p>
+<div class="tbl-wrap"><table class="plan"><thead><tr><th>Start</th><th>Block</th><th>Time</th><th>File and pages</th></tr></thead><tbody><tr><td class="ck">21:50</td><td>Ch 10 · mind map + Lesson 10-1</td><td class="num">57 min</td><td class="wh"><b>File 01</b> p. 1–4</td></tr><tr><td class="ck">23:00</td><td>Lesson 10-2 · 10-3 regression</td><td class="num">1 h 10 min</td><td class="wh"><b>File 01</b> p. 5–7</td></tr></tbody></table></div>
+<div class="ar-note"><span class="lbl">اليوم 1</span>الليلة ساعتان فقط: الخريطة الذهنية للفصل 10 ثم الدرسان 10-1 و 10-2. ثم نم مباشرة، فالنوم جزء من الخطة.</div><h3>Day 2 · Sat 26 · 9 h 06 min of study · ends about 19:45</h3>
+<p><strong>Goal:</strong> Finish Ch 10, then Ch 5 → Ch 6 → Ch 7 (each: map, lessons, rules, questions).</p>
+<div class="tbl-wrap"><table class="plan"><thead><tr><th>Start</th><th>Block</th><th>Time</th><th>File and pages</th></tr></thead><tbody><tr><td class="ck">8:00</td><td>Ch 10 summary + questions</td><td class="num">1 h 10 min</td><td class="wh"><b>File 01</b> p. 8–17</td></tr><tr><td class="ck">9:20</td><td>Ch 5 · mind map + lessons + summary</td><td class="num">52 min</td><td class="wh"><b>File 02</b> p. 1–22</td></tr><tr><td class="ck">10:25</td><td>Ch 5 questions</td><td class="num">25 min</td><td class="wh"><b>File 02</b> p. 23–37</td></tr><tr><td class="ck">11:00</td><td>Ch 6 · mind map + Lesson 6-1 · 6-2</td><td class="num">1 h 22 min</td><td class="wh"><b>File 03</b> p. 1–6</td></tr><tr><td class="ck">12:35</td><td>Lesson 6-3 CLT</td><td class="num">1 h 00 min</td><td class="wh"><b>File 03</b> p. 7–9</td></tr><tr><td class="ck">13:45</td><td>Lunch + rest (no screens)</td><td class="num">1 h 00 min</td><td class="wh">—</td></tr><tr><td class="ck">14:45</td><td>Lesson 6-4 approximation</td><td class="num">1 h 00 min</td><td class="wh"><b>File 03</b> p. 10–12</td></tr><tr><td class="ck">15:55</td><td>Ch 6 summary + questions</td><td class="num">1 h 40 min</td><td class="wh"><b>File 03</b> p. 13–25</td></tr><tr><td class="ck">17:45</td><td>Ch 7 · mind map + lessons + summary</td><td class="num">1 h 12 min</td><td class="wh"><b>File 04</b> p. 1–25</td></tr><tr><td class="ck">19:10</td><td>Ch 7 questions</td><td class="num">25 min</td><td class="wh"><b>File 04</b> p. 26–44</td></tr></tbody></table></div>
+<div class="ar-note"><span class="lbl">اليوم 2</span>أطول يوم: الفصل 10 (الملخص والأسئلة)، ثم 5، ثم 6، ثم 7 بنفس النظام: خريطة، دروس، قوانين، أسئلة. الفصل 6 جديد عليك فخذ وقتك في دروسه، والفصلان 5 و 7 مراجعة أسرع.</div><h3>Day 3 · Sun 27 · 9 h 00 min of study · ends about 19:50</h3>
+<p><strong>Goal:</strong> Ch 8, the 6 · 7 · 8 decision guide, Ch 4, the Probability file, Ch 3.</p>
+<div class="tbl-wrap"><table class="plan"><thead><tr><th>Start</th><th>Block</th><th>Time</th><th>File and pages</th></tr></thead><tbody><tr><td class="ck">8:00</td><td>Ch 8 · mind map + Lesson 8-1</td><td class="num">42 min</td><td class="wh"><b>File 05</b> p. 1–4</td></tr><tr><td class="ck">8:55</td><td>Lesson 8-2 z test</td><td class="num">50 min</td><td class="wh"><b>File 05</b> p. 5–7</td></tr><tr><td class="ck">9:55</td><td>Lesson 8-3 t test</td><td class="num">45 min</td><td class="wh"><b>File 05</b> p. 8–10</td></tr><tr><td class="ck">10:50</td><td>Lesson 8-4 proportion test</td><td class="num">35 min</td><td class="wh"><b>File 05</b> p. 11–12</td></tr><tr><td class="ck">11:35</td><td>Ch 8 summary + questions</td><td class="num">1 h 25 min</td><td class="wh"><b>File 05</b> p. 13–24</td></tr><tr><td class="ck">13:10</td><td>Lunch + rest (no screens)</td><td class="num">1 h 00 min</td><td class="wh">—</td></tr><tr><td class="ck">14:10</td><td>Ch 6 · 7 · 8 decision guide</td><td class="num">40 min</td><td class="wh"><b>File 06</b> p. 1–8</td></tr><tr><td class="ck">15:00</td><td>Ch 4 · mind map + lessons 4-1 → 4-5</td><td class="num">1 h 22 min</td><td class="wh"><b>File 07</b> p. 1–61</td></tr><tr><td class="ck">16:35</td><td>Ch 4 summary + questions</td><td class="num">55 min</td><td class="wh"><b>File 07</b> p. 62–110</td></tr><tr><td class="ck">17:40</td><td>Probability Playbook</td><td class="num">30 min</td><td class="wh"><b>File 08</b> p. 1–6</td></tr><tr><td class="ck">18:20</td><td>Ch 3 · mind map, lessons, pack, questions</td><td class="num">1 h 16 min</td><td class="wh"><b>File 09</b> p. 1–57</td></tr></tbody></table></div>
+<div class="ar-note"><span class="lbl">اليوم 3</span>الفصل 8 ثم ملف التفريق بين 6 و 7 و 8 مباشرة، لأن اختيار الأداة هو أصعب نقطة في النهائي. ثم الفصل 4 وملف الاحتمالات معًا، ثم الفصل 3.</div><h3>Day 4 · Mon 28 · 8 h 12 min of study · ends about 18:55</h3>
+<p><strong>Goal:</strong> Ch 2, Ch 1, then the three whole-course files, then Mock A and Mock B Section A. Sleep by 22:30.</p>
+<div class="tbl-wrap"><table class="plan"><thead><tr><th>Start</th><th>Block</th><th>Time</th><th>File and pages</th></tr></thead><tbody><tr><td class="ck">8:00</td><td>Ch 2 · mind map, lessons, pack, questions</td><td class="num">49 min</td><td class="wh"><b>File 10</b> p. 1–35</td></tr><tr><td class="ck">9:00</td><td>Ch 1 · mind map, lessons, pack, questions</td><td class="num">43 min</td><td class="wh"><b>File 11</b> p. 1–31</td></tr><tr><td class="ck">9:55</td><td>Mind maps (all)</td><td class="num">30 min</td><td class="wh"><b>File 12</b> p. 1–10</td></tr><tr><td class="ck">10:35</td><td>Master Sheet</td><td class="num">30 min</td><td class="wh"><b>File 13</b> p. 1–3</td></tr><tr><td class="ck">11:15</td><td>Formula Map</td><td class="num">40 min</td><td class="wh"><b>File 14</b> p. 1–7</td></tr><tr><td class="ck">12:05</td><td>MOCK FINAL A (exam conditions, tables only)</td><td class="num">3 h 00 min</td><td class="wh"><b>File 15</b> p. 1–10</td></tr><tr><td class="ck">15:35</td><td>Lunch + rest (no screens)</td><td class="num">1 h 00 min</td><td class="wh">—</td></tr><tr><td class="ck">16:35</td><td>Mark Mock A + fill the error table</td><td class="num">1 h 00 min</td><td class="wh"><b>File 15</b> p. 11–16</td></tr><tr><td class="ck">17:45</td><td>Mock B Section A (15 MCQ, 40 min) + mark</td><td class="num">1 h 00 min</td><td class="wh"><b>File 15</b> p. 17–30</td></tr></tbody></table></div>
+<div class="ar-note"><span class="lbl">اليوم 4</span>الفصلان 2 و 1 بسرعة، ثم ملفات المراجعة الثلاثة، ثم اختبار A كاملًا بوقته وتصحيحه، ثم قسم الاختيار من متعدد في اختبار B. نم قبل 10:30.</div>
+  <h3>Tue 29 · exam morning</h3>
+  <div class="tbl-wrap"><table class="plan"><thead><tr><th>Time</th><th>Do</th></tr></thead><tbody>
+    <tr><td class="ck">6:00</td><td>Wake, breakfast, water. No new questions.</td></tr>
+    <tr><td class="ck">6:30</td><td>Course mind map (File 12, page 1) and Master Sheet (File 13), 25 minutes, calmly.</td></tr>
+    <tr><td class="ck">7:00</td><td>Check: calculator (fresh battery), pens, pencil, ID. Leave.</td></tr>
+    <tr><td class="ck">7:40</td><td>At the hall. Read your list of mistakes once, then put it away.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section style="--sec:var(--ink-2);--wash:var(--ink-2-wash)">
+  <div class="sec-head"><span class="sec-num">02</span>
+    <h2>The 15 files: pages, time and day<span class="ar">الفهرس: الصفحات والوقت واليوم</span></h2></div>
+  <div class="tbl-wrap"><table class="toc"><thead><tr><th></th><th>Item</th><th>Pages</th><th>Time</th><th>Day</th></tr></thead><tbody><tr class="ch"><td class="sn">01</td><td><strong>Chapter 10 · Correlation and regression</strong> <span class="mode">New</span><br><span class="fn">01-Ch10-Correlation-Regression.pdf</span></td><td class="num"><strong>17 pages</strong></td><td class="num"><strong>3 h 17 min</strong></td><td>Fri 25 night · Sat 26</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Fri 25 night</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 10-1 Correlation</td><td class="num">2–4</td><td class="num">55 min</td><td>Fri 25 night</td></tr><tr><td></td><td>Lesson 10-2 · 10-3 Regression and R²</td><td class="num">5–7</td><td class="num">1 h 10 min</td><td>Fri 25 night</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>One-page sheet</td><td class="num">8</td><td class="num">10 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions (28)</td><td class="num">9–13</td><td class="num">1 h 00 min</td><td>Sat 26</td></tr><tr><td></td><td>Answers</td><td class="num">14–17</td><td class="num">with questions</td><td>Sat 26</td></tr><tr class="ch"><td class="sn">02</td><td><strong>Chapter 5 · Discrete probability distributions</strong> <span class="mode">Review</span><br><span class="fn">02-Ch05-Discrete-Distributions.pdf</span></td><td class="num"><strong>37 pages</strong></td><td class="num"><strong>1 h 17 min</strong></td><td>Sat 26</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 5-1 Probability distributions</td><td class="num">2–5</td><td class="num">10 min</td><td>Sat 26</td></tr><tr><td></td><td>Lesson 5-2 Mean, variance, expectation</td><td class="num">6–10</td><td class="num">10 min</td><td>Sat 26</td></tr><tr><td></td><td>Lesson 5-3 The binomial distribution</td><td class="num">11–18</td><td class="num">15 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>Revision Pack 5-1 → 5-3</td><td class="num">19–21</td><td class="num">10 min</td><td>Sat 26</td></tr><tr><td></td><td>One-page sheet</td><td class="num">22</td><td class="num">5 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions</td><td class="num">23–29</td><td class="num">25 min</td><td>Sat 26</td></tr><tr><td></td><td>Answers</td><td class="num">30–37</td><td class="num">with questions</td><td>Sat 26</td></tr><tr class="ch"><td class="sn">03</td><td><strong>Chapter 6 · The normal distribution</strong> <span class="mode">New</span><br><span class="fn">03-Ch06-Normal-Distribution.pdf</span></td><td class="num"><strong>25 pages</strong></td><td class="num"><strong>5 h 02 min</strong></td><td>Sat 26</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 6-1 · 6-2 Normal distribution and applications</td><td class="num">2–6</td><td class="num">1 h 20 min</td><td>Sat 26</td></tr><tr><td></td><td>Lesson 6-3 The central limit theorem</td><td class="num">7–9</td><td class="num">1 h 00 min</td><td>Sat 26</td></tr><tr><td></td><td>Lesson 6-4 Normal approximation to the binomial</td><td class="num">10–12</td><td class="num">1 h 00 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>One-page sheet</td><td class="num">13</td><td class="num">10 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions (32)</td><td class="num">14–19</td><td class="num">1 h 30 min</td><td>Sat 26</td></tr><tr><td></td><td>Answers</td><td class="num">20–25</td><td class="num">with questions</td><td>Sat 26</td></tr><tr class="ch"><td class="sn">04</td><td><strong>Chapter 7 · Confidence intervals and sample size</strong> <span class="mode">Review</span><br><span class="fn">04-Ch07-Confidence-Intervals.pdf</span></td><td class="num"><strong>44 pages</strong></td><td class="num"><strong>1 h 37 min</strong></td><td>Sat 26</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 7-1 Mean, <span class="g">σ</span> known</td><td class="num">2–11</td><td class="num">25 min</td><td>Sat 26</td></tr><tr><td></td><td>Lesson 7-2 Mean, <span class="g">σ</span> unknown</td><td class="num">12–15</td><td class="num">10 min</td><td>Sat 26</td></tr><tr><td></td><td>Lesson 7-3 Proportions</td><td class="num">16–20</td><td class="num">15 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>Revision Pack 7-1 → 7-3</td><td class="num">21–24</td><td class="num">15 min</td><td>Sat 26</td></tr><tr><td></td><td>One-page sheet</td><td class="num">25</td><td class="num">5 min</td><td>Sat 26</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions</td><td class="num">26–35</td><td class="num">25 min</td><td>Sat 26</td></tr><tr><td></td><td>Answers</td><td class="num">36–44</td><td class="num">with questions</td><td>Sat 26</td></tr><tr class="ch"><td class="sn">05</td><td><strong>Chapter 8 · Hypothesis testing</strong> <span class="mode">New</span><br><span class="fn">05-Ch08-Hypothesis-Testing.pdf</span></td><td class="num"><strong>24 pages</strong></td><td class="num"><strong>4 h 17 min</strong></td><td>Sun 27</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 8-1 Steps in hypothesis testing</td><td class="num">2–4</td><td class="num">40 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 8-2 z test for a mean</td><td class="num">5–7</td><td class="num">50 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 8-3 t test for a mean</td><td class="num">8–10</td><td class="num">45 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 8-4 z test for a proportion</td><td class="num">11–12</td><td class="num">35 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>One-page sheet</td><td class="num">13</td><td class="num">10 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions (31)</td><td class="num">14–19</td><td class="num">1 h 15 min</td><td>Sun 27</td></tr><tr><td></td><td>Answers</td><td class="num">20–24</td><td class="num">with questions</td><td>Sun 27</td></tr><tr class="ch"><td class="sn">06</td><td><strong>Chapters 6 · 7 · 8 decision guide</strong> <span class="mode">Bridge</span><br><span class="fn">06-Ch6-7-8-Decision-Guide.pdf</span></td><td class="num"><strong>8 pages</strong></td><td class="num"><strong>40 min</strong></td><td>Sun 27</td></tr><tr><td></td><td>Which chapter, which test: z vs t, interval vs test, hypotheses from words</td><td class="num">1–8</td><td class="num">40 min</td><td>Sun 27</td></tr><tr class="ch"><td class="sn">07</td><td><strong>Chapter 4 · Probability and counting rules</strong> <span class="mode">Review</span><br><span class="fn">07-Ch04-Probability-Counting.pdf</span></td><td class="num"><strong>110 pages</strong></td><td class="num"><strong>2 h 17 min</strong></td><td>Sun 27</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 4-1 Sample spaces and probability</td><td class="num">2–20</td><td class="num">25 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 4-2 Addition rules</td><td class="num">21–27</td><td class="num">10 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 4-3 Multiplication rules and conditional probability</td><td class="num">28–43</td><td class="num">20 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 4-4 Counting rules</td><td class="num">44–54</td><td class="num">15 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 4-5 Probability and counting rules</td><td class="num">55–61</td><td class="num">10 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>One-page sheet 4-1 · 4-2</td><td class="num">62</td><td class="num">5 min</td><td>Sun 27</td></tr><tr><td></td><td>One-page sheet 4-3 → 4-5</td><td class="num">63</td><td class="num">5 min</td><td>Sun 27</td></tr><tr><td></td><td>Formula Sheet 4-1 → 4-5</td><td class="num">64–68</td><td class="num">10 min</td><td>Sun 27</td></tr><tr><td></td><td>Which rule to use</td><td class="num">69–71</td><td class="num">5 min</td><td>Sun 27</td></tr><tr><td></td><td>Common traps</td><td class="num">72–74</td><td class="num">5 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions 4-1 · 4-2</td><td class="num">75–82</td><td class="num">10 min</td><td>Sun 27</td></tr><tr><td></td><td>Answers 4-1 · 4-2</td><td class="num">83–89</td><td class="num">with questions</td><td>Sun 27</td></tr><tr><td></td><td>Questions 4-3 → 4-5</td><td class="num">90–97</td><td class="num">10 min</td><td>Sun 27</td></tr><tr><td></td><td>Answers 4-3 → 4-5</td><td class="num">98–104</td><td class="num">with questions</td><td>Sun 27</td></tr><tr><td></td><td>Review exercises, solved</td><td class="num">105–110</td><td class="num">5 min</td><td>Sun 27</td></tr><tr class="ch"><td class="sn">08</td><td><strong>Probability Playbook (every probability question type, Ch 4 · 5 · 6)</strong> <span class="mode">Bridge</span><br><span class="fn">08-Probability-Playbook.pdf</span></td><td class="num"><strong>6 pages</strong></td><td class="num"><strong>30 min</strong></td><td>Sun 27</td></tr><tr><td></td><td>Decision tree, words-to-math dictionary, solved models</td><td class="num">1–6</td><td class="num">30 min</td><td>Sun 27</td></tr><tr class="ch"><td class="sn">09</td><td><strong>Chapter 3 · Data description</strong> <span class="mode">Review</span><br><span class="fn">09-Ch03-Data-Description.pdf</span></td><td class="num"><strong>57 pages</strong></td><td class="num"><strong>1 h 16 min</strong></td><td>Sun 27</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 3-1 Measures of central tendency</td><td class="num">2–8</td><td class="num">12 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 3-2 Measures of variation</td><td class="num">9–18</td><td class="num">15 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 3-3 Measures of position</td><td class="num">19–24</td><td class="num">12 min</td><td>Sun 27</td></tr><tr><td></td><td>Lesson 3-4 Exploratory data analysis</td><td class="num">25–28</td><td class="num">8 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>Revision Pack 3-1 → 3-4</td><td class="num">29–33</td><td class="num">12 min</td><td>Sun 27</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions</td><td class="num">34–45</td><td class="num">15 min</td><td>Sun 27</td></tr><tr><td></td><td>Answers</td><td class="num">46–57</td><td class="num">with questions</td><td>Sun 27</td></tr><tr class="ch"><td class="sn">10</td><td><strong>Chapter 2 · Frequency distributions and graphs</strong> <span class="mode">Review</span><br><span class="fn">10-Ch02-Frequency-Graphs.pdf</span></td><td class="num"><strong>35 pages</strong></td><td class="num"><strong>49 min</strong></td><td>Mon 28</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Mon 28</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 2-1 Organizing data</td><td class="num">2–7</td><td class="num">10 min</td><td>Mon 28</td></tr><tr><td></td><td>Lesson 2-2 Histograms, polygons, ogives</td><td class="num">8–12</td><td class="num">10 min</td><td>Mon 28</td></tr><tr><td></td><td>Lesson 2-3 Other graphs</td><td class="num">13–17</td><td class="num">7 min</td><td>Mon 28</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>Revision Pack 2-1 → 2-3</td><td class="num">18–20</td><td class="num">8 min</td><td>Mon 28</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions</td><td class="num">21–27</td><td class="num">12 min</td><td>Mon 28</td></tr><tr><td></td><td>Answers</td><td class="num">28–35</td><td class="num">with questions</td><td>Mon 28</td></tr><tr class="ch"><td class="sn">11</td><td><strong>Chapter 1 · The nature of probability and statistics</strong> <span class="mode">Review</span><br><span class="fn">11-Ch01-Nature-of-Statistics.pdf</span></td><td class="num"><strong>31 pages</strong></td><td class="num"><strong>43 min</strong></td><td>Mon 28</td></tr><tr><td></td><td>Mind map (chapter opener)</td><td class="num">1</td><td class="num">2 min</td><td>Mon 28</td></tr><tr class="grp"><td></td><td colspan="4">Lessons (full)</td></tr><tr><td></td><td>Lesson 1-1 Descriptive and inferential statistics</td><td class="num">2–5</td><td class="num">7 min</td><td>Mon 28</td></tr><tr><td></td><td>Lesson 1-2 Variables and types of data</td><td class="num">6–10</td><td class="num">8 min</td><td>Mon 28</td></tr><tr><td></td><td>Lesson 1-3 Data collection and sampling</td><td class="num">11–15</td><td class="num">8 min</td><td>Mon 28</td></tr><tr class="grp"><td></td><td colspan="4">Summary of rules</td></tr><tr><td></td><td>Revision Pack 1-1 → 1-3</td><td class="num">16–18</td><td class="num">8 min</td><td>Mon 28</td></tr><tr class="grp"><td></td><td colspan="4">Practice questions + answers</td></tr><tr><td></td><td>Questions</td><td class="num">19–26</td><td class="num">10 min</td><td>Mon 28</td></tr><tr><td></td><td>Answers</td><td class="num">27–31</td><td class="num">with questions</td><td>Mon 28</td></tr><tr class="ch"><td class="sn">12</td><td><strong>Mind maps (whole course + every chapter)</strong> <span class="mode">Consolidate</span><br><span class="fn">12-Mind-Maps.pdf</span></td><td class="num"><strong>10 pages</strong></td><td class="num"><strong>30 min</strong></td><td>Mon 28</td></tr><tr><td></td><td>Course map and one map per chapter</td><td class="num">1–10</td><td class="num">30 min</td><td>Mon 28</td></tr><tr class="ch"><td class="sn">13</td><td><strong>Master Sheet (the whole course in 3 pages)</strong> <span class="mode">Consolidate</span><br><span class="fn">13-Master-Sheet.pdf</span></td><td class="num"><strong>3 pages</strong></td><td class="num"><strong>30 min</strong></td><td>Mon 28</td></tr><tr><td></td><td>Every chapter, exam-room strategy, the costliest traps</td><td class="num">1–3</td><td class="num">30 min</td><td>Mon 28</td></tr><tr class="ch"><td class="sn">14</td><td><strong>Formula Map (every formula, linked across chapters)</strong> <span class="mode">Consolidate</span><br><span class="fn">14-Formula-Map.pdf</span></td><td class="num"><strong>7 pages</strong></td><td class="num"><strong>40 min</strong></td><td>Mon 28</td></tr><tr><td></td><td>Four formula families and the links between chapters</td><td class="num">1–7</td><td class="num">40 min</td><td>Mon 28</td></tr><tr class="ch"><td class="sn">15</td><td><strong>Final exams: two mock finals, drill, tables</strong> <span class="mode">Test</span><br><span class="fn">15-Final-Exams.pdf</span></td><td class="num"><strong>45 pages</strong></td><td class="num"><strong>5 h 00 min</strong></td><td>Mon 28</td></tr><tr><td></td><td>Mock Final A · questions (100 marks, 3 h)</td><td class="num">1–10</td><td class="num">3 h 00 min</td><td>Mon 28</td></tr><tr><td></td><td>Mock Final A · answers + error table</td><td class="num">11–16</td><td class="num">1 h 00 min</td><td>Mon 28</td></tr><tr><td></td><td>Mock Final B · questions (Section A MCQ, timed 40 min)</td><td class="num">17–25</td><td class="num">40 min</td><td>Mon 28</td></tr><tr><td></td><td>Mock Final B · answers</td><td class="num">26–30</td><td class="num">20 min</td><td>Mon 28</td></tr><tr><td></td><td>Mixed Drill · questions (spare)</td><td class="num">31–33</td><td class="num">—</td><td>—</td></tr><tr><td></td><td>Mixed Drill · answers</td><td class="num">34–35</td><td class="num">—</td><td>—</td></tr><tr><td></td><td>Table E · z</td><td class="num">36–38</td><td class="num">—</td><td>—</td></tr><tr><td></td><td>Table F · t</td><td class="num">39–40</td><td class="num">—</td><td>—</td></tr><tr><td></td><td>Table B · binomial</td><td class="num">41–45</td><td class="num">—</td><td>—</td></tr></tbody></table></div>
+</section>
+
+<section style="--sec:var(--ink-3);--wash:var(--ink-3-wash)">
+  <div class="sec-head"><span class="sec-num">03</span>
+    <h2>Rules that protect the A+<span class="ar">قواعد تحمي الـ A+</span></h2></div>
+  <h3>1 · How to work a chapter (same four steps every time)</h3>
+  <p><strong>① Mind map</strong> (2 min): see the whole chapter first. <strong>② Lessons</strong>: read each worked example, cover the solution, redo it alone; slowly in a new chapter, faster in a chapter you studied, stopping only where something is unclear. <strong>③ Summary</strong>: say each formula aloud with when to use it. <strong>④ Questions</strong>: solve, check each answer at once, and write every miss on one sheet of paper with its reason (formula, table, wording, arithmetic). That sheet is what you read on exam morning.</p>
+  <h3>2 · The mock final</h3>
+  <p>Phone in another room, tables only (they are at the end of File 15), timer 3:00:00. Budget: <strong>MCQ 15 × 2 = 30 marks in 40 min</strong>, structured 70 marks in 120 min, 20 min to check. Mark it strictly and fill its error table. Target: <strong>≥ 85</strong>. Mock B: do Section A timed; do its structured part only if time is left.</p>
+  <h3>3 · If you fall behind (cut in this order)</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Cut first</th><th>Never cut</th></tr></thead><tbody>
+    <tr><td>In Ch 5, 7, 4, 3, 2, 1: lesson text around examples you can already solve (read the worked examples only) · half of those Questions files (odd numbers) · Mock B Section A</td><td>Every lesson of Ch 10, 6, 8 · the 6 · 7 · 8 decision guide · the Probability file · every summary sheet · Mock A with its marking · sleep</td></tr>
+  </tbody></table></div>
+  <div class="ar-note"><span class="lbl">الذكاء في المذاكرة</span>الدرجة العالية تأتي من <b>تصحيح الأخطاء</b> وليس من قراءة كل شيء. كل خطأ تكتبه في ورقة الأخطاء وتفهم سببه هو درجة مضمونة في النهائي. أهم سؤال في النهائي: <b>أي فصل وأي أداة؟</b> (z أم t، فترة ثقة أم اختبار فرضية، ذو حدين أم طبيعي)، ولهذا يأتي ملف 6-7-8 بعد الفصل 8 مباشرة، وملف الاحتمالات بعد الفصل 4.</div>
+  <h3>4 · Exam room</h3>
+  <p>Write the formula, substitute, then the answer with units and a sentence. State H₀/H₁ and the decision in words. Show the table value (z to 2 dp, t with d.f.). Leave a hard part and return after the MCQs. Last 20 minutes: check every sign, every √n, every one- vs two-tail.</p>
+</section>
+
+<footer>
+  <p><strong>STAT 2101 A+ Plan.</strong> Built from Dr. Yasir's lecture slides and the chapter study sets. Every number was computed by code; normal areas match Table E (z to two decimals). No R or lab material.</p>
+</footer>
+</div>
